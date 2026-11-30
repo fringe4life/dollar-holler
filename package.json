@@ -37,7 +37,7 @@
     "@sveltejs/mcp": "0.1.31",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@types/bun": "1.4.5",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/devtools": "0.8.3",
     "alchemy": "2.0.0-beta.87",

@@ -14,7 +14,7 @@ MicroLighter paints tokens with the [CSS Custom Highlight API](https://developer
 
 Official editable path is `contenteditable="plaintext-only"` on a `<code>` (or similar) that stays a **single text node**, then re-run highlight after each change ([MicroLighter README “Editable code”](https://github.com/davatron5000/microlighter)).
 
-**Product mismatch:** bundled markdown grammar does **not** highlight `*bold*` / `_italic_`, which is what the Terms hint currently teaches. Headings, lists, quotes, links, backticks, fences, HTML comments, YAML front matter — yes. Emphasis / strikethrough — no. See [Grammar vs invoice markdown](#grammar-vs-invoice-markdown).
+**Product mismatch:** bundled markdown grammar does **not** highlight `**bold**` / `*italic*`, which is what the Terms hint currently teaches. Headings, lists, quotes, links, backticks, fences, HTML comments, YAML front matter — yes. Emphasis / strikethrough — no. See [Grammar vs invoice markdown](#grammar-vs-invoice-markdown).
 
 ## How MicroLighter works
 
@@ -46,7 +46,7 @@ Relevant Svelte APIs ([`@attach`](https://svelte.dev/docs/svelte/@attach), [`bin
 
 ## Grammar vs invoice markdown
 
-Server path: `marked` → `xss` with tags including `strong`, `em`, `del`, `code`, `a`, lists, headings, `blockquote`, `pre` (`markdown.server.ts`).
+Server path: TanStack Markdown `renderHtml` → `xss` with tags including `strong`, `em`, `del`, `code`, `a`, lists, headings, `blockquote`, `pre` (`markdown.server.ts`).
 
 MicroLighter markdown grammar ([`src/grammars/markdown.js`](https://raw.githubusercontent.com/davatron5000/microlighter/main/src/grammars/markdown.js)), VS Code–derived, patterns:
 

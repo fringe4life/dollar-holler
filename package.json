@@ -2,11 +2,11 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.28",
     "@sentry/sveltekit": "11.20.0",
+    "@tanstack/markdown": "1.2.1",
     "@varlock/bitwarden-plugin": "2.0.3",
     "better-auth": "1.7.28",
     "drizzle-orm": "1.0.0-rc.6",
     "effect": "4.1.7",
-    "marked": "18.3.0",
     "ogygia": "0.15.1",
     "prismjs": "1.30.0",
     "uuidv7": "1.2.1",

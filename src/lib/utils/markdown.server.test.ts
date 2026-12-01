@@ -78,10 +78,55 @@ describe("sanitizeMarkdownHtml", () => {
 });
 
 describe("markdownToHtml", () => {
-  it("renders emphasis through marked then sanitizes", () => {
+  it("renders emphasis then sanitizes", () => {
     const html = markdownToHtml("**bold** and *italic*");
     expect(html).toContain("<strong>");
     expect(html).toContain("<em>");
+  });
+
+  it("renders underscore italic, strikethrough, and explicit links", () => {
+    const html = markdownToHtml(
+      "_due soon_ ~~old~~ [pay](https://example.com)"
+    );
+    expect(html).toContain("<em>");
+    expect(html).toContain("<del>");
+    expect(html).toContain('href="https://example.com"');
+    expect(html).toContain("pay");
+  });
+
+  it("renders headings, lists, blockquote, and fenced code", () => {
+    const html = markdownToHtml(
+      "# Title\n\n- one\n- two\n\n> quote\n\n```\ncode\n```\n"
+    );
+    expect(html).toContain("<h1");
+    expect(html).toContain("<ul");
+    expect(html).toContain("<li>");
+    expect(html).toContain("<blockquote");
+    expect(html).toContain("<pre");
+    expect(html).toContain("<code");
+    expect(html).not.toMatch(/\sid=/i);
+  });
+
+  it("does not autolink a bare URL", () => {
+    const html = markdownToHtml("Pay at https://pay.example");
+    expect(html).toContain("https://pay.example");
+    expect(html ?? "").not.toContain("<a");
+  });
+
+  it("does not strip a leading --- as YAML frontmatter", () => {
+    const html = markdownToHtml("---\ntitle: secret\n---\nHello invoice");
+    expect(html).toContain("Hello invoice");
+    expect(html).toContain("title: secret");
+  });
+
+  it("escapes raw HTML instead of emitting tags", () => {
+    const html = markdownToHtml(
+      "<script>alert(1)</script>\n<img src=x onerror=alert(1)>"
+    );
+    expect(html ?? "").not.toMatch(/<script/i);
+    expect(html ?? "").not.toMatch(/<img/i);
+    expect(html ?? "").toContain("&lt;script&gt;");
+    expect(html ?? "").toContain("&lt;img");
   });
 
   it("returns null for empty source", () => {
@@ -93,5 +138,10 @@ describe("markdownToHtml", () => {
     const html = markdownToHtml("[x](javascript:alert(1))");
     expect(html ?? "").not.toContain("javascript:");
     expect(html ?? "").not.toContain("alert(1)");
+  });
+
+  it("strips protocol-relative markdown links", () => {
+    const html = markdownToHtml("[x](//evil.test)");
+    expect(html ?? "").not.toContain("//evil.test");
   });
 });

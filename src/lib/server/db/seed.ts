@@ -237,9 +237,17 @@ async function main() {
       const dueDate = randomDateWithinLast3Months();
       invoiceSeq += 1;
 
-      const notes = Math.random() > 0.5 ? "**Important** please review." : null;
+      // Dummy markdown must stay valid under TanStack Markdown (no autolink,
+      // no YAML frontmatter). Local `bun run db:seed` only — do not run
+      // `db:seed:remote`. Do not adopt D1; production D1 is `dolla-holla`.
+      const notes =
+        Math.random() > 0.5
+          ? "**Important** please review before paying."
+          : null;
       const terms =
-        Math.random() > 0.6 ? "_Payment due within 30 days._" : null;
+        Math.random() > 0.6
+          ? "_Payment due within 30 days._ Pay via [this link](https://example.com)."
+          : null;
 
       invoicesData.push({
         clientId: ownedClient.id,

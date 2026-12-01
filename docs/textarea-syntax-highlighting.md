@@ -54,14 +54,14 @@ Svelte wrappers exist, e.g. [`svelte-codemirror-editor`](https://github.com/touc
 
 Paint `Range`s with `::highlight()`; **no token spans**, so caret is not destroyed on repaint.
 
-- [MicroLighter](https://github.com/davatron5000/microlighter): `contenteditable="plaintext-only"` + `highlightAll`. See prior note (global registry; markdown grammar **misses** `*bold*` / `_italic_`).
+- [MicroLighter](https://github.com/davatron5000/microlighter): `contenteditable="plaintext-only"` + `highlightAll`. See prior note (global registry; markdown grammar **misses** `**bold**` / `*italic*`).
 - [`svelte-highlight` `HighlightEditable`](https://github.com/metonym/svelte-highlight) (v7.15+, Jul 2026): default `engine="dom"` (span wrap + caret). Opt-in `engine="css-highlights"` with **silent fallback** to `dom` if `CSS.highlights` missing (README: Chrome 105+ / Safari 17.2+ / Firefox 140+). Still **contenteditable**, not `<textarea>`. `::highlight()` colors only.
 
 Industry has **not** standardized on Highlights for form fields yet. Overlay + Prism/hljs is still what tutorials teach.
 
 ### Grammar note (invoice copy)
 
-Terms hint teaches `*bold*` / `_italic_`. highlight.js markdown has `strong` / `emphasis` classes ([hljs class ref](https://highlightjs.readthedocs.io/) / markdown language). MicroLighter’s markdown grammar does not. Overlay + hljs/Prism markdown matches the hint better than MicroLighter.
+Terms hint teaches `**bold**` / `*italic*` / `[link](url)`. highlight.js markdown has `strong` / `emphasis` classes ([hljs class ref](https://highlightjs.readthedocs.io/) / markdown language). MicroLighter’s markdown grammar does not highlight emphasis. Overlay + hljs/Prism markdown matches the hint better than MicroLighter.
 
 ## What Svelte actually specifies
 
@@ -93,10 +93,10 @@ This repo’s UI split ([ADR 0001](./adr/0001-components-primitives-patterns-and
 
 ## Fit for notes/terms
 
-| Approach | Keep native textarea | Matches `*bold*` hint | Bundle | SvelteKit forms |
+| Approach | Keep native textarea | Matches `**bold**` hint | Bundle | SvelteKit forms |
 | --- | --- | --- | --- | --- |
 | Preview only | yes | n/a (render HTML) | 0 extra | best |
-| Overlay + Prism/hljs markdown | yes | yes (hljs emphasis/strong) | highlighter + markdown | best of highlight options |
+| Overlay + Prism/hljs markdown | yes | yes (`**bold**` / `*italic*`) | highlighter + markdown | best of highlight options |
 | CodeJar / HighlightEditable `dom` | no (unless hidden twin) | yes if hljs | small–medium | extra sync |
 | MicroLighter / `css-highlights` | no | **no** (stock grammar) | tiny | extra sync + baseline floor |
 | CodeMirror 6 + `@codemirror/lang-markdown` | hidden twin | yes | large | `@attach` + submit sync |

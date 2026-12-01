@@ -6,9 +6,9 @@
  * Invoice writes go through `invoice-notes-terms-html.server.ts`; insert/update schemas
  * omit `notesHtml` / `termsHtml` so clients never post raw HTML.
  */
-import { FilterXSS, friendlyAttrValue, safeAttrValue } from "xss";
-import { marked } from "marked";
+import { renderHtml } from "@tanstack/markdown/html";
 import { parse } from "valibot";
+import { FilterXSS, friendlyAttrValue, safeAttrValue } from "xss";
 import type { Maybe } from "#lib/types.ts";
 import {
   sanitizedHtmlSchema,
@@ -41,6 +41,13 @@ const ALLOWED_TAGS = [
 ] as const;
 
 const ALLOWED_HREF_SCHEMES = new Set(["http:", "https:", "mailto:"]);
+
+/** Invoice UGC: no raw HTML, no YAML frontmatter strip, no heading ids. */
+const MARKDOWN_RENDER_OPTIONS = {
+  allowHtml: false,
+  frontmatter: false,
+  headingIds: false,
+} as const;
 
 /** Shared policy for invoice notes/terms HTML. Keep in sync with read-path schema in `sanitized-html.server.ts`. */
 const MARKDOWN_WHITE_LIST: Record<string, string[]> = Object.fromEntries(
@@ -87,10 +94,10 @@ export const markdownToHtml = (source: Maybe<string>): Maybe<SanitizedHTML> => {
   }
 
   try {
-    const html = marked(source, { async: false });
+    const html = renderHtml(source, MARKDOWN_RENDER_OPTIONS);
     return sanitizeMarkdownHtml(html);
   } catch (error) {
-    console.error("Error parsing markdown with marked:", error);
+    console.error("Error parsing markdown with TanStack Markdown:", error);
     return sanitizeMarkdownHtml(source);
   }
 };

@@ -3,7 +3,7 @@ import { highlightMarkdown } from "./highlight-markdown.ts";
 
 describe("highlightMarkdown", () => {
   it("wraps CommonMark emphasis the Terms hint types", () => {
-    const italic = highlightMarkdown("*bold* and _italic_");
+    const italic = highlightMarkdown("**bold** and *italic*");
     expect(italic).toContain('class="token italic"');
     expect(italic).toContain("bold");
     expect(italic).toContain("italic");

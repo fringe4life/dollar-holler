@@ -290,9 +290,9 @@
       />
     {/snippet}
     {#snippet hint()}
-      <span class={css({ fontWeight: "normal" })}
-        >(optional, displayed on invoice)</span
-      >
+      <span class={css({ fontWeight: "normal" })}>
+        (optional, displayed on invoice)
+      </span>
     {/snippet}
   </FormField>
 
@@ -311,7 +311,8 @@
     {/snippet}
     {#snippet hint()}
       <p class={css({ fontSize: "xs", color: "textMuted" })}>
-        Formatting tips: <strong>*bold*</strong>, <em>_italic_</em>
+        Formatting tips: <strong>**bold**</strong>, <em>*italic*</em>,
+        [link](https://example.com)
       </p>
     {/snippet}
   </FormField>

@@ -7,7 +7,7 @@
     "better-auth": "1.7.29",
     "drizzle-orm": "1.0.0-rc.6",
     "effect": "4.1.7",
-    "ogygia": "0.15.1",
+    "ogygia": "0.16.3",
     "prismjs": "1.30.0",
     "uuidv7": "1.2.1",
     "valibot": "1.5.0",
@@ -26,7 +26,7 @@
     "@fontsource-variable/source-sans-3": "5.3.1",
     "@fontsource/kalam": "5.3.0",
     "@fontsource/space-mono": "5.3.0",
-    "@ogygia/devtools": "0.15.1",
+    "@ogygia/devtools": "0.16.3",
     "@pandacss/dev": "2.6.0",
     "@pandacss/eslint-plugin": "2.6.0",
     "@pandacss/mcp": "2.6.0",
@@ -66,7 +66,7 @@
     "tsx": "4.23.15",
     "typescript": "6.0.2",
     "typescript-eslint": "8.74.0",
-    "vite": "8.4.0",
+    "vite": "8.4.1",
     "vite-devtools-svelte": "0.7.0",
     "vite-plugin-devtools-json": "1.1.2"
   },
@@ -91,7 +91,7 @@
     "format": "prettier --write . --experimental-cli",
     "format:check": "prettier --check . --experimental-cli",
     "stylelint": "stylelint \"src/**/*.css\"",
-    "check": "bun run lint && bun run format:check && bun run stylelint && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check": "bun run lint && bun run format:check && bun run stylelint && bun run check:tokens && bun run check:brand && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "typecheck": "bun run panda:build && svelte-check --tsconfig ./tsconfig.json",
     "tsc": "./node_modules/@typescript/native/bin/tsc --noEmit",
@@ -125,7 +125,9 @@
     "fallow:boundaries": "bun run fallow:prepare && fallow list --boundaries",
     "fallow:boundary-violations": "bun run fallow:prepare && fallow dead-code --boundary-violations",
     "fallow:audit": "bun run fallow:prepare && fallow audit --gate new-only",
-    "fallow:dupes": "bun run fallow:prepare && fallow dupes"
+    "fallow:dupes": "bun run fallow:prepare && fallow dupes",
+    "check:tokens": "bun ./scripts/check-error-page-tokens.ts",
+    "check:brand": "bun ./scripts/check-brand.ts"
   },
   "type": "module",
   "version": "0.9.5",
@@ -136,13 +138,13 @@
     "brace-expansion@<2": "1.1.21",
     "brace-expansion": "5.0.12",
     "fast-uri": "3.1.9",
-    "hono": "4.13.11",
+    "hono": "4.13.16",
     "ip-address": "10.7.4",
     "proxy-addr": "2.0.8",
     "source-map-js": "1.2.2",
     "undici": "7.30.1",
     "@sentry/bundler-plugins": {
-      "glob": "14.0.3",
+      "glob": "14.0.6",
       "minimatch": "11.0.2"
     }
   },

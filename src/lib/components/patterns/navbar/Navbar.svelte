@@ -5,6 +5,7 @@
   import { afterNavigate } from "$app/navigation";
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { BRAND_NAME } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
   import { logout } from "#features/auth/auth.remote.ts";
@@ -52,7 +53,7 @@
    * native replace after a successful logout.
    *
    * @remarks
-   * Still required on `@sveltejs/kit@3.1.1` + `ogygia@0.12.2`.
+   * Still required on `@sveltejs/kit@3.4.1` + `ogygia@0.16.3`.
    * Drop when remote redirects honor `data-sveltekit-reload`; re-verify
    * logout → login without a manual refresh.
    *
@@ -147,7 +148,7 @@
       <div class={css({ marginBlock: 10, marginBlockEnd: 24 })}>
         <a data-sveltekit-reload href={resolve("/")}>
           <img
-            alt="Doller Holla company logo"
+            alt={`${BRAND_NAME} logo`}
             class={css({ marginInline: "auto", zIndex: 0 })}
             src={asset("images/logo.svg")}
           />

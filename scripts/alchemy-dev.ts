@@ -2,13 +2,15 @@
  * Local `alchemy dev` so Vite SSR gets Cloudflare bindings.
  *
  * Exact command:
- *   bun run panda:build && bun x varlock run -- bun x alchemy dev --stage dev
+ *   bun run panda:build && bun x varlock run -- bun x alchemy dev --stage local
  *
  * `bun vite dev` alone is Node SSR with no Worker env. This wrapper is
  * `bun run dev` after `panda:build`.
  *
- * D1 stays on Alchemy's local provider (`.alchemy/local/d1`). Live D1
- * `dolla-holla` is `bun run alchemy:deploy`, not `alchemy dev`. No adopt.
+ * D1 stays on Alchemy's local provider (`.alchemy/local/d1`) under
+ * `--stage local`. Live D1 `dolla-holla` is `bun run alchemy:deploy`
+ * (`--stage dev`). Same stage would treat a mode switch as replace-and-delete
+ * of the live database. No adopt.
  * Public hostname is `dolla-holla.org` on the Website resource (deploy).
  *
  * If Cloudflare credentials are missing, a gitignored local-only profile
@@ -16,14 +18,16 @@
  * not a deploy login.
  */
 import { spawnSync } from "node:child_process";
-import { LIVE_PRODUCTION_D1_UUID } from "../alchemy.run.ts";
+import {
+  ALCHEMY_LOCAL_STAGE,
+  LIVE_PRODUCTION_D1_UUID,
+} from "../alchemy.run.ts";
 import {
   applyLocalAlchemyD1Migrations,
   ensureLocalAlchemyProfile,
 } from "./alchemy-d1.ts";
 
-export const ALCHEMY_DEV_COMMAND =
-  "bun run panda:build && bun x varlock run -- bun x alchemy dev --stage dev";
+export const ALCHEMY_DEV_COMMAND = `bun run panda:build && bun x varlock run -- bun x alchemy dev --stage ${ALCHEMY_LOCAL_STAGE}`;
 
 if (process.env.__VARLOCK_RUN !== "1") {
   console.error(
@@ -50,7 +54,7 @@ if (process.env.ALCHEMY_HOME?.endsWith(".alchemy/home") === true) {
 
 const result = spawnSync(
   process.execPath,
-  ["x", "alchemy", "dev", "--stage", "dev"],
+  ["x", "alchemy", "dev", "--stage", ALCHEMY_LOCAL_STAGE],
   { env: process.env, stdio: "inherit" }
 );
 

@@ -112,8 +112,8 @@
     </FormField>
   </div>
   {#snippet submit({ pending })}
-    <LoaderButton class="group" {pending}
-      ><Check class={buttonIcon({ icon: "check" })} /> Save</LoaderButton
-    >
+    <LoaderButton class="group" {pending}>
+      <Check class={buttonIcon({ icon: "check" })} /> Save
+    </LoaderButton>
   {/snippet}
 </Form>

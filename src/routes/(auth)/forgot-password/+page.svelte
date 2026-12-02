@@ -3,12 +3,13 @@
     wake: "load",
   };
   import { authHeading } from "#features/auth/styles.ts";
+  import { BRAND_NAME } from "#lib/brand.ts";
 </script>
 
 <svelte:head>
-  <title>Reset Dollar Holler account password</title>
+  <title>Reset {BRAND_NAME} account password</title>
   <meta
-    content="Request a password reset email for your Dollar Holler invoice account."
+    content="Request a password reset email for your {BRAND_NAME} invoice account."
     name="description"
   />
 </svelte:head>

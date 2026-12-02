@@ -2,12 +2,13 @@
   import { css } from "#styled-system/css/css.js";
   import { center } from "#styled-system/patterns/index.js";
   import { asset } from "$app/paths";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
 </script>
 
 <svelte:head>
-  <title>Thank You! | Doller Holla</title>
+  <title>{pageTitle("Thank You!")}</title>
   <meta
-    content="Payment received. Thank you for using Dollar Holler invoices."
+    content="Payment received. Thank you for using {BRAND_NAME} invoices."
     name="description"
   />
 </svelte:head>

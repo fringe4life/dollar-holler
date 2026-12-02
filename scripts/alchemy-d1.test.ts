@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
+  ALCHEMY_DEPLOY_STAGE,
+  ALCHEMY_LOCAL_STAGE,
   APP_NAME,
   D1_NAME,
   LIVE_PRODUCTION_D1_UUID,
@@ -83,6 +85,10 @@ describe("alchemy local D1", () => {
     expect("DOLLA_HOLLA_LOGICAL_ID" in alchemyRun).toBe(false);
     expect(ALCHEMY_LOCAL_PERSIST_DIR.endsWith(".alchemy/local")).toBe(true);
     expect(alchemyDatabaseStatePath()).toContain(APP_NAME);
+    expect(alchemyDatabaseStatePath()).toContain(`/${ALCHEMY_LOCAL_STAGE}/`);
+    expect(alchemyDatabaseStatePath()).not.toContain(
+      `/${ALCHEMY_DEPLOY_STAGE}/`
+    );
     expect(alchemyDatabaseStatePath()).toContain("Database.json");
   });
 

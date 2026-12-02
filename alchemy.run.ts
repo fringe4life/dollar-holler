@@ -24,8 +24,9 @@
  * `PUBLIC_BASE_URL` are `Cloudflare.Worker.URL` so they follow that host
  * on deploy and the Vite URL under `alchemy dev`.
  *
- * Local `alchemy dev` / `db:migrate` use the local provider and persist
- * under `.alchemy/local/d1`. They do not call Cloudflare.
+ * Local `alchemy dev` / `db:migrate` use `--stage local` so they never
+ * read live `Database.json` from `--stage dev`. Persist is
+ * `.alchemy/local/d1`. They do not call Cloudflare.
  *
  * `Alchemy.localState()` avoids bootstrapping the account Worker
  * `alchemy-state-store`. Stages `prod` and `production` are refused.
@@ -53,6 +54,17 @@ export const COMPATIBILITY_DATE = "2026-11-02";
 
 /** Worker and Alchemy stack name. Not the Cloudflare D1 name. */
 export const APP_NAME = "dollar-holler";
+
+/** Live `alchemy deploy` stage. State under `.alchemy/state/<app>/dev`. */
+export const ALCHEMY_DEPLOY_STAGE = "dev";
+
+/**
+ * Local `alchemy dev` / `db:migrate` stage. Separate from
+ * {@link ALCHEMY_DEPLOY_STAGE} so a live Database UUID is never opened as
+ * the `.alchemy/local/d1` simulator (Alchemy treats a mode switch as
+ * replace-and-delete).
+ */
+export const ALCHEMY_LOCAL_STAGE = "local";
 
 /** Cloudflare D1 name. The only D1 resource Alchemy declares. */
 export const D1_NAME = "dolla-holla";
@@ -135,7 +147,7 @@ export default Alchemy.Stack(
     if (FORBIDDEN_STAGES.has(stage)) {
       return yield* Effect.die(
         new Error(
-          `alchemy stack refuses stage "${stage}". Deploy with --stage dev. Worker name stays ${APP_NAME}; D1 name stays ${D1_NAME}.`
+          `alchemy stack refuses stage "${stage}". Deploy with --stage ${ALCHEMY_DEPLOY_STAGE}. Local alchemy dev uses --stage ${ALCHEMY_LOCAL_STAGE}. Worker name stays ${APP_NAME}; D1 name stays ${D1_NAME}.`
         )
       );
     }

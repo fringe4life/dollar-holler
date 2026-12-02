@@ -5,7 +5,7 @@
 </script>
 
 <RouteError
-  heading="Not Found!"
-  message={page.error?.message ?? ""}
+  detail={page.error?.message}
   minBlockSize={css({ minBlockSize: "calc(100dvh - var(--spacing-16))" })}
+  status={page.status}
 />

@@ -30,19 +30,18 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { ENV } from "varlock/env";
 import {
+  ALCHEMY_LOCAL_STAGE,
   APP_NAME,
   D1_MIGRATIONS_DIR,
   LIVE_PRODUCTION_D1_UUID,
 } from "../alchemy.run.ts";
-
-const ALCHEMY_STAGE = "dev";
 export const ALCHEMY_LOCAL_PERSIST_DIR = join(
   process.cwd(),
   ".alchemy",
   "local"
 );
 
-export const alchemyDatabaseStatePath = (stage = ALCHEMY_STAGE): string =>
+export const alchemyDatabaseStatePath = (stage = ALCHEMY_LOCAL_STAGE): string =>
   join(process.cwd(), ".alchemy", "state", APP_NAME, stage, "Database.json");
 
 /** Local simulator rows are `dev:` ids. The existing live UUID is never a local persist key. */
@@ -137,7 +136,7 @@ type AlchemyDatabaseState = {
   providerMode?: string;
 };
 
-const readLocalAlchemyDatabaseId = (stage = ALCHEMY_STAGE): string => {
+const readLocalAlchemyDatabaseId = (stage = ALCHEMY_LOCAL_STAGE): string => {
   const path = alchemyDatabaseStatePath(stage);
   if (!existsSync(path)) {
     throw new Error(
@@ -544,7 +543,7 @@ export const applyLocalAlchemyD1Migrations = async (): Promise<void> => {
     Effect.gen(function* () {
       const planned = yield* Alchemist.plan({
         stack,
-        stage: ALCHEMY_STAGE,
+        stage: ALCHEMY_LOCAL_STAGE,
         operation: "deploy",
         dev: true,
         adopt: false,

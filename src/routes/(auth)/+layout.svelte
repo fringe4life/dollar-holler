@@ -2,6 +2,7 @@
   import { css } from "#styled-system/css/css.js";
   import { grid, gridItem } from "#styled-system/patterns/index.js";
   import { asset } from "$app/paths";
+  import { BRAND_NAME } from "#lib/brand.ts";
   import ThemeCookieHydrate from "#lib/theme/ThemeCookieHydrate.svelte" with {
     wake: "load",
   };
@@ -47,7 +48,7 @@
       })}
     >
       <img
-        alt="The Doller Holla"
+        alt={`${BRAND_NAME} logo`}
         class={css({ marginInline: "auto" })}
         src={asset("images/logo.svg")}
       />

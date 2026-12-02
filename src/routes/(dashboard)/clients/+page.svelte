@@ -1,6 +1,7 @@
 <script lang="ts">
   import { css } from "#styled-system/css/css.js";
   import { page } from "$app/state";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import BoundaryError from "#lib/components/patterns/BoundaryError.svelte";
   import BlankState from "#features/clients/components/BlankState.svelte";
@@ -72,9 +73,9 @@
 </script>
 
 <svelte:head>
-  <title>Clients | Dollar Holler</title>
+  <title>{pageTitle("Clients")}</title>
   <meta
-    content="Browse, search, and manage client records in Dollar Holler."
+    content="Browse, search, and manage client records in {BRAND_NAME}."
     name="description"
   />
 </svelte:head>
@@ -175,8 +176,8 @@
 >
   {#snippet descriptionSnippet(client)}
     This will delete Client:
-    <span class={css({ color: "destructive" })}
-      >{client?.name ?? "Unknown"}</span
-    >
+    <span class={css({ color: "destructive" })}>
+      {client?.name ?? "Unknown"}
+    </span>
   {/snippet}
 </ConfirmDelete>

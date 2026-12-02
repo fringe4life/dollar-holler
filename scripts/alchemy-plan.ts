@@ -11,13 +11,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { ALCHEMY_LOCAL_STAGE } from "../alchemy.run.ts";
 import * as Alchemist from "alchemy/Alchemist";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 
-const STAGE = "dev";
+const STAGE = ALCHEMY_LOCAL_STAGE;
 
 const refused = process.argv
   .slice(2)

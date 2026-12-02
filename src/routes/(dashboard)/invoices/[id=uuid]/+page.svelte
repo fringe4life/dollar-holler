@@ -9,6 +9,7 @@
   import { goto } from "$app/navigation";
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import {
     getInvoiceDetail,
@@ -31,21 +32,9 @@
   let { params }: PageProps = $props();
   const toast = getToast();
   const invoiceId = $derived(params.id); // CursorId, no assert
-  /**
-   * Workaround: await Kit remotes sequentially — `$derived(await Promise.all([...]))`
-   * refetch-loops forever under experimental.async.
-   *
-   * @remarks
-   * Still required on svelte@5.57.1 / @sveltejs/kit@3.0.0.
-   * Drop when upstream ships a fix; re-verify before deleting.
-   *
-   * @see https://github.com/sveltejs/svelte/issues/18662 — open
-   * @see https://github.com/sveltejs/svelte/pull/18880 — fix in flight
-   * @see https://github.com/sveltejs/kit/issues/15767 — closed (mis-filed; Svelte bug)
-   * @see https://github.com/fringe4life/dollar-holler/issues/105 — tracking
-   */
-  const detail = $derived(await getInvoiceDetail(invoiceId));
-  const settings = $derived(await getSettings());
+  const [detail, settings] = $derived(
+    await Promise.all([getInvoiceDetail(invoiceId), getSettings()])
+  );
 
   const invoice = $derived(detail.invoice);
   const lineItems = $derived(detail.lineItems ?? []);
@@ -105,11 +94,11 @@
 </script>
 
 <svelte:head>
-  <title>Invoice {invoice.invoiceNumber} | Dollar Holler</title>
+  <title>{pageTitle(`Invoice ${invoice.invoiceNumber}`)}</title>
   <meta
     content={client
-      ? `View invoice ${invoice.invoiceNumber} for ${client.name} and record payment in Dollar Holler.`
-      : `View invoice ${invoice.invoiceNumber} and record payment in Dollar Holler.`}
+      ? `View invoice ${invoice.invoiceNumber} for ${client.name} and record payment in ${BRAND_NAME}.`
+      : `View invoice ${invoice.invoiceNumber} and record payment in ${BRAND_NAME}.`}
     name="description"
   />
 </svelte:head>
@@ -154,8 +143,10 @@
             color: "linkMuted",
             textDecoration: { base: "underline", _hover: "none" },
           })}
-          href={resolve("settings")}>Add your contact information.</a
+          href={resolve("settings")}
         >
+          Add your contact information.
+        </a>
       </div>
     {/if}
   </div>
@@ -239,9 +230,9 @@
         gap: 2,
       })}
     >
-      <Button onclick={printInvoice} size="short" variant="outline"
-        >Print</Button
-      >
+      <Button onclick={printInvoice} size="short" variant="outline">
+        Print
+      </Button>
       <Button onclick={copyLink} size="short">Copy Link</Button>
       {@render statusActions()}
     </div>

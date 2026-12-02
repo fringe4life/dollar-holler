@@ -72,8 +72,10 @@
     })
   )}
   data-sveltekit-replacestate
-  href={getBackUrl}><Arrow /></a
+  href={getBackUrl}
 >
+  <Arrow />
+</a>
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 <div
   class={css({

@@ -59,8 +59,11 @@
   {#if amount === undefined}
     <Skeleton class={clientSummarySkeletonLine} style="inline-size: 6rem" />
   {:else}
-    <span class={cx(money(), clientTotalsAmount({ bucket }))} data-role="amount"
-      >{amount}</span
+    <span
+      class={cx(money(), clientTotalsAmount({ bucket }))}
+      data-role="amount"
     >
+      {amount}
+    </span>
   {/if}
 </button>

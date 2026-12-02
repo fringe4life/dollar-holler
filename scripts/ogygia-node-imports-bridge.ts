@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 
-type ImportsBridge = {
+export type ImportsBridge = {
   /** Bare name after stripping `#` (`styled-system`, `lib`, …). */
   bare: string;
   /** Project-relative directory or file target without leading `./`. */
@@ -14,7 +14,7 @@ type ImportsBridge = {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-const readImportsBridges = (root: string): ImportsBridge[] => {
+export const readImportsBridges = (root: string): ImportsBridge[] => {
   const pkgPath = path.join(root, "package.json");
   const parsed: unknown = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
   if (!isRecord(parsed)) {
@@ -42,17 +42,20 @@ const readImportsBridges = (root: string): ImportsBridge[] => {
   return bridges;
 };
 
-const resolveBridgeId = (
+export const resolveBridgeId = (
   id: string,
   bridges: ImportsBridge[],
   root: string
 ): string | undefined => {
   for (const { bare, dest, star } of bridges) {
-    if (id === bare) {
+    if (id === bare || id === dest) {
       return path.resolve(root, dest);
     }
     if (star && id.startsWith(`${bare}/`)) {
       return path.resolve(root, dest, id.slice(bare.length + 1));
+    }
+    if (star && id.startsWith(`${dest}/`)) {
+      return path.resolve(root, dest, id.slice(dest.length + 1));
     }
   }
   return undefined;
@@ -61,14 +64,34 @@ const resolveBridgeId = (
 const shouldSkipBareId = (id: string): boolean =>
   id.startsWith("\0") || id.startsWith("virtual:") || id.startsWith("#");
 
-const matchesImportsBridge = (id: string, bridges: ImportsBridge[]): boolean =>
+/** `lib/styles.ts` (stripped `#`) or `src/lib/styles.ts` (imports dest). */
+export const matchesImportsBridge = (
+  id: string,
+  bridges: ImportsBridge[]
+): boolean =>
   bridges.some(
-    ({ bare, star }) => id === bare || (star && id.startsWith(`${bare}/`))
+    ({ bare, dest, star }) =>
+      id === bare ||
+      id === dest ||
+      (star && (id.startsWith(`${bare}/`) || id.startsWith(`${dest}/`)))
   );
 
-/** Only remap from ogygia’s virtual island modules (where `#` collapses). */
-const isOgygiaVirtualImporter = (importer: string | undefined): boolean =>
-  typeof importer === "string" && importer.includes("virtual:ogygia/");
+/**
+ * Ogygia 0.12 used `virtual:ogygia/island/…`. 0.16 uses `ogygia:region/entry/…`
+ * (and `\0ogygia:…` once Vite resolves the scheme).
+ */
+export const isOgygiaVirtualImporter = (
+  importer: string | undefined
+): boolean => {
+  if (typeof importer !== "string") {
+    return false;
+  }
+  return (
+    importer.includes("virtual:ogygia/") ||
+    importer.startsWith("ogygia:") ||
+    importer.startsWith("\0ogygia:")
+  );
+};
 
 /**
  * Vite `resolveId` bridge used from `vite.config.ts` (pin-comment lives there).
@@ -94,11 +117,20 @@ export const ogygiaNodeImportsBridge = (): Plugin => {
       ) {
         return undefined;
       }
-      // Prefer re-attaching `#` so Vite's native imports map can win.
-      const viaHash = await this.resolve(`#${id}`, undefined, {
-        skipSelf: true,
-      });
-      return viaHash ?? resolveBridgeId(id, bridges, root);
+      // Dest-relative ids (`src/lib/styles.ts`) are already on disk.
+      // Bare ids (`lib/styles.ts`, `styled-system/css/cx.js`) retry `#…`.
+      const destHit = bridges.some(
+        ({ dest, star }) => id === dest || (star && id.startsWith(`${dest}/`))
+      );
+      if (!destHit) {
+        const viaHash = await this.resolve(`#${id}`, undefined, {
+          skipSelf: true,
+        });
+        if (viaHash) {
+          return viaHash;
+        }
+      }
+      return resolveBridgeId(id, bridges, root);
     },
   };
 };

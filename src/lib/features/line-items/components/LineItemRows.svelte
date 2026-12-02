@@ -119,8 +119,9 @@
     class={gridItem({ display: { _print: "none" }, gridArea: "addLineItem" })}
   >
     {#if props.mode !== "view"}
-      <Button onclick={props.addLineItem} variant="textOnly">+ Line Item</Button
-      >
+      <Button onclick={props.addLineItem} variant="textOnly">
+        + Line Item
+      </Button>
     {/if}
   </div>
   <div
@@ -176,8 +177,10 @@
         insetBlockStart: 2,
         insetInlineEnd: 0,
         position: "absolute",
-      })}>%</span
+      })}
     >
+      %
+    </span>
   </div>
   <div
     class={cx(

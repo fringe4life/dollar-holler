@@ -95,9 +95,9 @@
     <input {...props.fieldAttrs.id} />
   {/if}
   <div class={gridItem({ gridArea: "description", position: "relative" })}>
-    <label class={lineItemLabel} for="description-{props.lineItem.id}"
-      >Description</label
-    >
+    <label class={lineItemLabel} for="description-{props.lineItem.id}">
+      Description
+    </label>
     <input
       class={descriptionStyles.input}
       disabled={!isEditable}
@@ -115,9 +115,9 @@
   </div>
 
   <div class={gridItem({ position: "relative", gridArea: "unitPrice" })}>
-    <label class={priceStyles.label} for="unitPrice-{props.lineItem.id}"
-      >Unit Price</label
-    >
+    <label class={priceStyles.label} for="unitPrice-{props.lineItem.id}">
+      Unit Price
+    </label>
     <input
       class={cx(priceStyles.input, money())}
       disabled={!isEditable}
@@ -132,8 +132,9 @@
     />
   </div>
   <div class={gridItem({ gridArea: "quantity", position: "relative" })}>
-    <label class={qtyStyles.label} for="quantity-{props.lineItem.id}">Qty</label
-    >
+    <label class={qtyStyles.label} for="quantity-{props.lineItem.id}">
+      Qty
+    </label>
     <input
       class={qtyStyles.input}
       disabled={!isEditable}
@@ -151,9 +152,9 @@
     />
   </div>
   <div class={gridItem({ gridArea: "amount" })}>
-    <label class={amountStyles.label} for="amount-{props.lineItem.id}"
-      >Amount</label
-    >
+    <label class={amountStyles.label} for="amount-{props.lineItem.id}">
+      Amount
+    </label>
     <input
       class={cx(amountStyles.input, money())}
       disabled={props.mode === "view"}
@@ -193,8 +194,10 @@
             props.removeLineItem(props.lineItem.id);
           }
         }}
-        variant="ghost"><Shredder /></Button
+        variant="ghost"
       >
+        <Shredder />
+      </Button>
     {/if}
   </div>
 </div>

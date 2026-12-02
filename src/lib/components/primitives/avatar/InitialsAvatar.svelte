@@ -106,6 +106,6 @@
   );
 </script>
 
-<span aria-hidden="true" class={cx(avatarClass({ size }), backgroundClass)}
-  >{initials}</span
->
+<span aria-hidden="true" class={cx(avatarClass({ size }), backgroundClass)}>
+  {initials}
+</span>

@@ -137,9 +137,9 @@
               ></span>
               {entry.label}
             </span>
-            <span class={cx(money(), clientSummaryReadoutAmount)}
-              >{entry.amount}</span
-            >
+            <span class={cx(money(), clientSummaryReadoutAmount)}>
+              {entry.amount}
+            </span>
           </div>
         {/if}
       {/each}

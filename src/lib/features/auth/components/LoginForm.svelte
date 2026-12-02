@@ -34,17 +34,19 @@
   <FormField forId="password" issues={login.fields._password.issues()}>
     {#snippet children({ errorId })}
       <div class={between()}>
-        <Label class={css({ color: "authLabel" })} for="password"
-          >Password</Label
-        >
+        <Label class={css({ color: "authLabel" })} for="password">
+          Password
+        </Label>
         <a
           class={css({
             color: "authLink",
             fontSize: "sm",
             textDecoration: { base: "underline", _hover: "none" },
           })}
-          href={resolve("forgot-password")}>Forgot Password</a
+          href={resolve("forgot-password")}
         >
+          Forgot Password
+        </a>
       </div>
       <Input
         id="password"
@@ -69,8 +71,10 @@
     >
       <a
         class={css({ textDecoration: { base: "underline", _hover: "none" } })}
-        href={resolve("signup")}>Don't have an account yet?</a
+        href={resolve("signup")}
       >
+        Don't have an account yet?
+      </a>
     </p>
   {/snippet}
 </Form>

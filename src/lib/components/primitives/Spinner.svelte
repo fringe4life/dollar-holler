@@ -56,6 +56,8 @@
       position: "absolute",
       whiteSpace: "nowrap",
       width: "1px",
-    })}>{label}</span
+    })}
   >
+    {label}
+  </span>
 </div>

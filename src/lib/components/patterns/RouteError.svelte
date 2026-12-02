@@ -3,22 +3,33 @@
   import { cx } from "#styled-system/css/cx.js";
   import { center } from "#styled-system/patterns/index.js";
   import { asset } from "$app/paths";
+  import {
+    routeErrorCopy,
+    routeErrorMessage,
+    routeErrorTitle,
+  } from "#lib/utils/route-error-copy.ts";
 
   interface Props {
-    heading: string;
-    message: string;
+    /** Status Kit reported for this boundary; drives the heading and the copy. */
+    status: number;
+    /**
+     * Message from an expected error, such as a query's
+     * `error(404, "Invoice not found")`. Only passed through below 500, because
+     * an unknown error's message is never safe to show.
+     */
+    detail?: string;
     minBlockSize?: string;
-    subheading?: string;
-    title?: string;
   }
 
   let {
-    heading,
-    message,
+    status,
+    detail,
     minBlockSize = css({ minBlockSize: "100dvh" }),
-    subheading,
-    title = "Not Found! | Doller Holla",
   }: Props = $props();
+
+  const copy = $derived(routeErrorCopy(status));
+  const message = $derived(routeErrorMessage(status, detail));
+  const title = $derived(routeErrorTitle(status));
 
   const layoutClass = center({
     backgroundImage: "var(--bg-error)",
@@ -59,10 +70,8 @@
   style:--bg-error={`url('${asset("images/bg-error.svg")}')`}
 >
   <div>
-    <h1 class={headingClass}>{heading}</h1>
-    {#if subheading}
-      <p class={subheadingClass}>{subheading}</p>
-    {/if}
+    <h1 class={headingClass}>{status}</h1>
+    <p class={subheadingClass}>{copy.subheading}</p>
     <p class={messageClass}>{message}</p>
   </div>
 </div>

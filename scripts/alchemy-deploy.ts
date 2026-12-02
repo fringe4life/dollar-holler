@@ -10,6 +10,7 @@
  * Exact command: `varlock run -- bun ./scripts/alchemy-deploy.ts`
  */
 import { spawnSync } from "node:child_process";
+import { ALCHEMY_DEPLOY_STAGE } from "../alchemy.run.ts";
 import {
   alchemyDeployArgvRefusesAdopt,
   alchemyProfileOnlyEnv,
@@ -33,7 +34,7 @@ if (process.env.__VARLOCK_RUN !== "1") {
 
 const result = spawnSync(
   process.execPath,
-  ["x", "alchemy", "deploy", "--stage", "dev"],
+  ["x", "alchemy", "deploy", "--stage", ALCHEMY_DEPLOY_STAGE],
   { env: alchemyProfileOnlyEnv(), stdio: "inherit" }
 );
 

@@ -87,11 +87,9 @@
         <span aria-hidden="true">←</span>
         Swipe
       </button>
-      <span
-        >{isActive
-          ? "Archive · Delete · View"
-          : "Activate · Delete · View"}</span
-      >
+      <span>
+        {isActive ? "Archive · Delete · View" : "Activate · Delete · View"}
+      </span>
     </div>
   {/snippet}
 

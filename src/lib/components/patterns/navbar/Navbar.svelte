@@ -168,7 +168,11 @@
           <NavbarItem {href} isActive={isActive(href, path)} {title} />
         {/each}
         <li class={navItemLiClass}>
-          <form {...logout} data-sveltekit-reload data-sveltekit-replacestate>
+          <form
+            {...logout.enhance(submitLogout)}
+            data-sveltekit-reload
+            data-sveltekit-replacestate
+          >
             <button
               class={navItemControlClass}
               disabled={logout.pending > 0}

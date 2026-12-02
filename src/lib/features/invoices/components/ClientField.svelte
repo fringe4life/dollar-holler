@@ -86,8 +86,10 @@
             newClient.email = "";
           }}
           size="sm"
-          variant="outline">+ Client</Button
+          variant="outline"
         >
+          + Client
+        </Button>
       </div>
     {:else}
       <input
@@ -116,8 +118,10 @@
             newClient = blankClient();
           }}
           size="sm"
-          variant="outline">Existing Client</Button
+          variant="outline"
         >
+          Existing Client
+        </Button>
       </div>
     {/if}
   {/snippet}

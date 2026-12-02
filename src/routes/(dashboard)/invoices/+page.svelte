@@ -2,6 +2,7 @@
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
   import { page } from "$app/state";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
   import BoundaryError from "#lib/components/patterns/BoundaryError.svelte";
@@ -65,9 +66,9 @@
 </script>
 
 <svelte:head>
-  <title>Invoices | Dollar Holler</title>
+  <title>{pageTitle("Invoices")}</title>
   <meta
-    content="Create, send, and track invoices for your clients in Dollar Holler."
+    content="Create, send, and track invoices for your clients in {BRAND_NAME}."
     name="description"
   />
 </svelte:head>
@@ -163,12 +164,12 @@
 >
   {#snippet descriptionSnippet(invoice)}
     This will delete the invoice to
-    <span class={css({ color: "destructive" })}
-      >{invoice?.name ?? "Unknown"}</span
-    >
+    <span class={css({ color: "destructive" })}>
+      {invoice?.name ?? "Unknown"}
+    </span>
     for
-    <span class={cx(money(), css({ color: "destructive" }))}
-      >{formatTotal(invoice?.total ?? 0)}</span
-    >
+    <span class={cx(money(), css({ color: "destructive" }))}>
+      {formatTotal(invoice?.total ?? 0)}
+    </span>
   {/snippet}
 </ConfirmDelete>

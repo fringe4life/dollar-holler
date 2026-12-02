@@ -44,6 +44,38 @@ const isBunTest = (id: string): boolean => {
  * as Cloudflare agents' turndown stub and open-seo's load-on-resolved-path.
  * Not an OpenTelemetry stub.
  */
+const XSS_CJS_SHIM = fileURLToPath(
+  new URL("./xss-cjs-shim.ts", import.meta.url)
+);
+
+export const isXssPackageId = (id: string): boolean => {
+  const path = posixId(id);
+  if (path.endsWith("/xss-cjs-shim.ts")) {
+    return false;
+  }
+  return path === "xss" || path.includes("/xss/lib/");
+};
+
+/**
+ * Alchemy `dev` is not Vite `command: "serve"`, so `apply: "serve"` never
+ * ran. The SSR module runner also evals `ssr.noExternal` CJS from disk and
+ * skips `transform`. Resolve `xss` to an ESM shim instead. Skip in
+ * `production` so Worker/Rolldown still converts CJS itself.
+ */
+export const xssCjsDevSsr = (mode: string): Plugin => ({
+  enforce: "pre",
+  name: "xss-cjs-dev-ssr",
+  resolveId: {
+    filter: { id: /(?:^xss$|[/\\]xss[/\\])/ },
+    handler(source: string) {
+      if (mode === "production" || !isXssPackageId(source)) {
+        return null;
+      }
+      return XSS_CJS_SHIM;
+    },
+  },
+});
+
 export const workerEmptyStubs = (): Plugin => ({
   enforce: "pre",
   name: "worker-empty-stubs",

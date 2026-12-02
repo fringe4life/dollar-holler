@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth/minimal";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { Context, Effect, Layer, ManagedRuntime, Redacted } from "effect";
 import { getRequestEvent } from "$app/server";
+import { BRAND_NAME } from "#lib/brand.ts";
 import { db } from "#lib/server/db/index.ts";
 import { schemaTables } from "#lib/server/db/schema.ts";
 import { Env } from "#lib/server/effect/env.ts";
@@ -53,7 +54,7 @@ const createAuth = (env: {
       "*.pages.dev",
       "dolla-holla.org",
     ],
-    appName: "Dollar Holler",
+    appName: BRAND_NAME,
     basePath: "/api/auth",
     // String fallback for cookies; allowedHosts covers Host. svelteKitHandler
     // still compares request origin to this string, so hooks dispatch `/api/auth`.

@@ -5,7 +5,7 @@
   import { afterNavigate } from "$app/navigation";
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
+  import { BRAND_NAME } from "#lib/brand.ts";
   import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
   import { logout } from "#features/auth/auth.remote.ts";
   import { isActive } from "#lib/utils/is-active.ts";
@@ -13,7 +13,6 @@
   import NavbarMenuButton from "./NavbarMenuButton.svelte";
   import { navItemControlClass, navItemLiClass } from "./nav-item-styles";
 
-  const toast = getToast();
   const NAVIGATION_ID = "primary-navigation";
 
   const navItems = [
@@ -43,30 +42,6 @@
   };
 
   afterNavigate(() => navElement?.hidePopover());
-
-  /**
-   * Workaround: remote `form()` redirects use Kit `_goto` and ignore
-   * `data-sveltekit-reload` on the form. Auth is prerendered `csr = false`
-   * ogygia; SPA from the dashboard leaves the login island dead until a hard
-   * refresh. Mirror the logo link (`data-sveltekit-reload`) then force a
-   * native replace after a successful logout.
-   *
-   * @remarks
-   * Still required on `@sveltejs/kit@3.1.1` + `ogygia@0.12.2`.
-   * Drop when remote redirects honor `data-sveltekit-reload`; re-verify
-   * logout → login without a manual refresh.
-   *
-   * @see https://github.com/sveltejs/kit/issues/14802 — open: adjacent, remote form state after nav
-   * @see https://ogygiajs.dev/docs/data-state/remote-functions — ogygia treats invalidateAll as a soft seed refresh (no island remount)
-   * @see https://github.com/fringe4life/dollar-holler/issues/309 — tracking
-   */
-  const submitLogout: Parameters<typeof logout.enhance>[0] = async (form) => {
-    if (!(await form.submit())) {
-      toast.error("Logout failed");
-      return;
-    }
-    location.replace(resolve("login"));
-  };
 
   const navLayer = css({
     blockSize: "100dvh",
@@ -147,7 +122,7 @@
       <div class={css({ marginBlock: 10, marginBlockEnd: 24 })}>
         <a data-sveltekit-reload href={resolve("/")}>
           <img
-            alt="Doller Holla company logo"
+            alt={`${BRAND_NAME} logo`}
             class={css({ marginInline: "auto", zIndex: 0 })}
             src={asset("images/logo.svg")}
           />
@@ -167,11 +142,7 @@
           <NavbarItem {href} isActive={isActive(href, path)} {title} />
         {/each}
         <li class={navItemLiClass}>
-          <form
-            {...logout.enhance(submitLogout)}
-            data-sveltekit-reload
-            data-sveltekit-replacestate
-          >
+          <form {...logout} data-sveltekit-reload data-sveltekit-replacestate>
             <button
               class={navItemControlClass}
               disabled={logout.pending > 0}

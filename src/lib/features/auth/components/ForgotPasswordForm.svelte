@@ -25,8 +25,10 @@
   >
     <a
       class={css({ textDecoration: { base: "underline", _hover: "none" } })}
-      href={resolve("login")}>Ready to login?</a
+      href={resolve("login")}
     >
+      Ready to login?
+    </a>
   </p>
 {:else}
   <Form remote={forgotPassword}>
@@ -47,9 +49,9 @@
       {/snippet}
     </FormField>
     {#snippet submit({ pending })}
-      <LoaderButton {pending} variant="auth"
-        >Send me a reset email!</LoaderButton
-      >
+      <LoaderButton {pending} variant="auth">
+        Send me a reset email!
+      </LoaderButton>
     {/snippet}
     {#snippet footer()}
       <p
@@ -62,8 +64,10 @@
       >
         <a
           class={css({ textDecoration: { base: "underline", _hover: "none" } })}
-          href={resolve("login")}>Ready to login?</a
+          href={resolve("login")}
         >
+          Ready to login?
+        </a>
       </p>
     {/snippet}
   </Form>

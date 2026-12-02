@@ -1,8 +1,9 @@
 # Research: esbuild `alwaysStrict` nested-scope gap → Wrangler SSR shadowing
 
 **Date:** 2026-10-02  
-**Status:** upstream filed — [evanw/esbuild#4545](https://github.com/evanw/esbuild/issues/4545)  
-**Local tracking:** [#114](https://github.com/fringe4life/dollar-holler/issues/114)  
+**Status:** upstream still open — [evanw/esbuild#4545](https://github.com/evanw/esbuild/issues/4545) ([PR #4547](https://github.com/evanw/esbuild/pull/4547) unmerged).  
+**Local tracking:** [#114](https://github.com/fringe4life/dollar-holler/issues/114) — **obsolete for this app** (Alchemy Rolldown finishing pass; `tsconfig.wrangler.json` deleted). Historical notes only.
+
 **Cam analysis (primary pointer):** [rolldown#11061 comment](https://github.com/rolldown/rolldown/issues/11061#issuecomment-5928222969)  
 **Minimal try-repro:** [esbuild playground (0.28.1)](https://esbuild.github.io/try/#dAAwLjI4LjIAewoKICB0c2NvbmZpZ1JhdzogewogICAgY29tcGlsZXJPcHRpb25zOiB7CiAgICAgIHN0cmljdDogdHJ1ZSwKICAgIH0sCiAgfSwKfQBmdW5jdGlvbiBoZWFkKCkgewogIGNvbnNvbGUubG9nKCJoZWFkIik7Cn0KCmV4cG9ydCBmdW5jdGlvbiByZW5kZXIoKSB7CiAgaGVhZCgpOwoKICB7CiAgICBmdW5jdGlvbiBoZWFkKCkgewogICAgICBjb25zb2xlLmxvZygic25pcHBldCIpOwogICAgfQogICAgaGVhZCgpOwogIH0KfQoKcmVuZGVyKCk7)
 

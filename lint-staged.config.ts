@@ -15,6 +15,14 @@ const config: Configuration = {
   "{package.json,bun.lock}": () => ["bun run dedupe", "bun run audit:deps"],
   "*.{json,md,yml,yaml,html}": "prettier --write --experimental-cli",
   "*.css": ["stylelint --fix", "prettier --write --experimental-cli"],
+  // Theme and the inlined copy in the fallback page have to move together, so
+  // both sides of the relationship trigger the check. Function form: no staged
+  // filenames — the project-wide invariants are what matter here.
+  "{src/error.html,theme/**/*.ts,panda.config.ts}": () => [
+    "bun run check:tokens",
+  ],
+  // Any src file can reintroduce a retired spelling, so the scan is project-wide.
+  "src/**/*.{ts,svelte,html,css}": () => ["bun run check:brand"],
 };
 
 export default config;

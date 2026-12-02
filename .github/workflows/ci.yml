@@ -44,6 +44,14 @@ jobs:
       - name: Stylelint
         run: bun run stylelint
 
+      # Needs no styled-system output: reads theme/ and the Panda preset directly.
+      - name: Error page tokens
+        run: bun run check:tokens
+
+      # Also needs no styled-system: the scan reads src/ as text.
+      - name: Brand spelling
+        run: bun run check:brand
+
   typecheck:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04-firewall

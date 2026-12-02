@@ -1,6 +1,7 @@
 <script lang="ts">
   import { css } from "#styled-system/css/css.js";
   import { grid, gridItem } from "#styled-system/patterns/index.js";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   // Not an ogygia island: PasswordForm calls getToast() (Svelte context from Toaster).
   import PasswordForm from "#features/auth/components/PasswordForm.svelte";
@@ -17,7 +18,6 @@
   import { buttonIcon } from "#lib/styles.ts";
   import Spinner from "#lib/components/primitives/Spinner.svelte";
   import { zipInputAttrs } from "#lib/utils/zip.ts";
-  import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
 
   const toast = getToast();
   const loaded = await getSettings();
@@ -28,9 +28,9 @@
 </script>
 
 <svelte:head>
-  <title>Invoice settings | Dollar Holler</title>
+  <title>{pageTitle("Invoice settings")}</title>
   <meta
-    content="Update your business details, invoice defaults, and password in Dollar Holler."
+    content="Update your business details, invoice defaults, and password in {BRAND_NAME}."
     name="description"
   />
 </svelte:head>
@@ -43,22 +43,6 @@
   <h2
     class={css({
       color: "foreground",
-      marginBlockEnd: 1,
-      fontSize: "3xl",
-      fontWeight: "black",
-    })}
-  >
-    Appearance
-  </h2>
-  <p class={css({ marginBlockEnd: 8 })}>
-    Light, dark, or match the operating system.
-  </p>
-  <ThemeControl />
-
-  <h2
-    class={css({
-      color: "foreground",
-      marginBlockStart: 10,
       marginBlockEnd: 1,
       fontSize: "3xl",
       fontWeight: "black",
@@ -169,9 +153,9 @@
     </div>
     {#snippet submit({ pending })}
       <FormField>
-        <LoaderButton class="group" {pending}
-          ><Check class={buttonIcon({ icon: "check" })} /> Save</LoaderButton
-        >
+        <LoaderButton class="group" {pending}>
+          <Check class={buttonIcon({ icon: "check" })} /> Save
+        </LoaderButton>
       </FormField>
     {/snippet}
   </Form>

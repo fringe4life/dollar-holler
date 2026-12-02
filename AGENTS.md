@@ -2,10 +2,14 @@ Most formatting and common issues are automatically fixed by ESLint + Prettier +
 
 ## Agent skills
 
+### Issue tracker
+
+GitHub Issues via `gh` (`fringe4life/dollar-holler`). See `docs/agents/issue-tracker.md`.
+
 ### Triage labels
 
-Canonical roles mapped in `docs/agents/triage-labels.md` (create labels on GitHub when convenient; body `## Status` until then).
+Canonical roles mapped in `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context. See `docs/agents/domain.md`.
+Single-context glossary + ADRs. See `docs/agents/domain.md`.

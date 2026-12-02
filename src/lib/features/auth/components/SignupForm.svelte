@@ -91,8 +91,10 @@
     >
       <a
         class={css({ textDecoration: { base: "underline", _hover: "none" } })}
-        href={resolve("login")}>Already have an account?</a
+        href={resolve("login")}
       >
+        Already have an account?
+      </a>
     </p>
   {/snippet}
 </Form>

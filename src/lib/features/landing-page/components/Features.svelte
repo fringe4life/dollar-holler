@@ -3,6 +3,7 @@
   import { cx } from "#styled-system/css/cx.js";
   import { grid } from "#styled-system/patterns/index.js";
   import { features } from "#features/landing-page/constants/features.ts";
+  import { BRAND_NAME } from "#lib/brand.ts";
   import FeatureItem from "./FeatureItem.svelte";
 
   const sectionClass = css({
@@ -117,7 +118,7 @@
       {/each}
     </div>
     <p class={cx(statusNoteClass)}>
-      Dollar Holler records the status you set; it doesn’t process payments.
+      {BRAND_NAME} records the status you set; it doesn’t process payments.
     </p>
   </div>
 </section>

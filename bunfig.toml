@@ -1,11 +1,24 @@
 [install]
 linker = "isolated"
 minimumReleaseAge=259200
-# and their fresh transitive. Drop excludes once pins are ≥3 days old (2026-11-04+).
+# and their fresh transitive. Drop excludes once pins are ≥3 days old (2026-12-04+).
+#
+# Workaround: allow installing `vite@8.4.1` (wasm-simd lexer fallback) before the
+# 3-day minimumReleaseAge window. Wrong long-term: fresh packages should wait.
+#
+# Still required on vite@8.4.1 under minimumReleaseAge=259200.
+# Drop "vite" from this list after 2026-12-04+; re-verify `bun run build` first.
+#
+# @see https://github.com/vitejs/vite/issues/24265 — closed (fixed in 8.4.1)
+# @see https://github.com/vitejs/vite/pull/24234 — merged
+# @see https://github.com/fringe4life/dollar-holler/issues/422 — tracking
 minimumReleaseAgeExcludes = [
   "ogygia",
+  "@ogygia/compiler",
   "@ogygia/core",
   "@ogygia/devtools",
+  "@ogygia/insights",
+  "@ogygia/machine",
   "@ogygia/router",
   "vite"
 ]

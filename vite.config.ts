@@ -12,13 +12,17 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { DevTools } from "@vitejs/devtools";
 import { visualizer } from "rollup-plugin-visualizer";
 import { svelteSitemap } from "svelte-sitemap/vite";
+import { shaker } from "svelte-shaker/vite";
 import { defineConfig } from "vite";
 import { svelteDevtools } from "vite-devtools-svelte";
 // Chrome DevTools workspace (com.chrome.devtools.json) — separate from @vitejs/devtools
 // (Vite/Rolldown UI + vite-devtools-svelte panels). See https://devtools.vite.dev/guide
 import devToolsJson from "vite-plugin-devtools-json";
 import { ogygiaNodeImportsBridge } from "./scripts/ogygia-node-imports-bridge.ts";
-import { workerEmptyStubs } from "./scripts/worker-empty-stubs-plugin.ts";
+import {
+  workerEmptyStubs,
+  xssCjsDevSsr,
+} from "./scripts/worker-empty-stubs-plugin.ts";
 
 /** Public site origin used in robots.txt and the build-time sitemap. */
 const SITE_ORIGIN = "https://dolla-holla.org";
@@ -78,9 +82,6 @@ export default defineConfig(({ mode }) => ({
           // Keep console.error so Cloudflare Issues can group handled
           // Worker errors after the Sentry SDK left the isolate.
           compress: { dropConsole: false },
-          // Oxc mangling re-enabled: SSR crash was Wrangler/esbuild
-          // `alwaysStrict` + Annex B hoisting (see tsconfig.wrangler.json / #114),
-          // not Oxc itself.
         },
       },
     },
@@ -129,21 +130,24 @@ export default defineConfig(({ mode }) => ({
     }),
     /**
      * Workaround: Vite `resolveSubpathImports` rebases `#…` imports against
-     * `dirname(importer)`. For ogygia’s `virtual:ogygia/island/…` that yields
-     * `../../styled-system/…`, then `path.normalize(join(virtualDir, …))` collapses to
-     * bare `styled-system/css/cx.js`. Ogygia’s `resolve(source, host)` then fails
-     * (checks package `exports` only). Bridge remaps every `#bare` / `#bare/*`
-     * imports entry (retries `#id`, else on-disk path). Prod `vite build` skips
-     * import-analysis (`isBundled`) so the collapse does not show there.
+     * `dirname(importer)`. For ogygia’s `ogygia:region/entry/…` (0.16; was
+     * `virtual:ogygia/island/…`) that yields `../../src/lib/…` or
+     * `../../styled-system/…`, then `path.normalize` collapses to
+     * `src/lib/styles.ts` / `styled-system/css/cx.js`. Ogygia’s
+     * `resolve(source, host)` then fails (package `exports` only). Bridge remaps
+     * every `#bare` / `#bare/*` imports entry (retries `#id`, else dest path).
+     * Prod `vite build` skips import-analysis (`isBundled`) so the collapse
+     * does not show there.
      *
      * Plugin order before `ogygia()` is required so island resolve sees the remap.
      *
      * @remarks
-     * Still required on `vite@8.3.6` + `ogygia@0.12.2` with `@sveltejs/kit@3.1.1` for
-     * landing/auth islands (`virtual:ogygia/island` → bare `styled-system/css/cx.js`).
-     * Re-checked 8.3.6: its `#` fix is optimizer conditions only
-     * (vitejs/vite#23959 / #23946), not virtual-importer collapse. Drop when Vite
-     * stops emitting bare ids for virtual importers; re-verify `/` and `/login` in **dev**.
+     * Still required on `vite@8.3.8` + `ogygia@0.16.3` with `@sveltejs/kit@3.4.1`.
+     * Dashboard pages are Kit CSR; ogygia still emits a region island when they
+     * import `#lib/…` (package-import mark). Re-checked 8.3.6: its `#` fix is
+     * optimizer conditions only (vitejs/vite#23959 / #23946), not virtual-importer
+     * collapse. Drop when Vite stops emitting dest-relative ids for `ogygia:`
+     * importers; re-verify `/`, `/login`, and `/invoices` in **dev**.
      * No upstream Vite issue filed yet (filing target is vitejs/vite, not ogygia).
      *
      * @see https://github.com/fringe4life/dollar-holler/issues/228 — this upgrade + bridge
@@ -151,7 +155,15 @@ export default defineConfig(({ mode }) => ({
      * @see https://github.com/fringe4life/dollar-holler/issues/209 — Vite collapse tracking
      * @see https://github.com/fringe4life/dollar-holler/issues/208 — related Kit 3 env rename
      */
+    // Whole-program Svelte source shake before ogygia/Kit (enforce:pre).
+    // entries must cover every .svelte call site; exclude skips generated output.
+    shaker({
+      entries: ["src"],
+      exclude: [".svelte-kit/cloudflare", "dist"],
+      verbose: true,
+    }),
     ogygiaNodeImportsBridge(),
+    xssCjsDevSsr(mode),
     workerEmptyStubs(),
     // Before sveltekit so island import attributes are rewritten first.
     // Feature plugins list beside ogygia() (not as ogygia({ plugins })) — 0.11 split.
@@ -254,6 +266,9 @@ export default defineConfig(({ mode }) => ({
       "cssfilter",
       "xss",
     ],
+    optimizeDeps: {
+      include: ["xss"],
+    },
   },
   server: {
     forwardConsole: true,

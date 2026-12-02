@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="light dark" name="color-scheme" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="noindex" name="robots" />
+    <title>%sveltekit.status% — Dolla Holla</title>
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <script>
+      /*
+       * Same cookie read as app.html so the chosen theme survives the fallback.
+       * `error.html` gets no `%sveltekit.nonce%`, so this stays unhashed; the app
+       * configures no CSP, and adding one would need a nonce for this script.
+       */
+      (function () {
+        try {
+          var m = document.cookie.match(/(?:^|; )theme=([^;]*)/);
+          var t = m ? decodeURIComponent(m[1]) : "";
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style>
+      /*
+       * `src/error.html` is served when the app itself failed to render, so it
+       * gets no Panda output, no hashed asset URLs and no `%sveltekit.assets%`.
+       * Everything below is inlined on purpose; keep it that way.
+       *
+       * The colour values are copied from theme/tokens.ts and mapped the way
+       * theme/semantic-tokens.ts maps them. They cannot follow the theme
+       * automatically, so a token change has to be repeated here by hand.
+       */
+      @font-face {
+        font-display: swap;
+        font-family: "Source Sans 3";
+        font-style: normal;
+        font-weight: 200 900;
+        src: url("/fonts/source-sans-3-latin-wght-normal.woff2")
+          format("woff2-variations");
+      }
+
+      @font-face {
+        font-display: swap;
+        font-family: "Kalam";
+        font-style: normal;
+        font-weight: 700;
+        src: url("/fonts/kalam-latin-700-normal.woff2") format("woff2");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* Light-dark follows `color-scheme`, which `data-theme` overrides. */
+        color-scheme: light dark;
+        /*
+         * One rung down the off-white ladder: the desk is `gallery`, the slip is
+         * `whisper`. Pure `card` white is what made the first pass read stark.
+         *
+         * Every value below is checked against theme/tokens.ts and the Panda
+         * preset by scripts/check-error-page-tokens.ts.
+         */
+
+        /* tokens: gallery gray.950 */
+        --desk: light-dark(
+          oklch(94.32% 0.012 313.21),
+          oklch(13% 0.028 261.692)
+        );
+
+        /* tokens: whisper gray.900 */
+        --slip: light-dark(
+          oklch(97.24% 0.008 325.64),
+          oklch(21% 0.034 264.665)
+        );
+
+        /* tokens: daisyBush gray.100 */
+        --ink: light-dark(
+          oklch(38.26% 0.202 288.17),
+          oklch(96.7% 0.003 264.542)
+        );
+
+        /* tokens: monsoon gray.400 */
+        --ink-soft: light-dark(
+          oklch(57.18% 0.001 197.12),
+          oklch(70.7% 0.022 261.325)
+        );
+
+        /* tokens: daisyBush@0.55 gray.100@0.5 */
+        --rule: light-dark(
+          oklch(38.26% 0.202 288.17 / 0.55),
+          oklch(96.7% 0.003 264.542 / 0.5)
+        );
+
+        /* tokens: daisyBush@0.2 gray.100@0.2 */
+        --rule-soft: light-dark(
+          oklch(38.26% 0.202 288.17 / 0.2),
+          oklch(96.7% 0.003 264.542 / 0.2)
+        );
+
+        /* tokens: daisyBush@0.3 gray.100@0.34 */
+        --wave: light-dark(
+          oklch(38.26% 0.202 288.17 / 0.3),
+          oklch(96.7% 0.003 264.542 / 0.34)
+        );
+
+        /* tokens: lavenderIndigo */
+        --primary: oklch(57.85% 0.2 295.07);
+
+        /* tokens: lavenderIndigo pastelPurple */
+        --primary-soft: light-dark(
+          oklch(57.85% 0.2 295.07),
+          oklch(73.19% 0.041 314.06)
+        );
+
+        /* tokens: goldenFizz */
+        --warning: oklch(96.89% 0.195 109.86);
+
+        --pad: clamp(20px, 4vw, 44px);
+        --sans:
+          "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: clamp(24px, 6vh, 64px) var(--pad);
+        background-color: var(--desk);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .stack {
+        inline-size: 100%;
+        max-inline-size: 1000px;
+      }
+
+      .slip-stack {
+        position: relative;
+      }
+
+      /* Sheets underneath, off-register: the slip lies on its own carbon copies. */
+      .underlay {
+        position: absolute;
+        inset: 0;
+        translate: 18px 24px;
+        rotate: 0.8deg;
+        border-radius: 30px;
+        corner-shape: squircle;
+        background-color: var(--primary-soft);
+        opacity: 0.5;
+      }
+
+      /*
+       * Full opacity: at 55% the yellow composited over the lilac sheet beneath
+       * it and the exposed bottom edge came out olive rather than yellow.
+       */
+      .underlay-two {
+        translate: -14px 28px;
+        rotate: 1.6deg;
+        background-color: var(--warning);
+        opacity: 1;
+      }
+
+      .slip {
+        position: relative;
+        rotate: -0.7deg;
+        background-color: var(--slip);
+        background-image: linear-gradient(
+          174deg,
+          var(--slip),
+          color-mix(in oklch, var(--slip) 82%, var(--desk))
+        );
+        border-radius: 28px;
+        corner-shape: squircle;
+        box-shadow: 0 34px 70px -34px oklch(38.26% 0.202 288.17 / 0.45);
+        padding: clamp(24px, 3vw, 40px) clamp(22px, 3.4vw, 44px)
+          clamp(22px, 3vw, 36px);
+      }
+
+      .slip-head {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block-end: 14px;
+        color: var(--ink);
+      }
+
+      .slip-head span {
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      /* Invoice double rule: heavy line over a hairline. */
+      .rule-double {
+        border-block-start: 3px solid var(--rule);
+        border-block-end: 1px solid var(--rule-soft);
+        block-size: 6px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(16px, 3vw, 38px);
+        padding-block: clamp(26px, 4vw, 44px);
+      }
+
+      .code {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(58px, 8vw, 112px);
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        line-height: 0.8;
+        background-image: linear-gradient(var(--warning), var(--warning));
+        background-repeat: no-repeat;
+        background-position: center 96%;
+        background-size: 112% 0.09em;
+      }
+
+      .wave {
+        align-self: stretch;
+        inline-size: 14px;
+        min-block-size: 96px;
+        color: var(--wave);
+      }
+
+      .row-copy h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(26px, 2.9vw, 38px);
+        font-weight: 900;
+        letter-spacing: -0.032em;
+        line-height: 1.06;
+      }
+
+      .row-copy p {
+        margin: 0.62em 0 0;
+        max-inline-size: 42ch;
+        color: var(--ink-soft);
+        font-size: clamp(15px, 1.2vw, 17px);
+        line-height: 1.5;
+      }
+
+      .rule-dash {
+        border-block-start: 2px dashed var(--rule-soft);
+      }
+
+      .rail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px clamp(16px, 2vw, 26px);
+        padding-block-start: clamp(18px, 2.4vw, 26px);
+      }
+
+      .rail-quiet {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 22px;
+      }
+
+      .quiet-link {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: color-mix(
+          in oklch,
+          var(--primary) 40%,
+          transparent
+        );
+        text-underline-offset: 4px;
+        transition: color 180ms ease;
+      }
+
+      .quiet-link:hover {
+        color: var(--primary);
+      }
+
+      .quiet-link:focus-visible,
+      .btn:focus-visible {
+        outline: 2px solid var(--primary-soft);
+        outline-offset: 3px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-block-size: 44px;
+        padding-inline: 20px;
+        border-radius: 9px;
+        corner-shape: squircle;
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 900;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          translate 260ms cubic-bezier(0.8, -0.4, 0.5, 1),
+          rotate 260ms cubic-bezier(0.8, -0.4, 0.5, 1),
+          box-shadow 200ms ease;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: oklch(100% 0 0);
+        rotate: -1deg;
+        box-shadow: 0 8px 18px -6px oklch(57.85% 0.2 295.07 / 0.55);
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus-visible {
+        rotate: -1.8deg;
+        translate: 0 -2px;
+        box-shadow: 0 12px 22px -6px oklch(57.85% 0.2 295.07 / 0.6);
+      }
+
+      .glyph {
+        flex-shrink: 0;
+        inline-size: 17px;
+        block-size: 17px;
+        fill: currentColor;
+      }
+
+      .glyph-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: rotate 420ms cubic-bezier(0.8, -0.4, 0.5, 1);
+      }
+
+      .btn-primary:hover .glyph-spin {
+        rotate: 90deg;
+      }
+
+      .note {
+        margin: clamp(52px, 6.2vw, 74px) 0 0 clamp(4px, 6vw, 84px);
+        rotate: -2.2deg;
+        color: var(--ink-soft);
+        font-family: Kalam, "Segoe Script", "Bradley Hand", cursive;
+        font-size: clamp(17px, 1.55vw, 22px);
+        font-weight: 700;
+        line-height: 1.2;
+        transform-origin: left top;
+      }
+
+      .sr-only {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 720px) {
+        .row {
+          grid-template-columns: 1fr;
+          align-items: start;
+          gap: 18px;
+        }
+
+        .wave {
+          display: none;
+        }
+
+        .code {
+          font-size: clamp(64px, 19vw, 92px);
+        }
+
+        .rail {
+          justify-content: flex-start;
+        }
+
+        .rule-double {
+          border-block-start-width: 2px;
+        }
+
+        .underlay {
+          translate: 8px 12px;
+        }
+
+        .underlay-two {
+          translate: -5px 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .glyph-spin,
+        .quiet-link {
+          transition-duration: 0.01ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stack">
+      <div class="slip-stack">
+        <div aria-hidden="true" class="underlay"></div>
+        <div aria-hidden="true" class="underlay underlay-two"></div>
+
+        <div class="slip">
+          <div class="slip-head"><span>Dolla Holla</span></div>
+
+          <div aria-hidden="true" class="rule-double"></div>
+
+          <div class="row">
+            <!-- SvelteKit substitutes the status placeholder here and in the title. -->
+            <p class="code">
+              <span class="sr-only">Error </span>%sveltekit.status%
+            </p>
+
+            <svg
+              aria-hidden="true"
+              class="wave"
+              preserveAspectRatio="none"
+              viewBox="0 0 12 180"
+            >
+              <path
+                d="M6 0C2 30 10 60 6 90S2 150 6 180"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="2"
+                vector-effect="non-scaling-stroke"
+              ></path>
+            </svg>
+
+            <div class="row-copy">
+              <h1>This page didn’t load.</h1>
+              <p>
+                Something failed on our side. Reloading the page usually clears
+                it.
+              </p>
+            </div>
+          </div>
+
+          <div aria-hidden="true" class="rule-dash"></div>
+
+          <div class="rail">
+            <div class="rail-quiet">
+              <a class="quiet-link" href="/">Back to home</a>
+              <a class="quiet-link" href="/login">Log in</a>
+            </div>
+
+            <!-- Empty href re-navigates to the current URL: a reload without JS. -->
+            <a class="btn btn-primary" href="">
+              <svg
+                aria-hidden="true"
+                class="glyph glyph-spin"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M18.59 17.53A8.6 8.6 0 1 1 17.53 5.41L16.44 6.71A6.9 6.9 0 1 0 17.29 16.44Z"
+                ></path>
+                <path d="M18.3 4.49L21.43 9.79L15.66 7.63Z"></path>
+              </svg>
+              Reload the page
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">sorry about this.</p>
+    </main>
+  </body>
+</html>

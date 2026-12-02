@@ -152,16 +152,18 @@
               total: sumLineItems(lineItems),
             });
           }}
-          variant="textOnlyDestructive"><Shredder />Delete</Button
+          variant="textOnlyDestructive"
         >
+          <Shredder />Delete
+        </Button>
       {:else}
         <span></span>
       {/if}
       <div class={flex({ gap: 5 })}>
         <Button onclick={() => closePanel()} variant="secondary">Cancel</Button>
-        <LoaderButton class="group" {pending}
-          ><Check class={buttonIcon({ icon: "check" })} /> Save</LoaderButton
-        >
+        <LoaderButton class="group" {pending}>
+          <Check class={buttonIcon({ icon: "check" })} /> Save
+        </LoaderButton>
       </div>
     </div>
   {/snippet}
@@ -191,9 +193,9 @@
       This will delete the invoice to
       <span class={css({ color: "destructive" })}>{clientName}</span>
       for
-      <span class={cx(money(), css({ color: "destructive" }))}
-        >{totalDisplay}</span
-      >
+      <span class={cx(money(), css({ color: "destructive" }))}>
+        {totalDisplay}
+      </span>
     {/snippet}
   </ConfirmDelete>
 {/if}

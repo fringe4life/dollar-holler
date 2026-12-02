@@ -6,12 +6,13 @@
     wake: "load",
   };
   import { authHeading } from "#features/auth/styles.ts";
+  import { BRAND_NAME } from "#lib/brand.ts";
 </script>
 
 <svelte:head>
-  <title>Log in to Dollar Holler invoices</title>
+  <title>Log in to {BRAND_NAME} invoices</title>
   <meta
-    content="Sign in to Dollar Holler to create invoices, track payments, and manage your clients."
+    content="Sign in to {BRAND_NAME} to create invoices, track payments, and manage your clients."
     name="description"
   />
 </svelte:head>

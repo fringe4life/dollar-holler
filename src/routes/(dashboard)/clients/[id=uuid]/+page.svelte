@@ -2,6 +2,7 @@
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
   import { page } from "$app/state";
+  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
   import ClientForm from "#features/clients/components/ClientForm.svelte";
@@ -93,9 +94,9 @@
 </script>
 
 <svelte:head>
-  <title>{client.name} | Doller Holla</title>
+  <title>{pageTitle(client.name)}</title>
   <meta
-    content="Client profile and invoices for {client.name} in Dollar Holler."
+    content="Client profile and invoices for {client.name} in {BRAND_NAME}."
     name="description"
   />
 </svelte:head>
@@ -203,8 +204,8 @@
     This will delete the invoice to
     <span class={css({ color: "destructive" })}>{item?.name ?? "Unknown"}</span>
     for
-    <span class={cx(money(), css({ color: "destructive" }))}
-      >{formatTotal(item?.total ?? 0)}</span
-    >
+    <span class={cx(money(), css({ color: "destructive" }))}>
+      {formatTotal(item?.total ?? 0)}
+    </span>
   {/snippet}
 </ConfirmDelete>

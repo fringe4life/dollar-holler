@@ -181,17 +181,18 @@
           class="group"
           onclick={handleDelete}
           variant="textOnlyDestructive"
-          ><Shredder />
-          Delete</Button
         >
+          <Shredder />
+          Delete
+        </Button>
       {:else}
         <span></span>
       {/if}
       <div class={flex({ gap: 5 })}>
         <Button onclick={() => closePanel()} variant="secondary">Cancel</Button>
-        <LoaderButton class="group" {pending}
-          ><Check class={buttonIcon({ icon: "check" })} /> Submit</LoaderButton
-        >
+        <LoaderButton class="group" {pending}>
+          <Check class={buttonIcon({ icon: "check" })} /> Submit
+        </LoaderButton>
       </div>
     </div>
   {/snippet}

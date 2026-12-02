@@ -106,14 +106,14 @@ Every `*.svelte` in `icons/` gets a row. Owners are today’s import sites. **fl
 | Edit | `InvoiceRow`, `ClientRow`, `ClientInvoicePlate` | button | pencil squish; tip `warning`, eraser `destructive` |
 | Flag | `States` (`<option>`) | select option | static |
 | LogIn | `LandingNav` | link | arrow steps in; barbs pinch |
-| Monitor | `ThemeControl` | button (`aria-pressed`) | flat — open (#265) |
-| Moon | `ThemeControl` | button (`aria-pressed`) | flat — open (#265) |
+| Monitor | `ThemeControl` | button (`aria-pressed`) | panel lights (`warning` in dark); stand settles on press |
+| Moon | `ThemeControl` | button (`aria-pressed`) | crescent tilts; glow in the bite on press |
 | Retry | `BoundaryError` retry | button | quarter turn; spin on press |
 | Rows | `PaginationLimit` (`Rows2` / `Rows3` / `Rows5`) | select option | static (density marks) |
 | Search | list `Search` | button / VT (`search-icon-loader`) | flat — open (#274); beat is the load swap |
 | Send | `InvoiceRow` | button | pilot: pitch + tuck; launch; exhaust while held |
 | Shredder | invoice/client/line-item rows, forms | button (destructive) | paper descends; body `destructive` |
-| Sun | `ThemeControl` | button (`aria-pressed`) | flat — open (#265) |
+| Sun | `ThemeControl` | button (`aria-pressed`) | rays turn; `warning` fill in dark; core stays ink |
 | ThreeDots | `AdditionalOptionsButton` | menu trigger | flat — open (#277) |
 | UserPlus | `LandingNav` | link | head to plus; plus grows on stagger |
 | View | `InvoiceRow`, `ClientRow`, `AdditionalOptionsItem` | link / menu item | blink then pupil lift; dilate on press |

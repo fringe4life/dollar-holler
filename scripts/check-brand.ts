@@ -8,9 +8,10 @@
  *
  * Two jobs:
  *  1. Scan `src/**` for a retired spelling, so a new page cannot reintroduce it.
- *  2. Assert `src/error.html` inlines the current `BRAND_NAME`. That file cannot
- *     import: `svelte-kit sync` compiles it into a string replacement before
- *     Vite exists, so the literal is unavoidable — and exactly what drifts.
+ *  2. Assert `src/error.html` inlines the current `BRAND_NAME` in both `<title>`
+ *     and the slip-head. That file cannot import: `svelte-kit sync` compiles it
+ *     into a string replacement before Vite exists, so the literals are
+ *     unavoidable — and they can drift independently if only one is checked.
  *
  * Kebab-case `dollar-holler` / `dolla-holla` are infrastructure identifiers
  * (Worker, repo, npm package, Effect service keys, D1, test hosts) and are not
@@ -56,51 +57,109 @@ const walk = async (dir: string): Promise<string[]> => {
   return nested.flat();
 };
 
-const problems: string[] = [];
+const TITLE = /<title>\s*([\s\S]*?)\s*<\/title>/gi;
+const SLIP_HEAD =
+  /<div class="[^"]*\bslip-head\b[^"]*">\s*<span>([\s\S]*?)<\/span>\s*<\/div>/gi;
+const HTML_COMMENT = /<!--[\s\S]*?-->/g;
 
-const files = (await walk(ROOT))
-  .filter((file) => !BINARY.has(extname(file)))
-  .filter((file) => file !== SOURCE)
-  .toSorted((left, right) => left.localeCompare(right, "en"));
+const captures = (pattern: RegExp, text: string): string[] => {
+  const copy = new RegExp(pattern.source, pattern.flags);
+  return [...text.matchAll(copy)].map((match) => match[1] ?? "");
+};
 
-for (const file of files) {
-  const text = await readFile(file, "utf8");
+export type BrandSource = { path: string; text: string };
 
-  for (const [index, line] of text.split("\n").entries()) {
-    const found = RETIRED.exec(line);
-    if (found) {
-      problems.push(
-        `${file}:${index + 1} writes "${found[0]}" — use BRAND_NAME from src/lib/brand.ts`
-      );
+export type BrandCheckInput = {
+  brand: string;
+  files: BrandSource[];
+  page: string;
+  pagePath?: string;
+};
+
+/**
+ * Retired spellings in scanned files, plus title/header literals on the fatal
+ * page — each checked on its own so one cannot cover for the other.
+ */
+export const collectBrandProblems = ({
+  brand,
+  files,
+  page,
+  pagePath = PAGE,
+}: BrandCheckInput): string[] => {
+  const problems: string[] = [];
+  const expectedTitle = `%sveltekit.status% — ${brand}`;
+
+  for (const file of files) {
+    for (const [index, line] of file.text.split("\n").entries()) {
+      const found = RETIRED.exec(line);
+      if (found) {
+        problems.push(
+          `${file.path}:${index + 1} writes "${found[0]}" — use BRAND_NAME from src/lib/brand.ts`
+        );
+      }
     }
   }
-}
 
-const page = await readFile(PAGE, "utf8");
-const title = `<title>%sveltekit.status% — ${BRAND_NAME}</title>`;
-const slipHead = `<div class="slip-head"><span>${BRAND_NAME}</span></div>`;
-
-if (!page.includes(title)) {
-  problems.push(
-    `${PAGE} <title> must be "${title}" — the page cannot import BRAND_NAME`
-  );
-}
-
-if (!page.includes(slipHead)) {
-  problems.push(
-    `${PAGE} slip-head must be "${slipHead}" — title and header can drift independently`
-  );
-}
-
-if (problems.length > 0) {
-  console.error(`${problems.length} brand problem(s)`);
-  for (const problem of problems) {
-    console.error(`  ${problem}`);
+  const markup = page.replaceAll(HTML_COMMENT, "");
+  const titles = captures(TITLE, markup);
+  if (titles.length === 0) {
+    problems.push(
+      `${pagePath} is missing <title>${expectedTitle}</title> — the page cannot import BRAND_NAME`
+    );
+  } else if (titles.length > 1) {
+    problems.push(
+      `${pagePath} has ${titles.length} <title> elements — keep a single status title`
+    );
+  } else if (titles[0] !== expectedTitle) {
+    problems.push(
+      `${pagePath} <title> must be "${expectedTitle}" — found "${titles[0]}"`
+    );
   }
-  console.error(`\nThe name is defined once, in ${SOURCE}.`);
-  process.exit(1);
-}
 
-console.log(
-  `OK: ${BRAND_NAME} is the only display spelling across ${files.length} file(s), and ${PAGE} inlines it`
-);
+  const heads = captures(SLIP_HEAD, markup);
+  if (heads.length === 0) {
+    problems.push(
+      `${pagePath} is missing a slip-head <span>${brand}</span> — title and header can drift independently`
+    );
+  } else if (heads.length > 1) {
+    problems.push(
+      `${pagePath} has ${heads.length} slip-head marks — keep a single header literal`
+    );
+  } else if (heads[0] !== brand) {
+    problems.push(
+      `${pagePath} slip-head must be "${brand}" — found "${heads[0]}"`
+    );
+  }
+
+  return problems;
+};
+
+if (import.meta.main) {
+  const files = (await walk(ROOT))
+    .filter((file) => !BINARY.has(extname(file)))
+    .filter((file) => file !== SOURCE)
+    .toSorted((left, right) => left.localeCompare(right, "en"));
+
+  const scanned: BrandSource[] = await Promise.all(
+    files.map(async (path) => ({ path, text: await readFile(path, "utf8") }))
+  );
+  const page = await readFile(PAGE, "utf8");
+  const problems = collectBrandProblems({
+    brand: BRAND_NAME,
+    files: scanned,
+    page,
+  });
+
+  if (problems.length > 0) {
+    console.error(`${problems.length} brand problem(s)`);
+    for (const problem of problems) {
+      console.error(`  ${problem}`);
+    }
+    console.error(`\nThe name is defined once, in ${SOURCE}.`);
+    process.exit(1);
+  }
+
+  console.log(
+    `OK: ${BRAND_NAME} is the only display spelling across ${files.length} file(s), and ${PAGE} inlines it`
+  );
+}

@@ -170,7 +170,11 @@
       oninput={props.mode === "view" ? undefined : onDiscountInput}
       {...props.mode === "view"
         ? { name: "discount", type: "number", value: props.discount }
-        : props.discountAttrs}
+        : {
+            ...props.discountAttrs,
+            "aria-describedby": props.discountErrorId,
+            id: "discount",
+          }}
     />
     <span
       class={css({

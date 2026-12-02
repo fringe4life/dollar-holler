@@ -6,7 +6,9 @@ import {
   email,
   forward,
   isoDate,
+  maxValue,
   minLength,
+  minValue,
   number,
   object,
   optional,
@@ -43,7 +45,7 @@ const uniquePersistedLineItemIds = check((items: InvoiceFormLineItem[]) => {
 const invoiceFormObjectSchema = object({
   city: optional(string()),
   clientId: optional(cursorSchema),
-  discount: optional(number(), 0),
+  discount: optional(pipe(number(), minValue(0), maxValue(100)), 0),
   dueDate: pipe(string(), isoDate()),
   email: optional(pipe(string(), email())),
   id: optional(cursorSchema),

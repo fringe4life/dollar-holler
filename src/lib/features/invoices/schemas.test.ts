@@ -86,4 +86,38 @@ describe("invoiceFormSchema", () => {
     });
     expect(result.success).toBe(true);
   });
+
+  it("defaults omitted discount to 0", () => {
+    const { discount: _discount, ...withoutDiscount } = baseFields;
+    const result = safeParse(invoiceFormSchema, {
+      ...withoutDiscount,
+      clientId: CLIENT_ID,
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.output.discount).toBe(0);
+    }
+  });
+
+  it("accepts discount at 0 and 100", () => {
+    for (const discount of [0, 100]) {
+      const result = safeParse(invoiceFormSchema, {
+        ...baseFields,
+        clientId: CLIENT_ID,
+        discount,
+      });
+      expect(result.success).toBe(true);
+    }
+  });
+
+  it("rejects discount below 0 or above 100", () => {
+    for (const discount of [-1, 100.1, 150]) {
+      const result = safeParse(invoiceFormSchema, {
+        ...baseFields,
+        clientId: CLIENT_ID,
+        discount,
+      });
+      expect(result.success).toBe(false);
+    }
+  });
 });

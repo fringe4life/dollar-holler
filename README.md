@@ -201,7 +201,7 @@ The application uses the following main tables:
 - `account` - Auth provider accounts; identity is `(provider_id, account_id)` (email/password: `provider_id` = `credential`, `account_id` = user id); indexes `(provider_id, account_id)` and `(user_id)`
 - `verification` - Email verification tokens
 - `clients` - Client information (`client_status`: active, archive); index `(user_id, id)` for cursor lists
-- `invoices` - Invoice records (`invoice_status`: draft, sent, paid; optional discount; markdown `notes` / `terms` plus precomputed sanitized `notes_html` / `terms_html`); indexes `(user_id, id)` and `(user_id, client_id, id)`
+- `invoices` - Invoice records (`invoice_status`: draft, sent, paid; optional discount 0–100%; markdown `notes` / `terms` plus precomputed sanitized `notes_html` / `terms_html`); indexes `(user_id, id)` and `(user_id, client_id, id)`
 - `line_items` - Invoice line items; index `(invoice_id)` for list subtotal subqueries
 - `settings` - User settings (`user_id` primary key)
 

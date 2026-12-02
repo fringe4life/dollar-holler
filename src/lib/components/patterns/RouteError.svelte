@@ -5,6 +5,7 @@
   import { asset } from "$app/paths";
   import {
     routeErrorCopy,
+    routeErrorMessage,
     routeErrorTitle,
   } from "#lib/utils/route-error-copy.ts";
 
@@ -27,7 +28,7 @@
   }: Props = $props();
 
   const copy = $derived(routeErrorCopy(status));
-  const message = $derived(status < 500 && detail ? detail : copy.message);
+  const message = $derived(routeErrorMessage(status, detail));
   const title = $derived(routeErrorTitle(status));
 
   const layoutClass = center({

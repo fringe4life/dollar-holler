@@ -63,3 +63,19 @@ export const routeErrorCopy = (status: number): RouteErrorCopy => {
 /** `<title>` for an error boundary: `Not found | Dolla Holla`. */
 export const routeErrorTitle = (status: number): string =>
   `${routeErrorCopy(status).label} | ${BRAND_NAME}`;
+
+/**
+ * Body text shown on the error page. Expected 4xx details (e.g. "Invoice not
+ * found") win; 401/403 keep the signed-out sentence so Kit's "Unauthorized"
+ * does not leak through.
+ */
+export const routeErrorMessage = (
+  status: number,
+  detail: string | undefined
+): string => {
+  const copy = routeErrorCopy(status);
+  if (status >= 500 || status === 401 || status === 403) {
+    return copy.message;
+  }
+  return detail ? detail : copy.message;
+};

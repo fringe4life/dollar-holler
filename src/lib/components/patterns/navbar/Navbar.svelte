@@ -6,6 +6,7 @@
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
   import { BRAND_NAME } from "#lib/brand.ts";
+  import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
   import { logout } from "#features/auth/auth.remote.ts";
   import { isActive } from "#lib/utils/is-active.ts";
@@ -13,6 +14,7 @@
   import NavbarMenuButton from "./NavbarMenuButton.svelte";
   import { navItemControlClass, navItemLiClass } from "./nav-item-styles";
 
+  const toast = getToast();
   const NAVIGATION_ID = "primary-navigation";
 
   const navItems = [
@@ -42,6 +44,30 @@
   };
 
   afterNavigate(() => navElement?.hidePopover());
+
+  /**
+   * Workaround: remote `form()` redirects use Kit `_goto` and ignore
+   * `data-sveltekit-reload` on the form. Auth is prerendered `csr = false`
+   * ogygia; SPA from the dashboard leaves the login island dead until a hard
+   * refresh. Mirror the logo link (`data-sveltekit-reload`) then force a
+   * native replace after a successful logout.
+   *
+   * @remarks
+   * Still required on `@sveltejs/kit@3.4.1` + `ogygia@0.16.3`.
+   * Drop when remote redirects honor `data-sveltekit-reload`; re-verify
+   * logout → login without a manual refresh.
+   *
+   * @see https://github.com/sveltejs/kit/issues/14802 — open: adjacent, remote form state after nav
+   * @see https://ogygiajs.dev/docs/data-state/remote-functions — ogygia treats invalidateAll as a soft seed refresh (no island remount)
+   * @see https://github.com/fringe4life/dollar-holler/issues/309 — tracking
+   */
+  const submitLogout: Parameters<typeof logout.enhance>[0] = async (form) => {
+    if (!(await form.submit())) {
+      toast.error("Logout failed");
+      return;
+    }
+    location.replace(resolve("login"));
+  };
 
   const navLayer = css({
     blockSize: "100dvh",

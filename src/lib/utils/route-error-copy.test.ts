@@ -1,6 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { BRAND_NAME } from "#lib/brand.ts";
-import { routeErrorCopy, routeErrorTitle } from "./route-error-copy.ts";
+import {
+  routeErrorCopy,
+  routeErrorMessage,
+  routeErrorTitle,
+} from "./route-error-copy.ts";
 
 describe("routeErrorCopy", () => {
   it("gives a 404 the not-found wording", () => {
@@ -38,6 +42,29 @@ describe("routeErrorCopy", () => {
 
   it("does not borrow not-found copy for other 4xx", () => {
     expect(routeErrorCopy(400).message).not.toContain("find the page");
+  });
+});
+
+describe("routeErrorMessage", () => {
+  it("keeps signed-out copy when Kit says Unauthorized", () => {
+    expect(routeErrorMessage(401, "Unauthorized")).toBe(
+      routeErrorCopy(401).message
+    );
+    expect(routeErrorMessage(403, "Forbidden")).toBe(
+      routeErrorCopy(403).message
+    );
+  });
+
+  it("passes expected 4xx detail through", () => {
+    expect(routeErrorMessage(404, "Invoice not found")).toBe(
+      "Invoice not found"
+    );
+  });
+
+  it("never shows a 500 detail", () => {
+    expect(routeErrorMessage(500, "db exploded")).toBe(
+      routeErrorCopy(500).message
+    );
   });
 });
 

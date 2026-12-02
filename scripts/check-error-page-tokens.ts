@@ -59,8 +59,8 @@ const ALPHA = 0.002;
 const OKLCH =
   /^oklch\(\s*([0-9.]+)(%?)\s+([0-9.]+)\s+(none|[0-9.]+)(?:\s*\/\s*([0-9.]+)(%?))?\s*\)$/i;
 const LIGHT_DARK = /^light-dark\(([\s\S]*)\)$/;
-const ANNOTATED = /\/\* tokens: ([^*]+) \*\/\s*(--[\w-]+):\s*([^;\n]+);/g;
-const DECLARATION = /(--[\w-]+):\s*([^;\n]+);/g;
+const PROP = /--[\w-]+:/g;
+const TOKEN_COMMENT = /\/\* tokens: ([^*]+) \*\//g;
 
 const toUnit = (raw: string, percent: string | undefined): number =>
   percent === "%" ? Number(raw) / 100 : Number(raw);
@@ -83,6 +83,25 @@ const parseOklch = (raw: string): Oklch | null => {
 };
 
 /** Split on commas that are not inside parens: `light-dark(a, b)`. */
+/** Value after `:`, stopping at `;` that is not inside parentheses. */
+const valueUntilSemicolon = (
+  block: string,
+  colon: number
+): { end: number; value: string } | null => {
+  let depth = 0;
+  for (let i = colon + 1; i < block.length; i += 1) {
+    const char = block[i];
+    if (char === "(") {
+      depth += 1;
+    } else if (char === ")") {
+      depth -= 1;
+    } else if (char === ";" && depth === 0) {
+      return { end: i + 1, value: block.slice(colon + 1, i).trim() };
+    }
+  }
+  return null;
+};
+
 const splitTopLevel = (input: string): string[] => {
   const parts: string[] = [];
   let depth = 0;
@@ -200,16 +219,6 @@ if (text.includes(FORBIDDEN)) {
   );
 }
 
-const declarations = new Map<string, Declaration>();
-for (const match of text.matchAll(ANNOTATED)) {
-  const tokensList = (match[1] ?? "").trim().split(/\s+/).filter(Boolean);
-  declarations.set(match[2] ?? "", {
-    name: match[2] ?? "",
-    tokens: tokensList,
-    value: match[3] ?? "",
-  });
-}
-
 /** Every colour-bearing custom property must be annotated, not just the known ones. */
 const rootOpen = text.indexOf(":root {");
 if (rootOpen < 0) {
@@ -235,10 +244,26 @@ if (rootEnd < 0) {
 }
 const rootBody = text.slice(brace + 1, rootEnd);
 
-for (const match of rootBody.matchAll(DECLARATION)) {
-  const name = match[1] ?? "";
-  const value = match[2] ?? "";
-  if (value.includes("oklch(") && !declarations.has(name)) {
+const declarations = new Map<string, Declaration>();
+let cursor = 0;
+for (const match of rootBody.matchAll(PROP)) {
+  const name = match[0].slice(0, -1);
+  const index = match.index ?? 0;
+  const colon = index + match[0].length - 1;
+  const sliced = valueUntilSemicolon(rootBody, colon);
+  if (!sliced) {
+    problems.push(`${name}: unclosed custom property in :root`);
+    break;
+  }
+
+  const comments = [...rootBody.slice(cursor, index).matchAll(TOKEN_COMMENT)];
+  const tokensList =
+    comments.at(-1)?.[1]?.trim().split(/\s+/).filter(Boolean) ?? [];
+  cursor = sliced.end;
+
+  if (tokensList.length > 0) {
+    declarations.set(name, { name, tokens: tokensList, value: sliced.value });
+  } else if (sliced.value.includes("oklch(")) {
     problems.push(
       `${name} holds an oklch() value but has no "tokens:" annotation above it`
     );

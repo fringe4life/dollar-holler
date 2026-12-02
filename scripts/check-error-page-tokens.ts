@@ -16,6 +16,10 @@
  * An optional `@` suffix pins the alpha when the value is a tinted version of
  * the token, as in `tokens: daisyBush@0.55 gray.100@0.5`.
  *
+ * `oklch()` is forbidden outside the first unprefixed `:root` block. Shadows,
+ * button ink and other tints belong on annotated custom properties so they
+ * cannot drift independently of the theme.
+ *
  * Token names resolve against `theme/tokens.ts` first (camelCase: `daisyBush`)
  * and then `@pandacss/preset-panda` (dotted: `gray.950`). Base tokens are used
  * rather than semantic ones because the page pairs them itself — the desk is
@@ -59,6 +63,8 @@ const ALPHA = 0.002;
 const PROP = /--[\w-]+:/g;
 const TOKEN_MARK = "/* tokens: ";
 const TOKEN_MARK_END = " */";
+const ROOT_OPEN = /:root\s*\{/;
+const OKLCH_CALL = /oklch\s*\(/gi;
 
 const toUnit = (raw: string, percent: boolean): number =>
   percent ? Number(raw) / 100 : Number(raw);
@@ -273,141 +279,255 @@ const describe = (color: Oklch): string => {
 const label = (index: number, form: ParsedValue["form"]): string =>
   form === "light-dark" ? (index === 0 ? "light" : "dark") : "value";
 
-const text = await readFile(PAGE, "utf8");
-const problems: string[] = [];
+const lineAt = (text: string, index: number): number =>
+  text.slice(0, index).split("\n").length;
 
-if (text.includes(FORBIDDEN)) {
-  problems.push(
-    `${FORBIDDEN} is rendered on the page — keep the error message out of error.html`
-  );
-}
+type RootBlock = { brace: number; end: number; open: number };
 
-/** Every colour-bearing custom property must be annotated, not just the known ones. */
-const rootOpen = text.indexOf(":root {");
-if (rootOpen < 0) {
-  throw new Error(`${PAGE}: could not find the :root colour block`);
-}
-const brace = text.indexOf("{", rootOpen);
-let depth = 0;
-let rootEnd = -1;
-for (let i = brace; i < text.length; i += 1) {
-  const ch = text[i];
-  if (ch === "{") {
-    depth += 1;
-  } else if (ch === "}") {
-    depth -= 1;
-    if (depth === 0) {
-      rootEnd = i;
-      break;
+const closeRoot = (text: string, brace: number): number => {
+  let depth = 0;
+  for (let i = brace; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return i;
+      }
     }
   }
-}
-if (rootEnd < 0) {
-  throw new Error(`${PAGE}: :root colour block is unclosed`);
-}
-const rootBody = text.slice(brace + 1, rootEnd);
+  return -1;
+};
 
-const declarations = new Map<string, Declaration>();
-let cursor = 0;
-for (const match of rootBody.matchAll(PROP)) {
-  const name = match[0].slice(0, -1);
-  const index = match.index ?? 0;
-  const colon = index + match[0].length - 1;
-  const sliced = valueUntilSemicolon(rootBody, colon);
-  if (!sliced) {
-    problems.push(`${name}: unclosed custom property in :root`);
-    break;
+const findUnprefixedRoot = (text: string): RootBlock | null => {
+  const match = ROOT_OPEN.exec(text);
+  if (!match || match.index === undefined) {
+    return null;
   }
 
-  const tokensList =
-    lastTokensComment(rootBody.slice(cursor, index))
-      ?.trim()
-      .split(/\s+/)
-      .filter(Boolean) ?? [];
-  cursor = sliced.end;
-
-  if (tokensList.length > 0) {
-    declarations.set(name, { name, tokens: tokensList, value: sliced.value });
-  } else if (sliced.value.includes("oklch(")) {
-    problems.push(
-      `${name} holds an oklch() value but has no "tokens:" annotation above it`
-    );
+  const open = match.index;
+  const brace = text.indexOf("{", open);
+  if (brace < 0) {
+    return null;
   }
-}
 
-let checked = 0;
-for (const declaration of declarations.values()) {
+  const end = closeRoot(text, brace);
+  if (end < 0) {
+    return null;
+  }
+
+  return { brace, end, open };
+};
+
+export type ErrorPageTokenReport = {
+  checked: number;
+  problems: string[];
+};
+
+const annotationNames = (raw: string[]): Annotation[] | null => {
+  const annotated = raw
+    .map(parseAnnotation)
+    .filter((entry): entry is Annotation => entry !== null);
+  return annotated.length === raw.length ? annotated : null;
+};
+
+const collectRootDeclarations = (
+  rootBody: string,
+  problems: string[]
+): Declaration[] => {
+  const declarations: Declaration[] = [];
+  let cursor = 0;
+
+  for (const match of rootBody.matchAll(PROP)) {
+    const name = match[0].slice(0, -1);
+    const index = match.index ?? 0;
+    const colon = index + match[0].length - 1;
+    const sliced = valueUntilSemicolon(rootBody, colon);
+    if (!sliced) {
+      problems.push(`${name}: unclosed custom property in :root`);
+      break;
+    }
+
+    const tokensList =
+      lastTokensComment(rootBody.slice(cursor, index))
+        ?.trim()
+        .split(/\s+/)
+        .filter(Boolean) ?? [];
+    cursor = sliced.end;
+
+    if (tokensList.length > 0) {
+      declarations.push({ name, tokens: tokensList, value: sliced.value });
+      continue;
+    }
+
+    if (sliced.value.includes("oklch(")) {
+      problems.push(
+        `${name} holds an oklch() value but has no "tokens:" annotation above it`
+      );
+    }
+  }
+
+  return declarations;
+};
+
+const checkAnnotatedHalf = (
+  declaration: Declaration,
+  entry: Annotation,
+  found: Oklch | undefined,
+  form: ParsedValue["form"],
+  index: number
+): string | null => {
+  const tokenValue = resolveToken(entry.name);
+  if (!tokenValue) {
+    return `${declaration.name}: unknown token "${entry.name}" — not in theme/tokens.ts or the Panda preset`;
+  }
+
+  const expected = parseOklch(tokenValue);
+  if (!expected) {
+    return `${declaration.name}: token "${entry.name}" is not an oklch() value (${tokenValue})`;
+  }
+
+  if (entry.alpha !== null) {
+    expected.a = entry.alpha;
+  }
+
+  if (found && sameColor(found, expected)) {
+    return null;
+  }
+
+  return `${declaration.name} (${label(index, form)}): expected ${entry.name} ${tokenValue}, found ${found ? describe(found) : "nothing"}`;
+};
+
+const checkDeclaration = (
+  declaration: Declaration,
+  problems: string[]
+): number => {
   const parsed = parseValue(declaration.value);
   if (!parsed) {
     problems.push(
       `${declaration.name}: cannot parse "${declaration.value.trim()}" — expected oklch() or light-dark(oklch(), oklch())`
     );
-    continue;
+    return 0;
   }
 
-  const annotated = declaration.tokens
-    .map(parseAnnotation)
-    .filter((entry): entry is Annotation => entry !== null);
-
-  if (annotated.length !== declaration.tokens.length) {
+  const annotated = annotationNames(declaration.tokens);
+  if (!annotated) {
     problems.push(
       `${declaration.name}: annotation "${declaration.tokens.join(" ")}" is malformed`
     );
-    continue;
+    return 0;
   }
 
   if (annotated.length !== parsed.halves.length) {
     problems.push(
       `${declaration.name}: ${annotated.length} token(s) annotated but the value has ${parsed.halves.length} colour(s)`
     );
-    continue;
+    return 0;
   }
 
+  let checked = 0;
   for (const [index, entry] of annotated.entries()) {
-    const found = parsed.halves[index];
-    const tokenValue = resolveToken(entry.name);
-
-    if (!tokenValue) {
-      problems.push(
-        `${declaration.name}: unknown token "${entry.name}" — not in theme/tokens.ts or the Panda preset`
-      );
+    const problem = checkAnnotatedHalf(
+      declaration,
+      entry,
+      parsed.halves[index],
+      parsed.form,
+      index
+    );
+    if (problem) {
+      problems.push(problem);
       continue;
     }
-
-    const expected = parseOklch(tokenValue);
-    if (!expected) {
-      problems.push(
-        `${declaration.name}: token "${entry.name}" is not an oklch() value (${tokenValue})`
-      );
-      continue;
-    }
-
-    if (entry.alpha !== null) {
-      expected.a = entry.alpha;
-    }
-
-    if (!found || !sameColor(found, expected)) {
-      problems.push(
-        `${declaration.name} (${label(index, parsed.form)}): expected ${entry.name} ${tokenValue}, found ${found ? describe(found) : "nothing"}`
-      );
-      continue;
-    }
-
     checked += 1;
   }
-}
 
-if (problems.length > 0) {
-  console.error(`${PAGE}: ${problems.length} token problem(s)`);
-  for (const problem of problems) {
-    console.error(`  ${problem}`);
+  return checked;
+};
+
+const collectOklchOutsideRoot = (
+  text: string,
+  root: RootBlock | null,
+  problems: string[]
+): void => {
+  const rootStart = root?.open ?? -1;
+  const rootEnd = root?.end ?? -1;
+  const oklchCall = new RegExp(OKLCH_CALL.source, OKLCH_CALL.flags);
+
+  for (const match of text.matchAll(oklchCall)) {
+    const index = match.index ?? 0;
+    if (rootStart >= 0 && index > rootStart && index < rootEnd) {
+      continue;
+    }
+
+    problems.push(
+      `line ${lineAt(text, index)}: oklch() outside the first :root block — move it onto an annotated custom property`
+    );
   }
-  console.error(
-    `\nUpdate the inlined values or the "tokens:" annotations in ${PAGE}.`
-  );
-  process.exit(1);
-}
+};
 
-console.log(
-  `OK: ${checked} inlined colour(s) in ${PAGE} match the theme tokens; ${FORBIDDEN} is absent`
-);
+const collectRootColourProblems = (
+  text: string,
+  page: string,
+  problems: string[]
+): number => {
+  const root = findUnprefixedRoot(text);
+  if (!root) {
+    problems.push(`${page}: could not find a closed unprefixed :root block`);
+    collectOklchOutsideRoot(text, null, problems);
+    return 0;
+  }
+
+  const declarations = collectRootDeclarations(
+    text.slice(root.brace + 1, root.end),
+    problems
+  );
+  let checked = 0;
+  for (const declaration of declarations) {
+    checked += checkDeclaration(declaration, problems);
+  }
+  collectOklchOutsideRoot(text, root, problems);
+  return checked;
+};
+
+/**
+ * Check inlined colours on the fatal `error.html` page.
+ *
+ * @param text - Full page source
+ * @param page - Path used in problem messages
+ */
+export const collectErrorPageTokenProblems = (
+  text: string,
+  page = PAGE
+): ErrorPageTokenReport => {
+  const problems: string[] = [];
+
+  if (text.includes(FORBIDDEN)) {
+    problems.push(
+      `${FORBIDDEN} is rendered on the page — keep the error message out of error.html`
+    );
+  }
+
+  const checked = collectRootColourProblems(text, page, problems);
+  return { checked, problems };
+};
+
+if (import.meta.main) {
+  const text = await readFile(PAGE, "utf8");
+  const { checked, problems } = collectErrorPageTokenProblems(text);
+
+  if (problems.length > 0) {
+    console.error(`${PAGE}: ${problems.length} token problem(s)`);
+    for (const problem of problems) {
+      console.error(`  ${problem}`);
+    }
+    console.error(
+      `\nUpdate the inlined values or the "tokens:" annotations in ${PAGE}.`
+    );
+    process.exit(1);
+  }
+
+  console.log(
+    `OK: ${checked} inlined colour(s) in ${PAGE} match the theme tokens; ${FORBIDDEN} is absent`
+  );
+}

@@ -107,7 +107,7 @@
     <button
       aria-label={label}
       aria-pressed={selected === value}
-      class={optionClass({ selected: selected === value })}
+      class={cx("group", optionClass({ selected: selected === value }))}
       onclick={() => setColorMode(value)}
       type="button"
     >

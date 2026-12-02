@@ -1,12 +1,55 @@
 <script lang="ts" module>
   import { css } from "#styled-system/css/css.js";
 
-  /*
-   * Rays are dimmer than the core so the sun reads as emitting rather than as a
-   * solid disc. They sit in one group: a select option cannot animate, but the
-   * split is what a future light-mode swap would animate.
+  /**
+   * Rays sit in one group around a still core. Hover turns the corona a few
+   * degrees and lights it `warning` — the sun is emitting, not a solid disc.
+   * Press continues the same turn. The core stays ink so the silhouette holds
+   * at 16px when the button is `aria-pressed`.
    */
-  const raysClass = css({ fill: "currentColor", opacity: 0.78 });
+  const CENTER = "12px 12px";
+
+  const raysClass = css({
+    fill: "currentColor",
+    opacity: 0.78,
+    transformBox: "view-box",
+    transformOrigin: CENTER,
+    transitionDuration: "normal",
+    transitionProperty: "fill, opacity, rotate, scale",
+    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
+    _focusVisible: {
+      fill: "warning",
+      opacity: 1,
+      rotate: "18deg",
+      scale: 1.08,
+    },
+    _groupFocusVisible: {
+      fill: "warning",
+      opacity: 1,
+      rotate: "18deg",
+      scale: 1.08,
+    },
+    _groupHoverEnabled: {
+      fill: "warning",
+      opacity: 1,
+      rotate: "18deg",
+      scale: 1.08,
+    },
+    _hover: {
+      fill: "warning",
+      opacity: 1,
+      rotate: "18deg",
+      scale: 1.08,
+    },
+    ".group:active:not(:disabled) &": {
+      fill: "warning",
+      opacity: 1,
+      rotate: "32deg",
+      scale: 1.16,
+    },
+    _motionReduce: { transitionDuration: "0.01ms" },
+  });
+
   const coreClass = css({ fill: "currentColor" });
 </script>
 

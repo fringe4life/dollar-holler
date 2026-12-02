@@ -261,7 +261,10 @@
 
   <FormField
     class={gridItem({ gridColumn: "1 / -1" })}
-    issues={saveInvoice.fields.lineItems.allIssues()}
+    issues={[
+      ...(saveInvoice.fields.discount.issues() ?? []),
+      ...(saveInvoice.fields.lineItems.allIssues() ?? []),
+    ]}
   >
     <LineItemRows
       {addLineItem}

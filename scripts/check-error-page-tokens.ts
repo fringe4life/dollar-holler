@@ -56,30 +56,93 @@ const CHROMA = 0.002;
 const HUE = 0.75;
 const ALPHA = 0.002;
 
-const OKLCH =
-  /^oklch\(\s*([0-9.]+)(%?)\s+([0-9.]+)\s+(none|[0-9.]+)(?:\s*\/\s*([0-9.]+)(%?))?\s*\)$/i;
-const LIGHT_DARK = /^light-dark\(([\s\S]*)\)$/;
 const PROP = /--[\w-]+:/g;
-const TOKEN_COMMENT = /\/\* tokens: ([^*]+) \*\//g;
+const TOKEN_MARK = "/* tokens: ";
+const TOKEN_MARK_END = " */";
 
-const toUnit = (raw: string, percent: string | undefined): number =>
-  percent === "%" ? Number(raw) / 100 : Number(raw);
+const toUnit = (raw: string, percent: boolean): number =>
+  percent ? Number(raw) / 100 : Number(raw);
 
-const parseOklch = (raw: string): Oklch | null => {
-  const match = OKLCH.exec(raw.trim().replace(/\s+/g, " "));
-  if (!match) {
+const parseMaybePercent = (raw: string): number => {
+  const percent = raw.endsWith("%");
+  return toUnit(percent ? raw.slice(0, -1) : raw, percent);
+};
+
+const splitAlpha = (
+  inner: string
+): { alpha: number; coords: string } | null => {
+  const slash = inner.indexOf("/");
+  if (slash === -1) {
+    return { alpha: 1, coords: inner.trim() };
+  }
+
+  const alpha = parseMaybePercent(inner.slice(slash + 1).trim());
+  if (!Number.isFinite(alpha)) {
     return null;
   }
 
-  const hue = match[4] ?? "";
-  const alpha = match[5];
+  return { alpha, coords: inner.slice(0, slash).trim() };
+};
 
-  return {
-    a: alpha === undefined ? 1 : toUnit(alpha, match[6]),
-    c: Number(match[3]),
-    h: hue.toLowerCase() === "none" ? null : Number(hue),
-    l: toUnit(match[1] ?? "0", match[2]),
-  };
+const parseHue = (raw: string): number | null | undefined => {
+  if (raw.toLowerCase() === "none") {
+    return null;
+  }
+
+  const hue = Number(raw);
+  return Number.isFinite(hue) ? hue : undefined;
+};
+
+const parseOklch = (raw: string): Oklch | null => {
+  const value = raw.trim().replace(/\s+/g, " ");
+  if (!value.toLowerCase().startsWith("oklch(") || !value.endsWith(")")) {
+    return null;
+  }
+
+  const split = splitAlpha(value.slice("oklch(".length, -1).trim());
+  if (!split) {
+    return null;
+  }
+
+  const parts = split.coords.split(" ");
+  if (parts.length !== 3) {
+    return null;
+  }
+
+  const l = parseMaybePercent(parts[0] ?? "");
+  const c = Number(parts[1]);
+  const h = parseHue(parts[2] ?? "");
+  if (h === undefined || !Number.isFinite(l) || !Number.isFinite(c)) {
+    return null;
+  }
+
+  return { a: split.alpha, c, h, l };
+};
+
+const unwrapLightDark = (value: string): string | null => {
+  const prefix = "light-dark(";
+  if (!value.toLowerCase().startsWith(prefix) || !value.endsWith(")")) {
+    return null;
+  }
+  return value.slice(prefix.length, -1);
+};
+
+const lastTokensComment = (block: string): string | null => {
+  let from = 0;
+  let last: string | null = null;
+  while (from < block.length) {
+    const start = block.indexOf(TOKEN_MARK, from);
+    if (start < 0) {
+      return last;
+    }
+    const end = block.indexOf(TOKEN_MARK_END, start + TOKEN_MARK.length);
+    if (end < 0) {
+      return last;
+    }
+    last = block.slice(start + TOKEN_MARK.length, end);
+    from = end + TOKEN_MARK_END.length;
+  }
+  return last;
 };
 
 /** Split on commas that are not inside parens: `light-dark(a, b)`. */
@@ -125,10 +188,10 @@ const splitTopLevel = (input: string): string[] => {
 
 const parseValue = (raw: string): ParsedValue | null => {
   const value = raw.trim().replace(/\s+/g, " ");
-  const lightDark = LIGHT_DARK.exec(value);
+  const lightDark = unwrapLightDark(value);
 
-  if (lightDark) {
-    const halves = splitTopLevel(lightDark[1] ?? "").map(parseOklch);
+  if (lightDark !== null) {
+    const halves = splitTopLevel(lightDark).map(parseOklch);
     if (halves.length === 2 && halves.every((half) => half !== null)) {
       return { form: "light-dark", halves: halves as Oklch[] };
     }
@@ -256,9 +319,11 @@ for (const match of rootBody.matchAll(PROP)) {
     break;
   }
 
-  const comments = [...rootBody.slice(cursor, index).matchAll(TOKEN_COMMENT)];
   const tokensList =
-    comments.at(-1)?.[1]?.trim().split(/\s+/).filter(Boolean) ?? [];
+    lastTokensComment(rootBody.slice(cursor, index))
+      ?.trim()
+      .split(/\s+/)
+      .filter(Boolean) ?? [];
   cursor = sliced.end;
 
   if (tokensList.length > 0) {

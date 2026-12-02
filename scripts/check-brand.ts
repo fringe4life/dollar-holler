@@ -61,7 +61,7 @@ const problems: string[] = [];
 const files = (await walk(ROOT))
   .filter((file) => !BINARY.has(extname(file)))
   .filter((file) => file !== SOURCE)
-  .toSorted((a, b) => a.localeCompare(b));
+  .toSorted((left, right) => left.localeCompare(right, "en"));
 
 for (const file of files) {
   const text = await readFile(file, "utf8");
@@ -77,10 +77,18 @@ for (const file of files) {
 }
 
 const page = await readFile(PAGE, "utf8");
+const title = `<title>%sveltekit.status% — ${BRAND_NAME}</title>`;
+const slipHead = `<div class="slip-head"><span>${BRAND_NAME}</span></div>`;
 
-if (!page.includes(BRAND_NAME)) {
+if (!page.includes(title)) {
   problems.push(
-    `${PAGE} does not inline BRAND_NAME ("${BRAND_NAME}") — the page cannot import it, so the literal has to match src/lib/brand.ts`
+    `${PAGE} <title> must be "${title}" — the page cannot import BRAND_NAME`
+  );
+}
+
+if (!page.includes(slipHead)) {
+  problems.push(
+    `${PAGE} slip-head must be "${slipHead}" — title and header can drift independently`
   );
 }
 

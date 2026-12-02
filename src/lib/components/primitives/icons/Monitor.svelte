@@ -12,11 +12,14 @@
     transitionDuration: "normal",
     transitionProperty: "fill, opacity",
     transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { fill: "warning", opacity: 0.86 },
-    _groupFocusVisible: { fill: "warning", opacity: 0.86 },
-    _groupHoverEnabled: { fill: "warning", opacity: 0.86 },
-    _hover: { fill: "warning", opacity: 0.86 },
-    ".group:active:not(:disabled) &": { fill: "warning", opacity: 1 },
+    _focusVisible: { opacity: 0.86, _dark: { fill: "warning" } },
+    _groupFocusVisible: { opacity: 0.86, _dark: { fill: "warning" } },
+    _groupHoverEnabled: { opacity: 0.86, _dark: { fill: "warning" } },
+    _hover: { opacity: 0.86, _dark: { fill: "warning" } },
+    ".group:active:not(:disabled) &": {
+      opacity: 1,
+      _dark: { fill: "warning" },
+    },
     _motionReduce: { transitionDuration: "0.01ms" },
   });
 
@@ -29,10 +32,6 @@
     transitionDuration: "normal",
     transitionProperty: "scale",
     transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { scale: "1 0.92" },
-    _groupFocusVisible: { scale: "1 0.92" },
-    _groupHoverEnabled: { scale: "1 0.92" },
-    _hover: { scale: "1 0.92" },
     ".group:active:not(:disabled) &": { scale: "1 0.78" },
     _motionReduce: { transitionDuration: "0.01ms" },
   });

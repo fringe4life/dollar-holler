@@ -12,7 +12,7 @@
   }
 
   interface FormFieldProps {
-    children: Snippet<[FormFieldSlot]>;
+    children?: Snippet<[FormFieldSlot]>;
     class?: string;
     forId?: string;
     hint?: Snippet;
@@ -47,7 +47,9 @@
   {#if label}
     <Label class={labelClass} for={forId}>{label}</Label>
   {/if}
-  {@render children({ errorId: invalid ? errorId : undefined, invalid })}
+  {#if children}
+    {@render children({ errorId: invalid ? errorId : undefined, invalid })}
+  {/if}
   {#if hint}
     {@render hint()}
   {/if}

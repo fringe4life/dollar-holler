@@ -13,10 +13,6 @@
     transitionDuration: "normal",
     transitionProperty: "opacity",
     transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { opacity: 0.38 },
-    _groupFocusVisible: { opacity: 0.38 },
-    _groupHoverEnabled: { opacity: 0.38 },
-    _hover: { opacity: 0.38 },
     ".group:active:not(:disabled) &": { opacity: 0.55 },
     _motionReduce: { transitionDuration: "0.01ms" },
   });

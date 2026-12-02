@@ -59,6 +59,7 @@ interface LineItemRowsEditProps {
   addLineItem: BitsButton;
   discount: number;
   discountAttrs: HTMLInputAttributes;
+  discountErrorId?: string;
   lineItemFieldAttrs: (index: number) => LineItemFormFieldAttrs;
   lineItems: List<LineItemEditRow | NewLineItemWithId>;
   mode: "edit" | "create";

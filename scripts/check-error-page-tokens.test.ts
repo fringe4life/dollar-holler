@@ -15,6 +15,13 @@ describe("collectErrorPageTokenProblems", () => {
     expect(report.checked).toBeGreaterThan(0);
   });
 
+  it("ignores oklch() in HTML comments and scripts", () => {
+    const text = `${rootPage(
+      "        /* tokens: white */\n        --on-primary: oklch(100% 0 0);"
+    )}<!-- oklch(50% 0.2 20) --><script>const x = "oklch(50% 0.2 20)";</script>`;
+    expect(collectErrorPageTokenProblems(text).problems).toEqual([]);
+  });
+
   it("rejects oklch() outside the first :root block", () => {
     const text = rootPage(
       "        /* tokens: white */\n        --on-primary: oklch(100% 0 0);",

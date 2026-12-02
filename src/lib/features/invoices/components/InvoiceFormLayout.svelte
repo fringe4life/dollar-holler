@@ -261,23 +261,31 @@
 
   <FormField
     class={gridItem({ gridColumn: "1 / -1" })}
-    issues={[
-      ...(saveInvoice.fields.discount.issues() ?? []),
-      ...(saveInvoice.fields.lineItems.allIssues() ?? []),
-    ]}
+    forId="discount"
+    issues={saveInvoice.fields.discount.issues()}
   >
-    <LineItemRows
-      {addLineItem}
-      discount={invoice.discount}
-      discountAttrs={saveInvoice.fields.discount.as("number", invoice.discount)}
-      {lineItemFieldAttrs}
-      {lineItems}
-      {mode}
-      {removeLineItem}
-      {setDiscount}
-      {updateLineItem}
-    />
+    {#snippet children({ errorId })}
+      <LineItemRows
+        {addLineItem}
+        discount={invoice.discount}
+        discountAttrs={saveInvoice.fields.discount.as(
+          "number",
+          invoice.discount
+        )}
+        discountErrorId={errorId}
+        {lineItemFieldAttrs}
+        {lineItems}
+        {mode}
+        {removeLineItem}
+        {setDiscount}
+        {updateLineItem}
+      />
+    {/snippet}
   </FormField>
+  <FormField
+    class={cx(gridItem({ gridColumn: "1 / -1" }), css({ marginBlockEnd: 0 }))}
+    issues={saveInvoice.fields.lineItems.allIssues()}
+  />
 
   <FormField
     class={gridItem({ gridColumn: "1 / -1" })}

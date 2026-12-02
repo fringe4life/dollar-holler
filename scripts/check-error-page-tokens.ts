@@ -445,16 +445,30 @@ const checkDeclaration = (
   return checked;
 };
 
+const blankMatches = (text: string, pattern: RegExp): string =>
+  text.replace(pattern, (chunk) => " ".repeat(chunk.length));
+
+/** Drop comments and scripts so `oklch(` in prose cannot fail the check. */
+const cssSource = (text: string): string =>
+  blankMatches(
+    blankMatches(
+      blankMatches(text, /<!--[\s\S]*?-->/g),
+      /<script\b[^>]*>[\s\S]*?<\/script>/gi
+    ),
+    /\/\*[\s\S]*?\*\//g
+  );
+
 const collectOklchOutsideRoot = (
   text: string,
   root: RootBlock | null,
   problems: string[]
 ): void => {
+  const searchable = cssSource(text);
   const rootStart = root?.open ?? -1;
   const rootEnd = root?.end ?? -1;
   const oklchCall = new RegExp(OKLCH_CALL.source, OKLCH_CALL.flags);
 
-  for (const match of text.matchAll(oklchCall)) {
+  for (const match of searchable.matchAll(oklchCall)) {
     const index = match.index ?? 0;
     if (rootStart >= 0 && index > rootStart && index < rootEnd) {
       continue;

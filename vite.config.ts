@@ -12,7 +12,6 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { DevTools } from "@vitejs/devtools";
 import { visualizer } from "rollup-plugin-visualizer";
 import { svelteSitemap } from "svelte-sitemap/vite";
-import { shaker } from "svelte-shaker/vite";
 import { defineConfig } from "vite";
 import { svelteDevtools } from "vite-devtools-svelte";
 // Chrome DevTools workspace (com.chrome.devtools.json) — separate from @vitejs/devtools
@@ -155,13 +154,6 @@ export default defineConfig(({ mode }) => ({
      * @see https://github.com/fringe4life/dollar-holler/issues/209 — Vite collapse tracking
      * @see https://github.com/fringe4life/dollar-holler/issues/208 — related Kit 3 env rename
      */
-    // Whole-program Svelte source shake before ogygia/Kit (enforce:pre).
-    // entries must cover every .svelte call site; exclude skips generated output.
-    shaker({
-      entries: ["src"],
-      exclude: [".svelte-kit/cloudflare", "dist"],
-      verbose: true,
-    }),
     ogygiaNodeImportsBridge(),
     xssCjsDevSsr(mode),
     workerEmptyStubs(),

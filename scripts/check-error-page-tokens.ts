@@ -59,9 +59,8 @@ const ALPHA = 0.002;
 const OKLCH =
   /^oklch\(\s*([0-9.]+)(%?)\s+([0-9.]+)\s+(none|[0-9.]+)(?:\s*\/\s*([0-9.]+)(%?))?\s*\)$/i;
 const LIGHT_DARK = /^light-dark\(([\s\S]*)\)$/;
-const ANNOTATED = /\/\* tokens: ([^*]+?) \*\/\s*(--[\w-]+):\s*([^;]*);/g;
-const ROOT_BLOCK = /:root\s*\{([\s\S]*?)\n\s*\}/;
-const DECLARATION = /(--[\w-]+):\s*([^;]*);/g;
+const ANNOTATED = /\/\* tokens: ([^*]+) \*\/\s*(--[\w-]+):\s*([^;\n]+);/g;
+const DECLARATION = /(--[\w-]+):\s*([^;\n]+);/g;
 
 const toUnit = (raw: string, percent: string | undefined): number =>
   percent === "%" ? Number(raw) / 100 : Number(raw);
@@ -212,12 +211,31 @@ for (const match of text.matchAll(ANNOTATED)) {
 }
 
 /** Every colour-bearing custom property must be annotated, not just the known ones. */
-const rootBlock = ROOT_BLOCK.exec(text);
-if (!rootBlock) {
+const rootOpen = text.indexOf(":root {");
+if (rootOpen < 0) {
   throw new Error(`${PAGE}: could not find the :root colour block`);
 }
+const brace = text.indexOf("{", rootOpen);
+let depth = 0;
+let rootEnd = -1;
+for (let i = brace; i < text.length; i += 1) {
+  const ch = text[i];
+  if (ch === "{") {
+    depth += 1;
+  } else if (ch === "}") {
+    depth -= 1;
+    if (depth === 0) {
+      rootEnd = i;
+      break;
+    }
+  }
+}
+if (rootEnd < 0) {
+  throw new Error(`${PAGE}: :root colour block is unclosed`);
+}
+const rootBody = text.slice(brace + 1, rootEnd);
 
-for (const match of (rootBlock[1] ?? "").matchAll(DECLARATION)) {
+for (const match of rootBody.matchAll(DECLARATION)) {
   const name = match[1] ?? "";
   const value = match[2] ?? "";
   if (value.includes("oklch(") && !declarations.has(name)) {

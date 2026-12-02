@@ -61,7 +61,7 @@ const problems: string[] = [];
 const files = (await walk(ROOT))
   .filter((file) => !BINARY.has(extname(file)))
   .filter((file) => file !== SOURCE)
-  .toSorted();
+  .toSorted((a, b) => a.localeCompare(b));
 
 for (const file of files) {
   const text = await readFile(file, "utf8");

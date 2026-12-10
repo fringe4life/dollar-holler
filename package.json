@@ -23,7 +23,7 @@
     "@effect/platform-bun": "4.2.0",
     "@eslint/js": "10.0.1",
     "@eslint/mcp": "0.3.17",
-    "@fontsource-variable/source-sans-3": "5.3.1",
+    "@fontsource-variable/source-sans-3": "5.3.2",
     "@fontsource/kalam": "5.3.1",
     "@fontsource/space-mono": "5.3.0",
     "@ogygia/devtools": "0.17.1",

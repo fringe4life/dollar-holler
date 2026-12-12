@@ -12,7 +12,7 @@
         "better-auth": "1.7.29",
         "drizzle-orm": "1.0.0-rc.6",
         "effect": "4.2.0",
-        "ogygia": "0.17.1",
+        "ogygia": "0.19.1",
         "prismjs": "1.30.0",
         "uuidv7": "1.2.1",
         "valibot": "1.6.0",
@@ -31,7 +31,7 @@
         "@fontsource-variable/source-sans-3": "5.3.2",
         "@fontsource/kalam": "5.3.1",
         "@fontsource/space-mono": "5.3.1",
-        "@ogygia/devtools": "0.17.1",
+        "@ogygia/devtools": "0.19.1",
         "@pandacss/dev": "2.6.0",
         "@pandacss/eslint-plugin": "2.6.0",
         "@pandacss/mcp": "2.6.0",
@@ -420,17 +420,17 @@
 
     "@nodelib/fs.walk": ["@nodelib/fs.walk@1.2.8", "", { "dependencies": { "@nodelib/fs.scandir": "2.1.5", "fastq": "^1.6.0" } }, "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg=="],
 
-    "@ogygia/compiler": ["@ogygia/compiler@0.17.1", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "@ogygia/machine": "^0.17.1", "devalue": "^5.9.3", "estree-walker": "^3.0.3", "magic-string": "^1.4.5", "micromark": "^4.0.2", "tinyglobby": "^0.2.17" }, "peerDependencies": { "@ogygia/core": "^0.17.1", "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"] }, "sha512-K95n36KOz/104mikqVEaIuE1pFMvF/I7wqLt1YlUCVrA19KHQyTxSbQslGg7/DNqVGf8BKC21E67JOafWImsiA=="],
+    "@ogygia/compiler": ["@ogygia/compiler@0.19.1", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "@ogygia/machine": "^0.19.1", "devalue": "^5.9.3", "estree-walker": "^3.0.3", "magic-string": "^1.4.5", "micromark": "^4.0.2", "tinyglobby": "^0.2.17" }, "peerDependencies": { "@ogygia/core": "^0.19.1", "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"] }, "sha512-AYPVwQawwM2KApPdeV4pUlQW+cNiKt7dBpexLIcXOyeAiYPtQN8DIvaFKJLsMn8dJoMsA74ngp6O2HZkoNKH/Q=="],
 
-    "@ogygia/core": ["@ogygia/core@0.17.1", "", { "dependencies": { "@ogygia/machine": "^0.17.1", "devalue": "^5.9.3", "esm-env": "^1.2.2" }, "peerDependencies": { "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"] }, "sha512-r6vsg04nc4I/aAfBTvLq/wyeM8bvAjFTluHRMwRmhllYCgnSclbccp4inVNilfx2TM0AAfDUnOUVsxZMmNxJug=="],
+    "@ogygia/core": ["@ogygia/core@0.19.1", "", { "dependencies": { "@ogygia/machine": "^0.19.1", "devalue": "^5.9.3", "esm-env": "^1.2.2" }, "peerDependencies": { "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"] }, "sha512-sYuZPvixfCl1o5nF4IN512QjCT/R/mjxp0utxslxrkCynOqYauLVpNa4FhyCwXNvDcdqouzFMiVIioBvdbPDAA=="],
 
-    "@ogygia/devtools": ["@ogygia/devtools@0.17.1", "", { "dependencies": { "@neodrag/svelte": "3.0.0-next.12", "@ogygia/insights": "^0.17.1", "@ogygia/machine": "^0.17.1", "@ogygia/router": "^0.17.1", "devalue": "^5.9.3" }, "peerDependencies": { "@ogygia/compiler": "^0.17.1", "@ogygia/core": "^0.17.1", "@sveltejs/kit": ">=2.70.2 <4", "svelte": "^5.56.8", "vite": "^8.2.4" } }, "sha512-jk69zfjncQu+35YNH/wLJusHnJKIMMIJnzCi2Am1AC3Or2k5v9q5n5GOTaa16HUrn4+mToncTirdI3lAYhVTwA=="],
+    "@ogygia/devtools": ["@ogygia/devtools@0.19.1", "", { "dependencies": { "@neodrag/svelte": "3.0.0-next.12", "@ogygia/insights": "^0.19.1", "@ogygia/machine": "^0.19.1", "@ogygia/router": "^0.19.1", "devalue": "^5.9.3" }, "peerDependencies": { "@ogygia/compiler": "^0.19.1", "@ogygia/core": "^0.19.1", "@sveltejs/kit": ">=2.70.2 <4", "svelte": "^5.56.8", "vite": "^8.2.4" } }, "sha512-Bo478gDY+qSEhCryqs3kZwy7Grg28vurixPJdE8DKM97+6UbvKD67JDcY7XF0Av5OOth1p5V9GEBno48Ar+RJg=="],
 
-    "@ogygia/insights": ["@ogygia/insights@0.17.1", "", { "dependencies": { "@ogygia/machine": "^0.17.1", "devalue": "^5.9.3" }, "peerDependencies": { "@ogygia/core": "^0.17.1" } }, "sha512-bIdwVLRTLUETk+tNDWUMaxAgLuCAoWB0MdqqqamTjGiGyE0LXYieiE6RmOEpHnd8LuE5iRlLrYhH19FOnR9xhA=="],
+    "@ogygia/insights": ["@ogygia/insights@0.19.4", "", { "dependencies": { "@ogygia/machine": "^0.19.4", "devalue": "^5.9.3" }, "peerDependencies": { "@ogygia/core": "^0.19.4" } }, "sha512-RgeL2l2W39GmmoxKB7Qy59FOFkocHTAzBDV8Rr4tc5al7JBVOOzKmt5p8XCWeysG1yupzsHUX0wtiW3mK/7UQg=="],
 
-    "@ogygia/machine": ["@ogygia/machine@0.17.1", "", { "dependencies": { "esm-env": "^1.2.2" } }, "sha512-JPQVlaDJxSCWFOjhTXVAyCle6UqfxHi08ja2n1Qjjlke2ZHTZ6jvBaKzeV3PbDveKHR38NF93m1mZlffXpbYUA=="],
+    "@ogygia/machine": ["@ogygia/machine@0.19.4", "", { "dependencies": { "esm-env": "^1.2.2" } }, "sha512-gCFCGZ201blGEFif/+rLCmtQt/s5qaM+xB2lg/g72rHcjxJJW/9KBIw9M9QD7nF4CUFZ2O+RZ09aOpc84Cs2lQ=="],
 
-    "@ogygia/router": ["@ogygia/router@0.17.1", "", { "dependencies": { "@ogygia/machine": "^0.17.1" }, "peerDependencies": { "@ogygia/compiler": "^0.17.1", "@ogygia/core": "^0.17.1", "@sveltejs/kit": ">=2.70.2 <4", "svelte": "^5.56.8" } }, "sha512-3B90FjXpkhIzdQxal/luWslA+GSCSMb2wYinTUCqZkXP0ZSAT56kYsO9TZsXFFvGu+tB8JjH3DSz9cJ9HQp2yQ=="],
+    "@ogygia/router": ["@ogygia/router@0.19.4", "", { "dependencies": { "@ogygia/machine": "^0.19.4" }, "peerDependencies": { "@ogygia/compiler": "^0.19.4", "@ogygia/core": "^0.19.4", "@sveltejs/kit": ">=2.70.2 <4", "svelte": "^5.56.8" } }, "sha512-TIO3bpABT3min3+aaP5XHtxqYr9NI399RIAXuKX5TwJ+Kt74FWKm+qfbwFEBSmTCV9X7yZUK/Ow3ORbYYhxZ+w=="],
 
     "@oozcitak/dom": ["@oozcitak/dom@3.0.1", "", { "dependencies": { "@oozcitak/infra": "^3.0.1", "@oozcitak/url": "^4.0.1", "@oozcitak/util": "^11.0.1" } }, "sha512-ycdCiL6+/vHdf8RD1JuWuPdIVzOiWXsWL/KUiBsadfxURZZAa3iIplYc4AXryDnzl3WCRm1z+ulfJ+PgdTcOXQ=="],
 
@@ -1238,7 +1238,7 @@
 
     "obug": ["obug@3.0.0", "", {}, "sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw=="],
 
-    "ogygia": ["ogygia@0.17.1", "", { "dependencies": { "@ogygia/compiler": "0.17.1", "@ogygia/core": "0.17.1" }, "peerDependencies": { "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"], "bin": { "ogygia": "./dist/cli.mjs" } }, "sha512-xijvg3rYtsY7OQnEVzog/bNM7eX09KCZWgqFbMx3rOCETLhuoiE8NeIEaT8S+O8cti1YH+aifYmf7IeRT7sO3g=="],
+    "ogygia": ["ogygia@0.19.1", "", { "dependencies": { "@ogygia/compiler": "0.19.1", "@ogygia/core": "0.19.1" }, "peerDependencies": { "@sveltejs/kit": ">=2.70.2 <4", "rolldown": ">=1.0.0", "svelte": "^5.56.8", "vite": "^8.2.4" }, "optionalPeers": ["rolldown"] }, "sha512-YZFn3R4NdaoO6dQEK34NFtyXDOfR3fAqglxnz2RoyO1v0jekFLwZZYExSEQ+1aAD/HTqUlhjOP6dOysWFV/eog=="],
 
     "on-finished": ["on-finished@2.4.2", "", { "dependencies": { "ee-first": "1.1.1" } }, "sha512-ATWUv387i+nLD49EiDoOft5scf32Vsdz3ktrQJG9bi7jRFmaXTssvyvj1EmeKVVgvesbqUtvQQvaS2TpTukAZQ=="],
 

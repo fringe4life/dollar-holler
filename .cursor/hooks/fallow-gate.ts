@@ -1,6 +1,7 @@
 /**
  * Cursor-native Fallow gate. Claude's fallow-gate.sh is PreToolUse + jq;
- * Cursor uses beforeShellExecution (permission) and stop (followup_message).
+ * Cursor uses beforeShellExecution (permission) and stop (followup_message);
+ * beforeMCPExecution only generates styled-system/.
  *
  * Fail-open on runtime errors. Deny / follow up only on audit verdict "fail"
  * or version floor (fail-closed when min version is non-empty).
@@ -41,7 +42,7 @@ const COMMAND_WRAPPERS = new Set([
 const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
 const VERSION_HEAD = /^\d+/;
 
-type HookEvent = "beforeShellExecution" | "stop";
+type HookEvent = "beforeShellExecution" | "beforeMCPExecution" | "stop";
 
 type ShellHookInput = {
   command?: unknown;
@@ -90,7 +91,11 @@ const writeJson = (value: unknown): void => {
 const parseEvent = (): HookEvent | undefined => {
   const flagIndex = process.argv.indexOf("--event");
   const value = flagIndex === -1 ? undefined : process.argv[flagIndex + 1];
-  if (value === "beforeShellExecution" || value === "stop") {
+  if (
+    value === "beforeShellExecution" ||
+    value === "beforeMCPExecution" ||
+    value === "stop"
+  ) {
     return value;
   }
   return undefined;
@@ -418,9 +423,19 @@ const handleStop = (input: StopHookInput): void => {
 const event = parseEvent();
 if (event === undefined) {
   process.stderr.write(
-    "fallow-gate: missing --event beforeShellExecution|stop, skipping.\n"
+    "fallow-gate: missing --event beforeShellExecution|beforeMCPExecution|stop, skipping.\n"
   );
   writeJson({});
+  process.exit(0);
+}
+
+// MCP servers (fallow, panda) read styled-system/ but Cursor has no MCP-start hook.
+if (event === "beforeMCPExecution") {
+  const prepareError = ensureStyledSystem();
+  if (prepareError !== undefined) {
+    process.stderr.write(`fallow-gate: ${prepareError}\n`);
+  }
+  writeJson({ permission: "allow" });
   process.exit(0);
 }
 

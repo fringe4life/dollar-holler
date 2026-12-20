@@ -8,6 +8,23 @@
     },
     "sentry": {
       "enabled": true
-    }
+    },
+    "kody": {
+      "enabled": true
+    },
+    "figma": { "enabled": false },
+    "gmail": { "enabled": false },
+    "google-calendar": { "enabled": false },
+    "google-drive": { "enabled": false },
+    "google-sheets": { "enabled": false },
+    "outlook": { "enabled": false },
+    "slack": { "enabled": false },
+    "sonarqube": { "enabled": false },
+    "neon-postgres": { "enabled": false },
+    "prisma": { "enabled": false },
+    "resend": { "enabled": false },
+    "pstack": { "enabled": false },
+    "paper": { "enabled": false },
+    "paper-desktop": { "enabled": false }
   }
 }

@@ -13,6 +13,12 @@
         "timeout": 180
       }
     ],
+    "beforeMCPExecution": [
+      {
+        "command": ".cursor/hooks/fallow-gate.sh --event beforeMCPExecution",
+        "timeout": 180
+      }
+    ],
     "stop": [
       {
         "command": ".cursor/hooks/fallow-gate.sh --event stop",

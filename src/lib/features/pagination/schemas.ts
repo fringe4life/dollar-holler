@@ -1,7 +1,13 @@
 import { boolean, object, optional, picklist, string } from "valibot";
 import { cursorSchema } from "#lib/schemas/cursor-id.ts";
 
-/** Pagination metadata for cursor-paginated lists. */
+/**
+ * Pagination metadata for cursor-paginated lists.
+ *
+ * `hasNextPage` / `hasPreviousPage` are positions in reading order, and the list
+ * reads newest first: the next page holds older rows, the previous page newer
+ * ones.
+ */
 export const paginationMetadataSchema = object({
   hasNextPage: boolean(),
   hasPreviousPage: boolean(),

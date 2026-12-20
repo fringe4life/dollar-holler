@@ -78,13 +78,24 @@ describe("applyListNav", () => {
     });
   });
 
-  it("forward and backward keep q and limit", () => {
-    expect(applyListNav(current, { cursor: CURSOR, type: "forward" })).toEqual({
+  it("next keeps q and limit and walks backward — the next page is older", () => {
+    expect(applyListNav(current, { cursor: CURSOR, type: "next" })).toEqual({
       cursor: CURSOR,
-      direction: "forward",
+      direction: "backward",
       limit: 25,
       q: "ada",
     });
+  });
+
+  it("previous keeps q and limit and walks forward — newer rows", () => {
+    expect(applyListNav(current, { cursor: CURSOR, type: "previous" })).toEqual(
+      {
+        cursor: CURSOR,
+        direction: "forward",
+        limit: 25,
+        q: "ada",
+      }
+    );
   });
 
   it("limit clears the cursor", () => {

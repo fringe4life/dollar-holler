@@ -25,20 +25,22 @@
 
   const pending = $derived($effect.pending() > 0);
 
-  const handleForward = async () => {
-    const last = items.at(-1);
-    if (!last) {
+  /** Next page in reading order: older rows, continuing down the list. */
+  const handleNext = async () => {
+    const oldest = items.at(0);
+    if (!oldest) {
       return;
     }
-    await gotoList(page, { cursor: last.id, type: "forward" });
+    await gotoList(page, { cursor: oldest.id, type: "next" });
   };
 
-  const handleBackward = async () => {
-    const first = items.at(0);
-    if (!first) {
+  /** Previous page: newer rows, back towards the top of the list. */
+  const handlePrevious = async () => {
+    const newest = items.at(-1);
+    if (!newest) {
       return;
     }
-    await gotoList(page, { cursor: first.id, type: "backward" });
+    await gotoList(page, { cursor: newest.id, type: "previous" });
   };
 </script>
 
@@ -50,7 +52,7 @@
     aria-label="Go to previous page"
     class="group"
     disabled={!paginationMetadata.hasPreviousPage || pending}
-    onclick={handleBackward}
+    onclick={handlePrevious}
     size="default"
     type="button"
     variant="outline"
@@ -67,7 +69,7 @@
     aria-label="Go to next page"
     class="group"
     disabled={!paginationMetadata.hasNextPage || pending}
-    onclick={handleForward}
+    onclick={handleNext}
     size="default"
     type="button"
     variant="outline"

@@ -103,12 +103,19 @@ export const readListQuery = (page: ListPage): PaginationSearchParams => {
 };
 
 export type ListNav =
-  | { cursor: CursorId; type: "backward" }
-  | { cursor: CursorId; type: "forward" }
+  | { cursor: CursorId; type: "next" }
+  | { cursor: CursorId; type: "previous" }
   | { limit: ListLimit; type: "limit" }
   | { q: string; type: "search" };
 
-/** Search and limit changes clear the cursor. Paging keeps `q` and `limit`. */
+/**
+ * Search and limit changes clear the cursor. Paging keeps `q` and `limit`.
+ *
+ * `type` names the page in reading order; `direction` in the URL names the
+ * direction the server walks from the cursor, and the two are opposites on a
+ * newest-first list: its next page holds **older** rows, so it walks backward
+ * from the oldest row on screen.
+ */
 export const applyListNav = (
   current: PaginationSearchParams,
   nav: ListNav
@@ -116,11 +123,11 @@ export const applyListNav = (
   switch (nav.type) {
     case "search":
       return toListQuery({ limit: current.limit, q: nav.q });
-    case "forward":
-    case "backward":
+    case "next":
+    case "previous":
       return toListQuery({
         cursor: nav.cursor,
-        direction: nav.type,
+        direction: nav.type === "next" ? "backward" : "forward",
         limit: current.limit,
         q: current.q,
       });

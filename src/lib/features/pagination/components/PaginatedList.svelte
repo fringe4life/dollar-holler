@@ -34,6 +34,13 @@
   const searchQuery = $derived(readListQuery(page).q ?? "");
   const isBlank = $derived(items.length === 0 && !searchQuery);
   const isNoResults = $derived(items.length === 0 && Boolean(searchQuery));
+
+  /**
+   * Cursor pages arrive oldest first (`id asc`); the list reads newest first.
+   * Reversing the rendered order rather than the visual order keeps DOM order —
+   * and therefore tab order — matching what is on screen.
+   */
+  const rowsNewestFirst = $derived(items.toReversed());
 </script>
 
 <div class={paginatedListStack}>
@@ -47,7 +54,7 @@
         class={paginatedListRows}
         style:view-transition-name="paginated-list-rows"
       >
-        {#each items as item (item.id)}
+        {#each rowsNewestFirst as item (item.id)}
           {@render row(item)}
         {/each}
       </div>

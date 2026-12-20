@@ -24,7 +24,7 @@ const rememberVisibleList = (page: ListPage): void => {
   );
 };
 
-/** Shallow list navigation. Forward and backward run the directional view transition. */
+/** Shallow list navigation. Paging runs the directional view transition. */
 export const gotoList = async (page: ListPage, nav: ListNav): Promise<void> => {
   const href = listHref(page, nav);
   rememberListHref(href);
@@ -33,8 +33,13 @@ export const gotoList = async (page: ListPage, nav: ListNav): Promise<void> => {
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- visible list URL, not a route id
     return goto(href, { shallow: true });
   };
-  if (nav.type === "forward" || nav.type === "backward") {
-    await withViewTransition({ types: [nav.type], update });
+  if (nav.type === "next" || nav.type === "previous") {
+    // The transition is a reading-order move: `forward` slides the new page in
+    // from the right whatever direction the cursor walked to get it.
+    await withViewTransition({
+      types: [nav.type === "next" ? "forward" : "backward"],
+      update,
+    });
     return;
   }
   if (nav.type === "search") {

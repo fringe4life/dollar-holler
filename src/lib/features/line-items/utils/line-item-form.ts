@@ -6,3 +6,8 @@ export const newLineItem = (id: UIKey): NewLineItemWithId => ({
   id,
   quantity: 0,
 });
+
+export const formatLineItemUnitPrice = (
+  amount: number,
+  quantity: number
+): string => (quantity > 0 ? (amount / quantity).toFixed(2) : "0.00");

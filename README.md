@@ -6,7 +6,7 @@
 
 </div>
 
-A modern invoice management application built with SvelteKit 3 and Svelte 5, featuring Better Auth authentication, Drizzle ORM on Cloudflare D1 (SQLite), Sentry error monitoring, light/dark/system color mode, and UUIDv7 for resilient cursor-friendly IDs.
+A modern invoice management application built with SvelteKit 3 and Svelte 5, featuring Better Auth authentication, Drizzle ORM on Cloudflare D1 (SQLite), Sentry error monitoring, light/dark/system color mode, and ULID for resilient cursor-friendly IDs.
 
 ## Prerequisites
 
@@ -132,7 +132,7 @@ GitHub Actions proof gates (lint, typecheck, test, dependency audit, production 
 - **Database:** [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite at the edge)
 - **ORM:** Drizzle ORM 1.0 (rc.6) with `drizzle-orm/d1`; per-request client from Alchemy/Kit `platform.env.DB` ([`src/lib/server/db/index.ts`](./src/lib/server/db/index.ts)); Drizzle Kit `dialect: "sqlite"` + optional `d1-http`
 - **Authentication:** Better Auth 1.7 (`1.7.29`) with email/password ([`src/lib/auth.server.ts`](./src/lib/auth.server.ts) isolate-cached Effect `Auth` service (`getAuth()` → `ManagedRuntime.runSync`) so `drizzleAdapter` does not construct at import, Drizzle adapter `provider: "sqlite"`, `advanced.database.joins`, `allowedHosts` for `localhost`, `127.0.0.1`, `*.workers.dev`, `*.pages.dev`, and `dolla-holla.org` (Alchemy/Vite bind `127.0.0.1` while `PUBLIC_BASE_URL` is `localhost`), `@better-auth/drizzle-adapter` relations-v2); login/signup/forgot/reset/change-password/logout via remote forms (logout `redirect`s to login); account rows keyed by `(provider_id, account_id)` (credentials: `provider_id` = `credential`, `account_id` = user id)
-- **ID generation:** UUIDv7 via the [`uuidv7`](https://github.com/LiosK/uuidv7) package, wrapped in [`create-id.ts`](./src/lib/server/utils/create-id.ts) (cursor-friendly IDs, used by Drizzle defaults and Better Auth `generateId`)
+- **ID generation:** monotonic ULID via [`ulid`](https://github.com/ulid/javascript), wrapped in [`create-id.ts`](./src/lib/server/utils/create-id.ts) (cursor-friendly IDs, used by Drizzle defaults and Better Auth `generateId`)
 - **Rich text:** Notes and terms accept Markdown. The invoice form paints a Prism 1.30 overlay on the editor ([`HighlightedTextarea.svelte`](./src/lib/components/patterns/form/HighlightedTextarea.svelte) loads the highlighter after `onMount`; [`highlight-markdown.ts`](./src/lib/components/patterns/form/highlight-markdown.ts) tokenizes markdown and emits escaped `span.token` only — not `Prism.highlight` / wrap-hook HTML). Persisted HTML is still sanitized server-side with [`@tanstack/markdown`](https://tanstack.com/markdown) (`renderHtml` from `@tanstack/markdown/html`, no jsdom) and [`xss`](https://github.com/leizongmin/js-xss) ([`markdown.server.ts`](./src/lib/utils/markdown.server.ts)) alongside the source in [`invoice_notes_html` / `invoice_terms_html`](./src/lib/server/db/schema.ts). Dummy seed notes/terms are TanStack-valid CommonMark; refresh HTML with local `bun run db:seed` only (do not `db:seed:remote`; D1 is `dolla-holla`, never adopt).
 - **Deployment:** Cloudflare Workers via Alchemy (`alchemy.run.ts`). Compatibility date `2026-11-02` (`nodejs_compat` is default-on; the flag is not sent). No `wrangler.jsonc` and no `@sveltejs/adapter-cloudflare`
 - **Package manager:** Bun
@@ -151,9 +151,9 @@ theme/                     # Panda define* modules (tokens, semanticTokens, cond
 src/
 ├── hooks.server.ts          # Sentry, session, auth guard, theme stamp, font preload, ogygia.handle()
 ├── hooks.client.ts          # Sentry client init, theme init, handleError
-├── params.ts                # Kit 3 matchers (`uuid` via Valibot `cursorSchema`, `defineParams`)
+├── params.ts                # Kit 3 matchers (`ulid` via Valibot `cursorSchema`, `defineParams`)
 ├── lib/
-│   ├── auth.server.ts       # Centralized Better Auth configuration (Drizzle adapter, UUIDv7 IDs)
+│   ├── auth.server.ts       # Centralized Better Auth configuration (Drizzle adapter, ULID IDs)
 │   ├── server/
 │   │   ├── db/
 │   │   │   ├── index.ts     # Per-request D1 drizzle (`platform.env.DB`, `db` proxy)
@@ -164,7 +164,7 @@ src/
 │   │   │   ├── seed.ts      # Local D1 seed via Alchemy platform proxy
 │   │   │   ├── migrations/  # Drizzle Kit folder migrations
 │   │   │   └── d1/          # Flattened SQL for Alchemy D1 `migrations:`
-│   │   └── utils/           # create-id (UUIDv7), invoice-notes-terms-html, invoice-status-transitions, errors
+│   │   └── utils/           # create-id (ULID), invoice-notes-terms-html, invoice-status-transitions, errors
 │   ├── theme/             # light/dark/system cookie parse, html stamp, persist
 │   ├── client/            # Client-only: @attach helpers (dialogController, swipe), CSS.supports (base-select, view transitions), withViewTransition, shared runes (ItemPanel upsert/create-edit, Toggle, etc.)
 │   ├── features/          # Domain features: components, remotes, schemas, Drizzle helpers
@@ -182,8 +182,8 @@ src/
 ├── routes/
 │   ├── (auth)/            # Login, signup, forgot/reset password (remote forms; logout is navbar form)
 │   ├── (dashboard)/       # Navbar layout; invoice detail uses +layout@.svelte to skip it
-│   │   ├── clients/       # List, [id=uuid] detail
-│   │   ├── invoices/      # List, thanks, [id=uuid] detail (`+layout@.svelte` reset to root; `paddingBlockEnd` keeps slide-in surface in scroll flow)
+│   │   ├── clients/       # List, [id=ulid] detail
+│   │   ├── invoices/      # List, thanks, [id=ulid] detail (`+layout@.svelte` reset to root; `paddingBlockEnd` keeps slide-in surface in scroll flow)
 │   │   └── settings/
 │   ├── +error.svelte      # Shared RouteError (status heading)
 │   ├── +layout.svelte
@@ -205,7 +205,7 @@ The application uses the following main tables:
 - `line_items` - Invoice line items; index `(invoice_id)` for list subtotal subqueries
 - `settings` - User settings (`user_id` primary key)
 
-Primary keys are `text` columns; IDs are UUIDv7 strings from [`createId`](./src/lib/server/utils/create-id.ts) (uuidv7 package), including Better Auth `generateId` in [`src/lib/auth.server.ts`](./src/lib/auth.server.ts). Domain list indexes match UUIDv7 cursor pagination (`user_id` + `id`). Foreign keys use cascade deletes; D1 enables FK enforcement by default.
+Primary keys are `text(26)` columns; IDs are ULID strings from [`createId`](./src/lib/server/utils/create-id.ts) (`ulid` package), including Better Auth `generateId` in [`src/lib/auth.server.ts`](./src/lib/auth.server.ts). Domain list indexes match ULID cursor pagination (`user_id` + `id`). Foreign keys use cascade deletes; D1 enables FK enforcement by default. SQLite does not enforce the length.
 
 The application uses Drizzle's relations v2 (`defineRelations`) to simplify nested queries (e.g., `db.query.invoices.findMany({ with: { client: true, lineItems: true } })`) and avoid manual joins in remote helpers.
 
@@ -216,7 +216,7 @@ The application uses Drizzle's relations v2 (`defineRelations`) to simplify nest
 - **Remote functions:** Dashboard lists, detail, settings, and mutations via SvelteKit `query` / `command` / `form`; `.updates()` optimistic cache on client/invoice writes and deletes; auth including logout; pages `await` queries inside `<svelte:boundary>`
 - **Type-Safe Database:** Drizzle ORM with full TypeScript support
 - **Serverless Ready:** Cloudflare Workers + D1 binding (no outbound DB URL)
-- **Resilient IDs:** UUIDv7 (uuidv7 package) for cursor-based navigation and performance
+- **Resilient IDs:** ULID (`ulid` package) for cursor-based navigation and performance
 - **Safe rich text:** Markdown notes/terms with Prism overlay highlighting while editing; sanitized HTML stored alongside source (overlay HTML is never persisted)
 - **Recent Data:** Seed script generates realistic data from the last 6 months
 - **Multi-User Support:** Data is distributed randomly among users
@@ -226,7 +226,7 @@ The application uses Drizzle's relations v2 (`defineRelations`) to simplify nest
 - **Dark mode:** light / dark / system via `theme` cookie; CSS `color-scheme: light dark` plus `light-dark()` (Panda has no built-in emission — values are hand-rolled in [`theme/semantic-tokens.ts`](./theme/semantic-tokens.ts)); `:root:has([data-theme])` / `[data-theme]` overrides OS; SSR stamps `data-theme` on `<html>` in [`hooks.server.ts`](./src/hooks.server.ts); client `init()` syncs the attribute; [`ThemeControl`](./src/lib/components/patterns/ThemeControl.svelte) three-button group on landing and navbar; choice changes run a `theme-change` view transition (circle clip-path from the top-right) via [`withThemeViewTransition`](./src/lib/theme/theme.ts); while that type is active other named view transitions are cleared so the mobile menu is not contested; the reveal CSS applies only under `prefers-reduced-motion: no-preference`
 - **Modern UI:** native popover toasts with Panda CSS
 - **Svelte 5 Runes:** Uses `@attach` directives and reactive patterns; create/edit forms share `FormPanel` + `ItemPanel` (`attach` prop forwarded as `{@attach}` onto `Modal`)
-- **Route matchers:** Client and invoice detail params use `[id=uuid]` (`src/params.ts`, Valibot UUIDv7); invalid ids 404 before load
+- **Route matchers:** Client and invoice detail params use `[id=ulid]` (`src/params.ts`, Valibot ULID); invalid ids 404 before load
 - **Remote forms:** Shared `Form` / `FormField` / `FieldErrors` with per-field `issues()`; auth, clients, invoices, settings use `save*.fields.*.as()` defaults for edit mode; `LoaderButton` for pending submit width
 - **Shared route errors:** `RouteError` used by root and detail `+error.svelte` pages
 - **Row menus:** Invoice additional options use the native Popover API with CSS anchor positioning
@@ -248,11 +248,11 @@ bun run alchemy:deploy
 - Lint and format run through ESLint, Prettier, and Stylelint (`bun run check`, `bun run fix`). ESLint ignores generated paths (`styled-system/`, `.svelte-kit/`) and defers CSS to Stylelint. Cursor `afterFileEdit` runs `bun run fix`; Fallow gates `git` via `beforeShellExecution` and `stop` ([`.cursor/hooks/`](./.cursor/hooks/)).
 - [Fallow](https://docs.fallow.tools) 3.36 resolves `styled-system/*` and `#features/*` via package.json `imports` / tsconfig paths (no `ignoreUnresolvedImports`). Type-aware analysis is `best-effort` in [`.fallowrc.json`](./.fallowrc.json). Feature `*.server.ts` files live in a `features-server` zone so remotes can import `require-user.server.ts` without crossing into `src/lib/server/**`. [`src/lib/theme/**`](./src/lib/theme/) sits in the `shared` zone. Health ignores [`error-message.ts`](./src/lib/utils/error-message.ts). Run `bun run fallow:prepare` (or any `fallow:*` script) so `styled-system/` exists before analysis; the folder is gitignored and is recreated by `panda build`. See [`docs/fallow-cursor-mcp.md`](./docs/fallow-cursor-mcp.md).
 - Panda CSS 2.6 (`2.6.0`) generates `styled-system/` via `panda build`. [`vite.config.ts`](./vite.config.ts) loads `@pandacss/vite` with `transform: true` after `sveltekit()` (CSS inject + `.ts`/`.svelte` folds; no `postcss.config`). Dynamic pattern props (e.g. Spinner `center`/`circle` size maps) can still pull style runtime — [#109](https://github.com/fringe4life/dollar-holler/issues/109). [`panda.config.ts`](./panda.config.ts) imports `define*` modules from [`theme/`](./theme/). UI should prefer semantic tokens over raw palette names so `light-dark()` swaps with `color-scheme`. `_dark` is defined in [`theme/conditions.ts`](./theme/conditions.ts) (`[data-theme=dark]`, plus `prefers-color-scheme: dark` when `:root` is not `[data-theme=light]`). Shared keyframes live in [`theme/keyframes.ts`](./theme/keyframes.ts) (`defineKeyframes`, including `theme-circle-reveal`); pagination + theme-change VT rules in [`theme/global-styles.ts`](./theme/global-styles.ts) name those keyframes so `optimize.removeUnusedKeyframes` stays on. Root [`tsconfig.json`](./tsconfig.json) extends `$app/tsconfig` and declares `paths` for `#lib`, `#features`, and `styled-system` (also in `package.json` `imports` / `exports`); `theme/**/*.ts` is included. [`vite.config.ts`](./vite.config.ts) sets `resolve.tsconfigPaths: true`. [`bunfig.toml`](./bunfig.toml) excludes `ogygia` / `@ogygia/*` from `minimumReleaseAge` while those packages are younger than three days. ESLint loads `@pandacss/eslint-plugin` recommended against `panda.config.ts`.
-- SvelteKit 3 uses `$app/env` (not `$app/environment`) for `building` / `dev` in server code. Typed routes use filesystem route IDs with `resolve()` (for example `/(dashboard)/invoices/[id=uuid]`). Matchers live in [`src/params.ts`](./src/params.ts) (`defineParams`). `kit.alias` is deprecated in favor of tsconfig paths / package.json `#` imports. Static assets use `$app/paths` `asset("images/...")` without a leading slash. Shallow list navigations use `goto(url, { shallow: true })` (not deprecated `pushState`).
+- SvelteKit 3 uses `$app/env` (not `$app/environment`) for `building` / `dev` in server code. Typed routes use filesystem route IDs with `resolve()` (for example `/(dashboard)/invoices/[id=ulid]`). Matchers live in [`src/params.ts`](./src/params.ts) (`defineParams`). `kit.alias` is deprecated in favor of tsconfig paths / package.json `#` imports. Static assets use `$app/paths` `asset("images/...")` without a leading slash. Shallow list navigations use `goto(url, { shallow: true })` (not deprecated `pushState`).
 - The project uses Svelte 5's `@attach` directive for modern component patterns and the Spring class for smooth animations.
-- Better Auth is configured in `auth.server.ts` as isolate-cached `getAuth()` so `drizzleAdapter` does not read `db._` at import; UUIDv7 (uuidv7 package) for user ID generation; session cookie cache enabled. After upgrading to 1.7.4+, apply `0004_purple_fat_cobra` (drop `account_issuer_accountId_uidx`, then drop `issuer`) and `0005_left_squadron_sinister` (non-unique `(provider_id, account_id)` lookup index) under `src/lib/server/db/d1/` if those have not already been applied. Account identity is `(provider_id, account_id)`, matching 1.6.
+- Better Auth is configured in `auth.server.ts` as isolate-cached `getAuth()` so `drizzleAdapter` does not read `db._` at import; ULID (`ulid` package) for user ID generation; session cookie cache enabled. After upgrading to 1.7.4+, apply `0004_purple_fat_cobra` (drop `account_issuer_accountId_uidx`, then drop `issuer`) and `0005_left_squadron_sinister` (non-unique `(provider_id, account_id)` lookup index) under `src/lib/server/db/d1/` if those have not already been applied. Account identity is `(provider_id, account_id)`, matching 1.6.
 - Invoice `notes` and `terms` accept Markdown. Editor overlay uses Prism `tokenize` + a local serializer (escaped text + `span.token`); create/update remotes derive sanitized HTML via [`invoice-notes-terms-html.server.ts`](./src/lib/server/utils/invoice-notes-terms-html.server.ts) only after auth / ownership checks. Overlay markup is paint-only — never stored as `notes_html` / `terms_html`.
-- SvelteKit configuration lives in the `sveltekit()` Vite plugin in `vite.config.ts` (Alchemy injects its Cloudflare adapter; preprocess, Svelte 5 async compiler option, `experimental.remoteFunctions`; `tracing.server` is false so Kit does not pull `@opentelemetry/api`). Local D1 persist is `.alchemy/local/d1` (`bun run db:migrate`). Invoice detail [`+layout@.svelte`](<./src/routes/(dashboard)/invoices/[id=uuid]/+layout@.svelte>) uses `paddingBlockEnd` so the visually offset surface stays in the document scroll flow (no nested scrollbar).
+- SvelteKit configuration lives in the `sveltekit()` Vite plugin in `vite.config.ts` (Alchemy injects its Cloudflare adapter; preprocess, Svelte 5 async compiler option, `experimental.remoteFunctions`; `tracing.server` is false so Kit does not pull `@opentelemetry/api`). Local D1 persist is `.alchemy/local/d1` (`bun run db:migrate`). Invoice detail [`+layout@.svelte`](<./src/routes/(dashboard)/invoices/[id=ulid]/+layout@.svelte>) uses `paddingBlockEnd` so the visually offset surface stays in the document scroll flow (no nested scrollbar).
 - Form validation uses Valibot (`valibot` 1.5) for remote `form()` schemas in `src/lib/features/*/schemas.ts`; Drizzle Kit uses `drizzle-orm/valibot` for insert/select/update schemas. Invoice create/edit is a single `InvoiceEditor` with server-side persist in `persist-invoice.server.ts` (no client-side edit snapshots).
 
 ## License

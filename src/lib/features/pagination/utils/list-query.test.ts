@@ -9,9 +9,9 @@ import {
 import { tryParseCursorId } from "./parse-cursor-id";
 import type { ListPage } from "./url";
 
-const parsedCursor = tryParseCursorId("018f0000-0000-7000-8000-000000000001");
+const parsedCursor = tryParseCursorId("01ARYZ6S41TSV4RRFFQ69G5FAV");
 if (parsedCursor === false) {
-  throw new Error("fixture cursor is not a UUIDv7");
+  throw new Error("fixture cursor is not a ULID");
 }
 const CURSOR: CursorId = parsedCursor;
 
@@ -23,7 +23,7 @@ const pageFor = (search: string): ListPage => ({
 describe("readListQuery", () => {
   it("drops an invalid cursor and treats backward with no cursor as forward", () => {
     const query = readListQuery(
-      pageFor("?cursor=not-a-uuid&direction=backward&limit=999")
+      pageFor("?cursor=not-a-ulid&direction=backward&limit=999")
     );
     expect(query).toEqual({ direction: "forward", limit: 10 });
   });
@@ -113,7 +113,7 @@ describe("nextCanonicalSearch", () => {
       nextCanonicalSearch(pageFor("?limit=999&direction=forward&q=ada").url)
     ).toBe("?q=ada");
     expect(nextCanonicalSearch(pageFor("?limit=10").url)).toBe("");
-    expect(nextCanonicalSearch(pageFor("?cursor=not-a-uuid").url)).toBe("");
+    expect(nextCanonicalSearch(pageFor("?cursor=not-a-ulid").url)).toBe("");
     expect(nextCanonicalSearch(pageFor("?direction=backward").url)).toBe("");
   });
 

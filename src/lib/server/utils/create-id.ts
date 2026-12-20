@@ -1,6 +1,7 @@
-import { parse } from "valibot";
-import { uuidv7 } from "uuidv7";
-import { cursorSchema, type CursorId } from "#lib/schemas/cursor-id.ts";
+import { monotonicFactory } from "ulid";
+import type { CursorId } from "#lib/schemas/cursor-id.ts";
 
-/** UUIDv7 for primary keys and cursor pagination (server-only callers). */
-export const createId = (): CursorId => parse(cursorSchema, uuidv7());
+const ulid = monotonicFactory();
+
+/** Monotonic ULID for primary keys, cursors, and Better Auth `generateId`. */
+export const createId = (): CursorId => ulid() as CursorId;

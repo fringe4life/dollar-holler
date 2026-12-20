@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "svelte": {
+      "enabled": true
+    },
+    "cloudflare": {
+      "enabled": true
+    },
+    "sentry": {
+      "enabled": true
+    }
+  }
+}

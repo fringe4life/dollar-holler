@@ -12,7 +12,7 @@
  *
  * `line_items.amount` and `invoices.discount` are `real`, so `SUM` / `ROUND` here
  * typically yield a floating value from D1. List mapper coerces with
- * `Math.round(Number(...))` so API / UI always see integer **cents** as `number`.
+ * `roundDollars` so API / UI always see dollars to two decimals as `number`.
  *
  * Long term: store money as integer cents in the schema (`integer` columns, no
  * `real`), compute discounts in integer math, and drop the JS `Number`/`round`
@@ -30,6 +30,7 @@ import {
   lineItems as lineItemsTable,
 } from "#lib/server/db/schema.ts";
 import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 import { tryCatch } from "#lib/utils/try-catch.ts";
 
 interface ClientReceivedBalance {
@@ -110,7 +111,7 @@ const getClientReceivedBalancePrepared = (database: AppDatabase) => {
 
 /**
  * One pass over invoices + line_items for the given client ids.
- * Invoice total = `ROUND(SUM(amount) * (1 - discount/100))` (single SUM).
+ * Invoice total = `ROUND(SUM(amount) * (1 - discount/100), 2)` (single SUM).
  * Then roll into received (paid) vs balance (not paid).
  * Tenant-scoped via `userId` (defense-in-depth; matches other invoice queries).
  */
@@ -138,8 +139,8 @@ export const fetchClientReceivedBalanceForIds = async (
 
   for (const row of rows) {
     result.set(row.clientId, {
-      balance: Math.round(Number(row.balance ?? 0)),
-      received: Math.round(Number(row.received ?? 0)),
+      balance: roundDollars(Number(row.balance ?? 0)),
+      received: roundDollars(Number(row.received ?? 0)),
     });
   }
 

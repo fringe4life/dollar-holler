@@ -13,7 +13,7 @@ interface MoneyProps {
 /**
  * Shared voice for displayed currency (#210).
  *
- * Format with `centsToDollars` / `formatTotal`; style with `money()`. Compose
+ * Format with `formatDollars` / `formatDiscountedDollars`; style with `money()`. Compose
  * into feature styles via `cx(money({ size: "inherit" }), …)` so color, weight,
  * and layout stay local.
  *

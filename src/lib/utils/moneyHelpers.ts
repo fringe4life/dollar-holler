@@ -27,31 +27,34 @@ const MONEY_FORMATTER = new Intl.NumberFormat("en", {
   currency: "USD",
   style: "currency",
 });
+
+/** Dollars to two decimal places. `line_items.amount` is dollars, not integer cents. */
+export const roundDollars = (n: number): number => Math.round(n * 100) / 100;
 /**
- * @abstract turns cent based money amounts into dollars
- * @param {number} cents the cents to be turned into a dollar amount
+ * @abstract formats a dollar amount for display
+ * @param {number} dollars billed dollars (qty × unit price, and totals derived from that)
  * @returns {string} formatted currency string
  */
-export const centsToDollars = (cents: Maybe<number>): string => {
-  if (!cents) {
+export const formatDollars = (dollars: Maybe<number>): string => {
+  if (!dollars) {
     return MONEY_FORMATTER.format(0);
   }
-  return MONEY_FORMATTER.format(cents / 100);
+  return MONEY_FORMATTER.format(dollars);
 };
 
 /**
- * @abstract formats a pre-computed total (in cents) for display, optionally applying discount
- * @param {number} totalOrSubtotal total in cents, or subtotal if discountPercent provided
+ * @abstract formats a pre-computed total (in dollars) for display, optionally applying discount
+ * @param {number} totalOrSubtotal total in dollars, or subtotal if discountPercent provided
  * @param {Maybe<number>} discountPercent optional discount percentage (0-100)
  * @returns {string} formatted currency string
  */
-export const formatTotal = (
+export const formatDiscountedDollars = (
   totalOrSubtotal: number,
   discountPercent?: Maybe<number>
 ): string => {
   const total =
     discountPercent && discountPercent > 0
-      ? totalOrSubtotal - totalOrSubtotal * (discountPercent / 100)
+      ? roundDollars(totalOrSubtotal * (1 - discountPercent / 100))
       : totalOrSubtotal;
-  return centsToDollars(Number.isNaN(total) ? 0 : total);
+  return formatDollars(Number.isNaN(total) ? 0 : total);
 };

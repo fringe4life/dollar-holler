@@ -1,191 +1,171 @@
 {
   "version": 1,
   "seedCounts": {
-    "users": 3,
-    "clients": 6,
-    "invoices": 45,
-    "lineItems": 725,
-    "settings": 3
+    "users": 5,
+    "clients": 20,
+    "invoices": 75,
+    "lineItems": 1275,
+    "settings": 5
   },
   "fixture": {
-    "userId": "01a0f5ce-c2aa-7ef4-baa0-eea21790d011",
+    "userId": "01M8Z9MMB54Z0SJ4PVCB4B40VD",
     "clientIds": [
-      "01a17542-004d-793e-af8b-e4bc799029a0",
-      "01a17542-004b-786f-8e3b-10f50e5a0436"
+      "01MA8JAX1EEATQT6M26Y97JWAB",
+      "01MA8JAX1EEATQT6M26Y97JWAA",
+      "01MA8JAX1EEATQT6M26Y97JWA9",
+      "01MA8JAX1D8SHA6F8886X4QY5D"
     ],
-    "focusClientId": "01a17542-004d-793e-af8b-e4bc799029a0",
-    "nowMs": 1792968630384,
+    "focusClientId": "01MA8JAX1EEATQT6M26Y97JWAB",
+    "nowMs": 1797731483926,
     "listLimit": 10,
     "take": 11
   },
   "results": {
     "invoiceListPage": [
       {
-        "discount": 8,
-        "id": "01a17542-0087-72a9-ab26-ec4a087adcc4",
-        "invoiceNumber": "01A0F5-0015",
+        "discount": 0,
+        "id": "01MA8JAX2RA78E8FFVZQN7H77V",
+        "invoiceNumber": "4B40VD-0015",
         "invoiceStatus": "sent",
-        "subtotal": 37305,
-        "total": 34321
+        "subtotal": 23324,
+        "total": 23324
       },
       {
         "discount": 0,
-        "id": "01a17542-0086-71e6-b8b3-40ae39d9cf00",
-        "invoiceNumber": "01A0F5-0014",
-        "invoiceStatus": "draft",
-        "subtotal": 66958,
-        "total": 66958
+        "id": "01MA8JAX2RA78E8FFVZQN7H77D",
+        "invoiceNumber": "4B40VD-0014",
+        "invoiceStatus": "sent",
+        "subtotal": 29690,
+        "total": 29690
       },
       {
         "discount": 0,
-        "id": "01a17542-0085-752f-ad82-0000abddd9ef",
-        "invoiceNumber": "01A0F5-0013",
-        "invoiceStatus": "draft",
-        "subtotal": 18805,
-        "total": 18805
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-0085-752f-ad81-ffec5b96a19d",
-        "invoiceNumber": "01A0F5-0012",
+        "id": "01MA8JAX2RA78E8FFVZQN7H773",
+        "invoiceNumber": "4B40VD-0013",
         "invoiceStatus": "paid",
-        "subtotal": 54455,
-        "total": 54455
+        "subtotal": 19121,
+        "total": 19121
+      },
+      {
+        "discount": 5,
+        "id": "01MA8JAX2RA78E8FFVZQN7H76J",
+        "invoiceNumber": "4B40VD-0012",
+        "invoiceStatus": "sent",
+        "subtotal": 34450,
+        "total": 32727.5
+      },
+      {
+        "discount": 22,
+        "id": "01MA8JAX2QXHJVS2YXQ93FPR37",
+        "invoiceNumber": "4B40VD-0011",
+        "invoiceStatus": "draft",
+        "subtotal": 60941,
+        "total": 47533.98
       },
       {
         "discount": 0,
-        "id": "01a17542-0084-7feb-a75b-2a1695bb4193",
-        "invoiceNumber": "01A0F5-0011",
+        "id": "01MA8JAX2QXHJVS2YXQ93FPR2V",
+        "invoiceNumber": "4B40VD-0010",
         "invoiceStatus": "paid",
-        "subtotal": 27931,
-        "total": 27931
+        "subtotal": 19517,
+        "total": 19517
       },
       {
         "discount": 0,
-        "id": "01a17542-0084-7feb-a75b-29fe9fea93c2",
-        "invoiceNumber": "01A0F5-0010",
+        "id": "01MA8JAX2QXHJVS2YXQ93FPR28",
+        "invoiceNumber": "4B40VD-0009",
         "invoiceStatus": "draft",
-        "subtotal": 66586,
-        "total": 66586
-      },
-      {
-        "discount": 13,
-        "id": "01a17542-0083-7ece-8d24-b974749bc6ca",
-        "invoiceNumber": "01A0F5-0009",
-        "invoiceStatus": "sent",
-        "subtotal": 25528,
-        "total": 22209
-      },
-      {
-        "discount": 19,
-        "id": "01a17542-0083-7ece-8d24-b96650e336ed",
-        "invoiceNumber": "01A0F5-0008",
-        "invoiceStatus": "sent",
-        "subtotal": 29911,
-        "total": 24228
+        "subtotal": 52526,
+        "total": 52526
       },
       {
         "discount": 0,
-        "id": "01a17542-0083-7ece-8d24-b94f6dc3ea29",
-        "invoiceNumber": "01A0F5-0007",
-        "invoiceStatus": "draft",
-        "subtotal": 44925,
-        "total": 44925
+        "id": "01MA8JAX2QXHJVS2YXQ93FPR1E",
+        "invoiceNumber": "4B40VD-0008",
+        "invoiceStatus": "sent",
+        "subtotal": 55686,
+        "total": 55686
+      },
+      {
+        "discount": 22,
+        "id": "01MA8JAX2PM9CCJ0Z9184QX187",
+        "invoiceNumber": "4B40VD-0007",
+        "invoiceStatus": "sent",
+        "subtotal": 45202,
+        "total": 35257.56
+      },
+      {
+        "discount": 23,
+        "id": "01MA8JAX2PM9CCJ0Z9184QX17P",
+        "invoiceNumber": "4B40VD-0006",
+        "invoiceStatus": "paid",
+        "subtotal": 44645,
+        "total": 34376.65
       },
       {
         "discount": 0,
-        "id": "01a17542-0082-7b72-b5e5-bca1d0292e98",
-        "invoiceNumber": "01A0F5-0006",
-        "invoiceStatus": "sent",
-        "subtotal": 29025,
-        "total": 29025
-      },
-      {
-        "discount": 9,
-        "id": "01a17542-0081-7193-a50f-5b4bfdc6c6ae",
-        "invoiceNumber": "01A0F5-0005",
-        "invoiceStatus": "sent",
-        "subtotal": 42446,
-        "total": 38626
+        "id": "01MA8JAX2PM9CCJ0Z9184QX178",
+        "invoiceNumber": "4B40VD-0005",
+        "invoiceStatus": "paid",
+        "subtotal": 25479,
+        "total": 25479
       }
     ],
     "clientsMoney": [
       {
-        "clientId": "01a17542-004d-793e-af8b-e4bc799029a0",
-        "balance": 301088,
-        "received": 54455
+        "clientId": "01MA8JAX1EEATQT6M26Y97JWAB",
+        "balance": 153466.5,
+        "received": 0
       },
       {
-        "clientId": "01a17542-004b-786f-8e3b-10f50e5a0436",
-        "balance": 293271,
-        "received": 27931
+        "clientId": "01MA8JAX1EEATQT6M26Y97JWAA",
+        "balance": 151099.54,
+        "received": 0
+      },
+      {
+        "clientId": "01MA8JAX1EEATQT6M26Y97JWA9",
+        "balance": 90486,
+        "received": 53893.65
+      },
+      {
+        "clientId": "01MA8JAX1D8SHA6F8886X4QY5D",
+        "balance": 69180.56,
+        "received": 44600
       }
     ],
     "clientSummary": {
-      "draft": 133544,
+      "draft": 65053,
       "outstanding": 0,
-      "overdue": 167544,
-      "paid": 54455,
-      "grandTotal": 355543
+      "overdue": 88413.5,
+      "paid": 0,
+      "grandTotal": 153466.5
     },
     "invoiceListForClient": [
       {
+        "discount": 5,
+        "id": "01MA8JAX2RA78E8FFVZQN7H76J",
+        "invoiceNumber": "4B40VD-0012",
+        "invoiceStatus": "sent",
+        "subtotal": 34450,
+        "total": 32727.5
+      },
+      {
         "discount": 0,
-        "id": "01a17542-0086-71e6-b8b3-40ae39d9cf00",
-        "invoiceNumber": "01A0F5-0014",
+        "id": "01MA8JAX2QXHJVS2YXQ93FPR1E",
+        "invoiceNumber": "4B40VD-0008",
+        "invoiceStatus": "sent",
+        "subtotal": 55686,
+        "total": 55686
+      },
+      {
+        "discount": 0,
+        "id": "01MA8JAX2PM9CCJ0Z9184QX16J",
+        "invoiceNumber": "4B40VD-0004",
         "invoiceStatus": "draft",
-        "subtotal": 66958,
-        "total": 66958
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-0085-752f-ad81-ffec5b96a19d",
-        "invoiceNumber": "01A0F5-0012",
-        "invoiceStatus": "paid",
-        "subtotal": 54455,
-        "total": 54455
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-0084-7feb-a75b-29fe9fea93c2",
-        "invoiceNumber": "01A0F5-0010",
-        "invoiceStatus": "draft",
-        "subtotal": 66586,
-        "total": 66586
-      },
-      {
-        "discount": 19,
-        "id": "01a17542-0083-7ece-8d24-b96650e336ed",
-        "invoiceNumber": "01A0F5-0008",
-        "invoiceStatus": "sent",
-        "subtotal": 29911,
-        "total": 24228
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-0082-7b72-b5e5-bca1d0292e98",
-        "invoiceNumber": "01A0F5-0006",
-        "invoiceStatus": "sent",
-        "subtotal": 29025,
-        "total": 29025
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-007e-79ee-8466-ae43e84dfe02",
-        "invoiceNumber": "01A0F5-0004",
-        "invoiceStatus": "sent",
-        "subtotal": 72800,
-        "total": 72800
-      },
-      {
-        "discount": 0,
-        "id": "01a17542-006d-7873-9219-e3d7ac1879e5",
-        "invoiceNumber": "01A0F5-0002",
-        "invoiceStatus": "sent",
-        "subtotal": 41491,
-        "total": 41491
+        "subtotal": 65053,
+        "total": 65053
       }
     ]
   },
-  "hash": "ecac6c544beffcdb2ea30c66e03c021172aea1d3e38f9880090e68d078555da8"
+  "hash": "8233824964ab59084a545d6f7549c3d8087c0f1828ceed6a493b122af813222c"
 }

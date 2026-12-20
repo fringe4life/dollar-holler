@@ -12,7 +12,7 @@
  * Miniflare RTT floor). **Discarded** — see `docs/benchmarks/sql-list-baseline-after.md`.
  * Client detail (#122) still shares one money CTE via request memo.
  *
- * Totals: `ROUND(subtotal * (1 - discount/100))` via `invoiceTotalFromSubtotalSql`.
+ * Totals: `ROUND(subtotal * (1 - discount/100), 2)` via `invoiceTotalFromSubtotalSql`.
  *
  * Do not join raw `line_items` into paginated lists without collapsing to one
  * row per invoice first.
@@ -24,6 +24,7 @@ import type { AnyColumn, SQL } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { lineItems as lineItemsTable } from "#lib/server/db/schema.ts";
 import type { Maybe, Total } from "#lib/types.ts";
+import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 
 /**
  * Scalar subquery: sum of line item amounts for one invoice (for RQB `extras`).
@@ -53,7 +54,7 @@ export const invoiceTotalFromSubtotalSql = (
   subtotal: SQL | AnyColumn,
   discountPercent: SQL | AnyColumn
 ) =>
-  sql<number>`ROUND(COALESCE(${subtotal}, 0) * (1 - COALESCE(${discountPercent}, 0) / 100))`;
+  sql<number>`ROUND(COALESCE(${subtotal}, 0) * (1 - COALESCE(${discountPercent}, 0) / 100), 2)`;
 
 /**
  * Same algebra as {@link invoiceTotalFromSubtotalSql} for numbers already in JS.
@@ -62,7 +63,7 @@ export const invoiceTotalFromSubtotalSql = (
 export const invoiceTotalFromSubtotal = (
   subtotal: number,
   discountPercent: number
-): number => Math.round(subtotal * (1 - discountPercent / 100));
+): number => roundDollars(subtotal * (1 - discountPercent / 100));
 
 export interface RowWithSubtotal {
   discount: Maybe<string | number>;

@@ -18,7 +18,7 @@
   import "#lib/fonts/kalam.css";
   import type { BitsButton } from "#lib/types.ts";
   import { convertMonthYear } from "#lib/utils/dateHelpers.ts";
-  import { centsToDollars } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
   import type { ClientSelect } from "#features/clients/types.ts";
   import ClientInvoiceGauge from "#features/clients/components/ClientInvoiceGauge.svelte";
   import ClientInvoicePlate from "#features/clients/components/ClientInvoicePlate.svelte";
@@ -88,7 +88,7 @@
 
   const buckets = $derived(
     SUMMARY_BUCKETS.map((bucket) => ({
-      amount: summary ? centsToDollars(summary[bucket]) : undefined,
+      amount: summary ? formatDollars(summary[bucket]) : undefined,
       bucket,
       count: summary ? countOf(summary, bucket) : undefined,
       label: BUCKET_LABELS[bucket],

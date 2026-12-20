@@ -17,7 +17,7 @@
     tableRowBase,
   } from "#lib/styles.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
-  import { centsToDollars } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
   import {
     clientBalance,
     clientName,
@@ -48,8 +48,8 @@
   const handleArchive: MouseEventHandler<HTMLButtonElement> = () =>
     onArchive(client.id);
 
-  const receivedDisplay = $derived(centsToDollars(client.received));
-  const balanceDisplay = $derived(centsToDollars(client.balance));
+  const receivedDisplay = $derived(formatDollars(client.received));
+  const balanceDisplay = $derived(formatDollars(client.balance));
   const isActive = $derived(client.clientStatus === "active");
   const statusLabel = $derived(isActive ? "Active" : "Archived");
   const clientDetailPath = "/(dashboard)/clients/[id=ulid]" as const;

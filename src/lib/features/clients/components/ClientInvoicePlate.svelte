@@ -7,7 +7,7 @@
   import { money } from "#lib/components/primitives/money/money.ts";
   import Skeleton from "#lib/components/primitives/skeleton/skeleton.svelte";
   import type { BitsButton } from "#lib/types.ts";
-  import { centsToDollars } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
   import type { ClientSelect } from "#features/clients/types.ts";
   import {
     clientSummaryAddress,
@@ -114,7 +114,7 @@
         <span class={clientSummaryReadoutLabel}>Invoice totals</span>
         {#if summary}
           <span class={cx(money(), clientSummaryReadoutAmount)}>
-            {centsToDollars(summary.grandTotal)}
+            {formatDollars(summary.grandTotal)}
           </span>
         {:else}
           <Skeleton

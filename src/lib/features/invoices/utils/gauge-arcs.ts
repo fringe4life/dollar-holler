@@ -28,7 +28,7 @@ export type GaugeArc = {
   to: number;
 };
 
-/** Per-bucket cents, in bucket order. */
+/** Per-bucket dollars, in bucket order. */
 export type GaugeWeights = Record<SummaryBucket, number>;
 
 export const gaugeWeights = (
@@ -42,7 +42,7 @@ export const gaugeWeights = (
 
 /**
  * @abstract splits the horseshoe into one arc per non-empty bucket, weighted by money
- * @param {GaugeWeights} weights per-bucket cents
+ * @param {GaugeWeights} weights per-bucket dollars
  * @returns {GaugeArc[]} arcs in reading order; empty when every |weight| is 0
  *
  * Negative bucket totals (e.g. discount > 100%) still claim arc length via

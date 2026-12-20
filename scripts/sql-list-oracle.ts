@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import type { D1Database } from "@cloudflare/workers-types";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import {
+  invoiceTotalFromSubtotal,
   invoiceTotalFromSubtotalSql,
   lineItemsSubtotalSqlForInvoiceId,
 } from "#lib/features/invoices/queries/invoice-list-helpers.ts";
@@ -32,6 +33,7 @@ import {
   invoices as invoicesTable,
   lineItems as lineItemsTable,
 } from "#lib/server/db/schema.ts";
+import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 
 const PAGE = DEFAULT_LIMIT;
 /** Cursor lists fetch limit+1 to detect next page. */
@@ -104,7 +106,7 @@ export type OracleGolden = {
   hash: string;
 };
 
-const moneyInt = (n: unknown): number => Math.round(Number(n ?? 0));
+const moneyDollars = (n: unknown): number => roundDollars(Number(n ?? 0));
 
 /** Deterministic JSON for hashing (sorted keys, no whitespace variance). */
 export const stableStringify = (value: unknown): string => {
@@ -290,9 +292,9 @@ const toInvoiceListRowsWithSubtotal = (
   }>
 ): OracleInvoiceListRow[] =>
   rows.map((row) => {
-    const subtotal = moneyInt(row.subtotal);
-    const discount = moneyInt(row.discount);
-    const total = Math.round(subtotal * (1 - discount / 100));
+    const subtotal = moneyDollars(row.subtotal);
+    const discount = Number(row.discount ?? 0);
+    const total = invoiceTotalFromSubtotal(subtotal, discount);
     return {
       discount,
       id: row.id,
@@ -376,8 +378,8 @@ async function collectOracleResults(
       row.clientId,
       {
         clientId: row.clientId,
-        balance: moneyInt(row.balance),
-        received: moneyInt(row.received),
+        balance: moneyDollars(row.balance),
+        received: moneyDollars(row.received),
       } satisfies OracleClientMoneyRow,
     ])
   );
@@ -387,10 +389,10 @@ async function collectOracleResults(
     (id) => moneyById.get(id) ?? { clientId: id, balance: 0, received: 0 }
   );
 
-  const draft = moneyInt(summaryRow?.draft);
-  const outstanding = moneyInt(summaryRow?.outstanding);
-  const overdue = moneyInt(summaryRow?.overdue);
-  const paid = moneyInt(summaryRow?.paid);
+  const draft = moneyDollars(summaryRow?.draft);
+  const outstanding = moneyDollars(summaryRow?.outstanding);
+  const overdue = moneyDollars(summaryRow?.overdue);
+  const paid = moneyDollars(summaryRow?.paid);
 
   return {
     invoiceListPage: toInvoiceListRowsWithSubtotal(listRows),

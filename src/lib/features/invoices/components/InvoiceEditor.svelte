@@ -31,7 +31,10 @@
   import type { BitsButton } from "#lib/types.ts";
   import { toDateInputValue } from "#lib/utils/dateHelpers.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
-  import { formatTotal, sumLineItems } from "#lib/utils/moneyHelpers.ts";
+  import {
+    formatDiscountedDollars,
+    sumLineItems,
+  } from "#lib/utils/moneyHelpers.ts";
   import type {
     InvoiceDeleteConfirmItem,
     InvoiceSelect,
@@ -102,7 +105,7 @@
     picker.options.find((c) => c.id === invoice.clientId)?.name ?? "Unknown"
   );
   const totalDisplay = $derived(
-    formatTotal(sumLineItems(lineItems), invoice.discount)
+    formatDiscountedDollars(sumLineItems(lineItems), invoice.discount)
   );
 
   const deleteModal = new ItemPanel<InvoiceDeleteConfirmItem>();

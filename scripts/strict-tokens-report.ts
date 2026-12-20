@@ -691,7 +691,7 @@ const runCheck = (): string => {
   env.VARLOCK_ENV ??= "test";
 
   const result = spawnSync(
-    "bun",
+    process.execPath,
     [
       "x",
       "svelte-check",
@@ -727,7 +727,7 @@ const normalizeTypes = (): void => {
   const env: NodeJS.ProcessEnv = { ...process.env };
   env.VARLOCK_ENV ??= "test";
 
-  const result = spawnSync("bun", ["x", "panda", "codegen"], {
+  const result = spawnSync(process.execPath, ["x", "panda", "codegen"], {
     encoding: "utf8",
     env,
   });
@@ -875,7 +875,7 @@ const RAW_EASING =
 
 /** One style-prop key whose value is an inline array of string literals. */
 const ARRAY_VALUE =
-  /\b([A-Za-z][\w-]*):\s*\[((?:\s*(?:"[^"]*"|'[^']*')\s*,?)+)\]/;
+  /\b([A-Za-z][\w-]*):\s*\[(\s*(?:(?:"[^"]*"|'[^']*')\s*(?:,\s*)?)+)\]/;
 
 const BRACKET_ESCAPE = /(["'`])\[([^"'`\\]*)\]\1/g;
 

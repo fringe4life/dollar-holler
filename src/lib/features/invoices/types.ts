@@ -1,6 +1,10 @@
 import type { InferOutput } from "valibot";
 import type { CursorId } from "#lib/schemas/cursor-id.ts";
 import type {
+  invoiceFormLineItemSchema,
+  invoiceFormSchema,
+} from "./schemas.ts";
+import type {
   invoiceInsertSchema,
   invoiceListRowSchema,
   invoiceSelectSchema,
@@ -13,6 +17,9 @@ export type InvoiceUpdate = InferOutput<typeof invoiceUpdateSchema>;
 
 // List view: only what InvoiceRow needs (client name + total)
 export type InvoiceListResponse = InferOutput<typeof invoiceListRowSchema>;
+
+export type InvoiceFormLineItem = InferOutput<typeof invoiceFormLineItemSchema>;
+export type InvoiceFormData = InferOutput<typeof invoiceFormSchema>;
 
 export type NewInvoice = Omit<
   InvoiceInsert,

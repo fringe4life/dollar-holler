@@ -93,4 +93,4 @@ The five breakpoints (`sm`…`2xl`) exist only for layouts that predate this and
 
 ## History
 
-This replaced `presetPanda` plus a 100-role colour set. See [`pandacss-strict-tokens.md`](./docs/pandacss-strict-tokens.md) for the migration and the enforcement gate. `docs/design-system.md` was folded into this file and deleted: it was a value inventory under a decisions title, so it duplicated `theme/` and aged out of date between edits.
+This replaced `presetPanda` plus a 100-role colour set. The enforcement record is generated into [`docs/pandacss-strict-tokens.md`](./docs/pandacss-strict-tokens.md).

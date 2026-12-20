@@ -1,6 +1,6 @@
 # Icon system
 
-Add or edit a **glyph** — filled SVG under `src/lib/components/primitives/icons/`. Decision: [ADR 0002](./adr/0002-custom-icon-system.md). Contract: [`Icon.svelte`](../src/lib/components/primitives/Icon.svelte) + [`icons/types.ts`](../src/lib/components/primitives/icons/types.ts).
+Add or edit a **glyph** — filled SVG under `src/lib/components/primitives/icons/`. Decision: [ADR 0002](./adr/0002-custom-icon-system.md). Contract: [`Icon.svelte`](../src/lib/components/primitives/Icon.svelte) + [`icons/types.ts`](../src/lib/components/primitives/icons/types.ts). Disk is the inventory.
 
 Leading words: **owner role** · **parts** · **rest** · **beat** · **held** · **ink** / **hue**.
 
@@ -8,7 +8,7 @@ Leading words: **owner role** · **parts** · **rest** · **beat** · **held** �
 
 Each step ends when its criterion holds.
 
-1. **Owner role** — pick from [Owner roles](#owner-roles). Animate only states that role reaches. Done: role named on the inventory row.
+1. **Owner role** — pick from [Owner roles](#owner-roles). Animate only states that role reaches. Done: role named in the glyph’s comment or owner call site.
 
 2. **File** — `src/lib/components/primitives/icons/Name.svelte` (PascalCase). Wrap drawing in `<Icon {...props}>`. Done: satisfies `IconProps` / `IconComponent`.
 
@@ -24,7 +24,7 @@ Each step ends when its criterion holds.
 
 8. **Verify** — at 16, 18, and 24 on a real route (`/invoices`, `/clients`, `/`, invoice detail). Done: rest, hover, focus-visible, active, and held each checked.
 
-9. **Inventory** — add the row in the same PR. When a third glyph wants the same beat, extract it to `icons/interaction.ts`. Done: inventory row matches disk; shared beat has one home.
+When a third glyph wants the same beat, extract it to `icons/interaction.ts`.
 
 ## Owner roles
 
@@ -85,38 +85,6 @@ Draw beats use `scale` / `clip-path` / `fill-opacity` on filled parts, or a deli
 - Prefer `_current`, a `group` class, or a plain class over valued attribute selectors inside `:has()`.
 - Register `@property` in `panda.config.ts` `globalVars`, not `src/app.css`.
 - Prefer top-level `css()` maps over local `cva` when `hash: true` would pull the recipe runtime into the client (#109).
-
-## Inventory
-
-Every `*.svelte` in `icons/` gets a row. Owners are today’s import sites. **flat — open** = ported, still waiting on a hover/press answer (#259 children).
-
-| Glyph | Owners | Role | Motion |
-| --- | --- | --- | --- |
-| Activate | `ClientRow` | button | flat — open (#272) |
-| AlertTriangle | `BoundaryError` | status | static (colour only) |
-| Archive | `ClientRow` | button | flat — open (#272) |
-| Arrow | invoice detail back link | link | shaft grows from tip; barbs close |
-| ArrowUpRight | landing CTAs, `LandingHeroSession` | link | head leads shaft on diagonal |
-| Cancel | `Modal`, `Toaster`, `Swipeable` | button | flat — open (#273) |
-| Check | settings, `ClientForm`, `PasswordForm`, `InvoiceEditor` | button | flat — open (#275) |
-| ChevronDown | `Select` (sibling of `<select>`) | select chrome | barbs spread on hover, close on press |
-| ChevronLeft | `PaginationControl` | button | echo fades in |
-| ChevronRight | `PaginationControl` | button | echo fades in |
-| Dashboard | `LandingNavSession` | link | tiles land staggered |
-| Edit | `InvoiceRow`, `ClientRow`, `ClientInvoicePlate` | button | pencil squish; tip `warning`, eraser `destructive` |
-| Flag | `States` (`<option>`) | select option | static |
-| LogIn | `LandingNav` | link | arrow steps in; barbs pinch |
-| Monitor | `ThemeControl` | button (`aria-pressed`) | panel lights (`warning` in dark); stand settles on press |
-| Moon | `ThemeControl` | button (`aria-pressed`) | crescent tilts; glow in the bite on press |
-| Retry | `BoundaryError` retry | button | quarter turn; spin on press |
-| Rows | `PaginationLimit` (`Rows2` / `Rows3` / `Rows5`) | select option | static (density marks) |
-| Search | list `Search` | button / VT (`search-icon-loader`) | flat — open (#274); beat is the load swap |
-| Send | `InvoiceRow` | button | pilot: pitch + tuck; launch; exhaust while held |
-| Shredder | invoice/client/line-item rows, forms | button (destructive) | paper descends; body `destructive` |
-| Sun | `ThemeControl` | button (`aria-pressed`) | rays turn; `warning` fill in dark; core stays ink |
-| ThreeDots | `AdditionalOptionsButton` | menu trigger | flat — open (#277) |
-| UserPlus | `LandingNav` | link | head to plus; plus grows on stagger |
-| View | `InvoiceRow`, `ClientRow`, `AdditionalOptionsItem` | link / menu item | blink then pupil lift; dilate on press |
 
 ## Scope
 

@@ -10,7 +10,6 @@
  *   bun run bench:sql-list -- --oracle         # fail on mismatch
  *   bun test scripts/sql-list-oracle.test.ts
  *
- * @see docs/agent-sql-performance-research.md (oracle playbook)
  * @see docs/benchmarks/sql-list-oracle.md
  */
 

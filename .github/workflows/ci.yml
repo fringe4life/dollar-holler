@@ -79,7 +79,7 @@ jobs:
       # styled-system/ is gitignored. bun run check does not generate it.
       # This is also the token-vocabulary gate: strictTokens and
       # strictPropertyValues are unconditional and no preset backs them, so a
-      # raw value or an undeclared token fails here (see docs/design-system.md).
+      # raw value or an undeclared token fails here (see DESIGN.md).
       - name: Typecheck
         run: bun run typecheck
 

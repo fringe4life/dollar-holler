@@ -9,7 +9,7 @@
  *
  * Group B #123 tried page + `SUM … IN (page ids)` batch: oracle green, EXPLAIN
  * dropped CORRELATED SCALAR SUBQUERY, but seed-scale median worse (2 RTTs vs 1;
- * Miniflare RTT floor). **Discarded** — see `docs/benchmarks/sql-list-baseline-after.md`.
+ * Miniflare RTT floor). **Discarded** — see `docs/benchmarks/sql-list-oracle.md`.
  * Client detail (#122) still shares one money CTE via request memo.
  *
  * Totals: `ROUND(subtotal * (1 - discount/100), 2)` via `invoiceTotalFromSubtotalSql`.

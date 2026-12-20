@@ -11,6 +11,7 @@ describe("routeErrorCopy", () => {
     expect(routeErrorCopy(404)).toEqual({
       label: "Not found",
       message: "We can't find the page you're looking for.",
+      signIn: false,
       subheading: "Sorry",
     });
   });
@@ -42,6 +43,15 @@ describe("routeErrorCopy", () => {
 
   it("does not borrow not-found copy for other 4xx", () => {
     expect(routeErrorCopy(400).message).not.toContain("find the page");
+  });
+
+  it("only offers the sign-in action when the session is the problem", () => {
+    expect(routeErrorCopy(401).signIn).toBe(true);
+    expect(routeErrorCopy(403).signIn).toBe(true);
+
+    for (const status of [400, 404, 405, 500, 503]) {
+      expect(routeErrorCopy(status).signIn).toBe(false);
+    }
   });
 });
 

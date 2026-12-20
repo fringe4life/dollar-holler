@@ -2,7 +2,8 @@
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
   import { center } from "#styled-system/patterns/index.js";
-  import { asset } from "$app/paths";
+  import { asset, resolve } from "$app/paths";
+  import Button from "#lib/components/primitives/button/button.svelte";
   import {
     routeErrorCopy,
     routeErrorMessage,
@@ -59,6 +60,13 @@
     fontSize: "lg",
     textAlign: "center",
   });
+
+  // Preflight zeroes element margins, so the action needs its own gap.
+  const actionRowClass = css({
+    display: "flex",
+    justifyContent: "center",
+    marginBlockStart: "[1.5rem]",
+  });
 </script>
 
 <svelte:head>
@@ -73,5 +81,10 @@
     <h1 class={headingClass}>{status}</h1>
     <p class={subheadingClass}>{copy.subheading}</p>
     <p class={messageClass}>{message}</p>
+    {#if copy.signIn}
+      <div class={actionRowClass}>
+        <Button href={resolve("/(auth)/login")}>Log in</Button>
+      </div>
+    {/if}
   </div>
 </div>

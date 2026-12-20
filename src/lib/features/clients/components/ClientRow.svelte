@@ -52,7 +52,7 @@
   const balanceDisplay = $derived(centsToDollars(client.balance));
   const isActive = $derived(client.clientStatus === "active");
   const statusLabel = $derived(isActive ? "Active" : "Archived");
-  const clientDetailPath = "/(dashboard)/clients/[id=uuid]" as const;
+  const clientDetailPath = "/(dashboard)/clients/[id=ulid]" as const;
   const stateClass = $derived(
     clientStateSignal({ state: client.clientStatus })
   );

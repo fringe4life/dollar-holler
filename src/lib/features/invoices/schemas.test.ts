@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { safeParse } from "valibot";
 import { invoiceFormSchema } from "./schemas";
 
-const CLIENT_ID = "018f0000-0000-7000-8000-000000000001";
+const CLIENT_ID = "01ARYZ6S41TSV4RRFFQ69G5FAV";
 
 const baseFields = {
   discount: 0,

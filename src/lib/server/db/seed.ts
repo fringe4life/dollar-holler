@@ -254,7 +254,7 @@ async function main() {
         discount: Math.random() > 0.7 ? Math.floor(Math.random() * 20) + 5 : 0,
         dueDate,
         id: invoiceId,
-        invoiceNumber: `${u.id.slice(0, 6).toUpperCase()}-${String(invoiceSeq).padStart(4, "0")}`,
+        invoiceNumber: `${u.id.slice(-6)}-${String(invoiceSeq).padStart(4, "0")}`,
         issueDate,
         notes,
         subject:

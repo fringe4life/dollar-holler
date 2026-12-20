@@ -8,6 +8,7 @@ import {
 } from "drizzle-orm/sqlite-core";
 import type { CursorId } from "#lib/schemas/cursor-id.ts";
 import type { SanitizedHTML } from "#lib/schemas/sanitized-html.server.ts";
+import { ULID_LENGTH } from "#lib/schemas/ulid.ts";
 import { createId } from "../utils/create-id";
 
 export const clientStatuses = ["active", "archive"] as const;
@@ -25,6 +26,9 @@ const timestampMsUpdated = (name: string) =>
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull();
 
+/** SQLite does not enforce the length. The width is there for Postgres. */
+const ulidText = (name: string) => text(name, { length: ULID_LENGTH });
+
 // better auth tables (from `auth generate`, indexes/cascades preserved)
 export const user = sqliteTable("user", {
   createdAt: timestampMs("created_at"),
@@ -32,7 +36,7 @@ export const user = sqliteTable("user", {
   emailVerified: integer("email_verified", { mode: "boolean" })
     .default(false)
     .notNull(),
-  id: text("id").primaryKey(),
+  id: ulidText("id").primaryKey(),
   image: text("image"),
   name: text("name").notNull(),
   updatedAt: timestampMsUpdated("updated_at"),
@@ -43,14 +47,14 @@ export const session = sqliteTable(
   {
     createdAt: timestampMs("created_at"),
     expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
-    id: text("id").primaryKey(),
+    id: ulidText("id").primaryKey(),
     ipAddress: text("ip_address"),
     token: text("token").notNull().unique(),
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     userAgent: text("user_agent"),
-    userId: text("user_id")
+    userId: ulidText("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -65,7 +69,7 @@ export const account = sqliteTable(
       mode: "timestamp_ms",
     }),
     createdAt: timestampMs("created_at"),
-    id: text("id").primaryKey(),
+    id: ulidText("id").primaryKey(),
     idToken: text("id_token"),
     /** Provider subject; credentials use the linked user id. */
     accountId: text("account_id").notNull(),
@@ -79,7 +83,7 @@ export const account = sqliteTable(
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
-    userId: text("user_id")
+    userId: ulidText("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -97,7 +101,7 @@ export const verification = sqliteTable(
   {
     createdAt: timestampMs("created_at"),
     expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
-    id: text("id").primaryKey(),
+    id: ulidText("id").primaryKey(),
     identifier: text("identifier").notNull(),
     updatedAt: timestampMsUpdated("updated_at"),
     value: text("value").notNull(),
@@ -115,7 +119,7 @@ export const clients = sqliteTable(
       .notNull(),
     createdAt: timestampMs("created_at"),
     email: text("email").notNull(),
-    id: text("id")
+    id: ulidText("id")
       .$defaultFn(() => createId())
       .$type<CursorId>()
       .primaryKey(),
@@ -123,7 +127,7 @@ export const clients = sqliteTable(
     state: text("state").notNull(),
     street: text("street").notNull(),
     updatedAt: timestampMsUpdated("updated_at"),
-    userId: text("user_id")
+    userId: ulidText("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     zip: text("zip").notNull(),
@@ -135,14 +139,14 @@ export const clients = sqliteTable(
 export const invoices = sqliteTable(
   "invoices",
   {
-    clientId: text("client_id")
+    clientId: ulidText("client_id")
       .notNull()
       .$type<CursorId>()
       .references(() => clients.id, { onDelete: "cascade" }),
     createdAt: timestampMs("created_at"),
     discount: real("discount").notNull().default(0),
     dueDate: integer("due_date", { mode: "timestamp_ms" }).notNull(),
-    id: text("id")
+    id: ulidText("id")
       .$defaultFn(() => createId())
       .$type<CursorId>()
       .primaryKey(),
@@ -157,7 +161,7 @@ export const invoices = sqliteTable(
     terms: text("terms"),
     termsHtml: text("terms_html").$type<SanitizedHTML>(),
     updatedAt: timestampMsUpdated("updated_at"),
-    userId: text("user_id")
+    userId: ulidText("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -178,17 +182,17 @@ export const lineItems = sqliteTable(
     amount: real("amount").notNull(),
     createdAt: timestampMs("created_at"),
     description: text("description").notNull(),
-    id: text("id")
+    id: ulidText("id")
       .$defaultFn(() => createId())
       .$type<CursorId>()
       .primaryKey(),
-    invoiceId: text("invoice_id")
+    invoiceId: ulidText("invoice_id")
       .notNull()
       .$type<CursorId>()
       .references(() => invoices.id, { onDelete: "cascade" }),
     quantity: integer("quantity").notNull().default(1),
     updatedAt: timestampMsUpdated("updated_at"),
-    userId: text("user_id")
+    userId: ulidText("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -204,7 +208,7 @@ export const settings = sqliteTable("settings", {
   state: text("state").notNull(),
   street: text("street").notNull(),
   updatedAt: timestampMsUpdated("updated_at"),
-  userId: text("user_id")
+  userId: ulidText("user_id")
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   zip: text("zip").notNull(),

@@ -76,10 +76,7 @@ describe("newClientFromInvoiceForm", () => {
   });
 });
 
-const PERSISTED_ID = parse(
-  cursorSchema,
-  "018f0000-0000-7000-8000-000000000001"
-);
+const PERSISTED_ID = parse(cursorSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
 
 describe("lineItemFormFieldValues", () => {
   it("defaults missing row", () => {

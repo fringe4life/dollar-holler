@@ -7,7 +7,7 @@
   import CircledAmount from "#lib/components/primitives/CircledAmount.svelte";
   import Button from "#lib/components/primitives/button/button.svelte";
   import { money } from "#lib/components/primitives/money/money.ts";
-  import { centsToDollars, sumLineItems } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars, sumLineItems } from "#lib/utils/moneyHelpers.ts";
   import {
     invoiceLineItem,
     invoiceLineItemDiscount,
@@ -28,7 +28,7 @@
 
   let total = $derived.by<string>(() => {
     let final = Number(subTotal) - Number(discountAmount);
-    return centsToDollars(final);
+    return formatDollars(final);
   });
 
   const onDiscountInput: FormEventHandler<HTMLInputElement> = (e) => {
@@ -145,7 +145,7 @@
       })
     )}
   >
-    {subTotal}
+    {formatDollars(subTotal)}
   </div>
 </div>
 
@@ -196,7 +196,7 @@
       })
     )}
   >
-    {centsToDollars(discountAmount)}
+    {formatDollars(discountAmount)}
   </div>
 </div>
 

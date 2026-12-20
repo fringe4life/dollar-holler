@@ -17,7 +17,7 @@
   } from "#lib/styles.ts";
   import { convertDate } from "#lib/utils/dateHelpers.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
-  import { formatTotal } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
   import {
     invoiceAmount,
     invoiceClientName,
@@ -51,7 +51,7 @@
   const id = $derived(invoice.id);
   const dueDate = $derived(invoice.dueDate);
   const invoiceNumberDisplay = $derived(invoice.invoiceNumber);
-  const totalDisplay = $derived(formatTotal(invoice.total));
+  const totalDisplay = $derived(formatDollars(invoice.total));
   const label = $derived(
     getLabel(invoice.invoiceStatus, dueDate.toISOString())
   );

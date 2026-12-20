@@ -40,7 +40,7 @@
   import type { BitsButton } from "#lib/types.ts";
   import type { CursorId } from "#lib/schemas/cursor-id.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
-  import { formatTotal } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
 
   import type { PageProps } from "./$types";
 
@@ -205,7 +205,7 @@
     <span class={css({ color: "destructive" })}>{item?.name ?? "Unknown"}</span>
     for
     <span class={cx(money(), css({ color: "destructive" }))}>
-      {formatTotal(item?.total ?? 0)}
+      {formatDollars(item?.total ?? 0)}
     </span>
   {/snippet}
 </ConfirmDelete>

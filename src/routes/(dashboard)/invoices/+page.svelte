@@ -32,7 +32,7 @@
   import FormPanel from "#lib/components/patterns/form/FormPanel.svelte";
   import type { CursorId } from "#lib/schemas/cursor-id.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
-  import { formatTotal } from "#lib/utils/moneyHelpers.ts";
+  import { formatDollars } from "#lib/utils/moneyHelpers.ts";
 
   const toast = getToast();
   const listArg = $derived(readListQuery(page));
@@ -169,7 +169,7 @@
     </span>
     for
     <span class={cx(money(), css({ color: "destructive" }))}>
-      {formatTotal(invoice?.total ?? 0)}
+      {formatDollars(invoice?.total ?? 0)}
     </span>
   {/snippet}
 </ConfirmDelete>

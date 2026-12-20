@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { centsToDollars, formatTotal } from "#lib/utils/moneyHelpers.ts";
+import {
+  formatDiscountedDollars,
+  formatDollars,
+} from "#lib/utils/moneyHelpers.ts";
 import {
   MONEY_GLYPHS,
   MONEY_UNICODE_RANGE,
@@ -7,11 +10,11 @@ import {
 } from "./money-glyphs.ts";
 
 const formatterSamples = [
-  centsToDollars(0),
-  centsToDollars(1),
-  centsToDollars(123_456),
-  centsToDollars(-99),
-  formatTotal(10_000, 10),
+  formatDollars(0),
+  formatDollars(1),
+  formatDollars(123_456),
+  formatDollars(-99),
+  formatDiscountedDollars(10_000, 10),
   new Intl.NumberFormat("en", {
     currency: "USD",
     currencySign: "accounting",

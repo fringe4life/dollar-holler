@@ -3,6 +3,7 @@ import type {
   ClientInvoiceSummaryInitial,
 } from "#features/invoices/utils/client-invoice-summary.ts";
 import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 
 /** Per-invoice money row from the client-scoped CTE (#122). */
 export type ClientInvoiceTotalRow = {
@@ -13,7 +14,7 @@ export type ClientInvoiceTotalRow = {
   total: number;
 };
 
-const handleSummary = (invoice?: number) => Math.round(Number(invoice ?? 0));
+const handleSummary = (invoice?: number) => roundDollars(Number(invoice ?? 0));
 
 const createSummary = (
   row: Partial<ClientInvoiceSummaryInitial>

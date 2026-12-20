@@ -1,5 +1,4 @@
 import {
-  type InferOutput,
   array,
   boolean,
   check,
@@ -17,6 +16,7 @@ import {
 } from "valibot";
 import { cursorSchema } from "#lib/schemas/cursor-id.ts";
 import { optionalZipSchema } from "#lib/utils/zip.ts";
+import type { InvoiceFormLineItem } from "./types.ts";
 
 /** One invoice line in the HTML `form()` payload. */
 export const invoiceFormLineItemSchema = object({
@@ -25,8 +25,6 @@ export const invoiceFormLineItemSchema = object({
   id: optional(cursorSchema),
   quantity: number(),
 });
-
-type InvoiceFormLineItem = InferOutput<typeof invoiceFormLineItemSchema>;
 
 const uniquePersistedLineItemIds = check((items: InvoiceFormLineItem[]) => {
   const seen = new Set<string>();
@@ -90,5 +88,3 @@ export const invoiceFormSchema = pipe(
     ["email"]
   )
 );
-
-export type InvoiceFormData = InferOutput<typeof invoiceFormSchema>;

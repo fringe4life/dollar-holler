@@ -1,4 +1,3 @@
-import type { InferOutput } from "valibot";
 import type { ClientInsert } from "#features/clients/types.ts";
 import type {
   LineItemEditRow,
@@ -6,11 +5,9 @@ import type {
   NewLineItemWithId,
 } from "#features/line-items/types.ts";
 import type { CursorId } from "#lib/schemas/cursor-id.ts";
-import type { InvoiceFormData, invoiceFormLineItemSchema } from "../schemas";
+import type { InvoiceFormData, InvoiceFormLineItem } from "../types.ts";
 import { parse } from "valibot";
 import { cursorSchema } from "#lib/schemas/cursor-id.ts";
-
-type InvoiceFormLineItem = InferOutput<typeof invoiceFormLineItemSchema>;
 
 /** Drop blank description rows; keep billed `amount` as submitted. */
 export const filterInvoiceFormLineItems = (

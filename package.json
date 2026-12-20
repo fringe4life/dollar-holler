@@ -130,7 +130,8 @@
     "fallow:audit": "bun run fallow:prepare && fallow audit --gate new-only",
     "fallow:dupes": "bun run fallow:prepare && fallow dupes",
     "check:tokens": "bun ./scripts/check-error-page-tokens.ts",
-    "check:brand": "bun ./scripts/check-brand.ts"
+    "check:brand": "bun ./scripts/check-brand.ts",
+    "features:structure": "bun ./scripts/feature-structure.ts"
   },
   "type": "module",
   "version": "0.9.5",

@@ -5,7 +5,7 @@ import {
   insertInvoice,
   patchInvoice,
 } from "#features/invoices/queries/invoices-write.server.ts";
-import type { InvoiceFormData } from "#features/invoices/schemas.ts";
+import type { InvoiceFormData } from "#features/invoices/types.ts";
 import {
   insertLineItems,
   syncLineItems,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { InvoiceFormData } from "../schemas";
+import type { InvoiceFormData } from "../types.ts";
 import {
   emptyToNull,
   filterInvoiceFormLineItems,

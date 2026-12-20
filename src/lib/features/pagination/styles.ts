@@ -21,7 +21,6 @@ export const paginatedListGrid = cx(
 
 export const paginatedListRows = flex({
   blockSize: "full",
-  direction: "column-reverse",
+  direction: "column",
   gap: { base: 10, sm: 4 },
-  justify: "flex-end",
 });

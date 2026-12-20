@@ -25,8 +25,13 @@ interface FetchCursorPaginatedListParams<
 }
 
 /**
- * Cursor pagination over monotonic `id`: resolves where/order, handles backward-without-cursor
- * as first forward page, runs `fetchPage` with `limit + 1`, then `toPagination`.
+ * Resolves the keyset window for the requested page, runs `fetchPage` with
+ * `limit + 1` (so "is there another page" needs no second query), then
+ * `toPagination`.
+ *
+ * A page with no cursor is the first page, and the first page is the newest
+ * rows: the window walks backward from the top of the list. See
+ * `resolveCursorListQuery` for why.
  */
 export const fetchCursorPaginatedList = async <
   R,
@@ -42,20 +47,10 @@ export const fetchCursorPaginatedList = async <
   CursorPaginatedList<T>
 > => {
   const { cursor, direction, limit } = input;
-  const take = limit + 1;
   const plan = resolveCursorListQuery(baseWhere, cursor, direction, idColumn);
-  if (plan.kind === "first-page") {
-    return fetchCursorPaginatedList({
-      baseWhere,
-      fetchPage,
-      idColumn,
-      input: { ...input, cursor: undefined, direction: "forward" },
-      map,
-    });
-  }
 
-  const raw = await fetchPage({
-    limit: take,
+  const rows = await fetchPage({
+    limit: limit + 1,
     orderBy: plan.orderBy,
     where: plan.where,
   });
@@ -65,6 +60,6 @@ export const fetchCursorPaginatedList = async <
     direction: plan.direction,
     limit,
     map,
-    rows: raw,
+    rows,
   });
 };

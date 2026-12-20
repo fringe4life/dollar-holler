@@ -16,7 +16,16 @@ interface ToPaginationParams<R, T extends CursorRow> {
 
 /**
  * Turns a `limit + 1` query result into items plus cursor pagination metadata.
- * Applies slice, optional reverse for backward direction, then `map`.
+ * Applies slice, reverse for a descending page, then `map`.
+ *
+ * `items` is always ascending (oldest → newest within the page), whichever way
+ * the page was walked, so callers can rely on `items.at(0)` being the oldest row
+ * and `items.at(-1)` the newest — the two cursor edges a list needs.
+ *
+ * `direction` is the direction the page walked from its cursor, not the
+ * direction the list reads (see `resolveCursorListQuery`). The list reads newest
+ * first, so its **next** page is further back in time: `hasNextPage` counts rows
+ * older than the page, `hasPreviousPage` rows newer.
  */
 export const toPagination = <R, T extends CursorRow>({
   rows,
@@ -38,9 +47,9 @@ export const toPagination = <R, T extends CursorRow>({
   const items = map(ordered);
 
   const hasNextPage =
-    direction === "forward" ? hasMoreResults : Boolean(cursor);
+    direction === "backward" ? hasMoreResults : Boolean(cursor);
   const hasPreviousPage =
-    direction === "forward" ? Boolean(cursor) : hasMoreResults;
+    direction === "backward" ? Boolean(cursor) : hasMoreResults;
 
   return {
     items,

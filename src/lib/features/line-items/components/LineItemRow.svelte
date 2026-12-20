@@ -10,20 +10,21 @@
   import Shredder from "#lib/components/primitives/icons/Shredder.svelte";
   import Button from "#lib/components/primitives/button/button.svelte";
   import { money } from "#lib/components/primitives/money/money.ts";
+  import { formatLineItemUnitPrice } from "../utils/line-item-form";
   import { invoiceLineItem } from "../styles";
   import { lineItemFieldRecipe } from "./LineItemRecipe";
 
   let props: LineItemRowProps = $props();
 
   const isEditable = $derived(props.mode !== "view");
-  const quantity = $derived(props?.lineItem?.quantity ?? 0);
+  const quantity = $derived(props.lineItem.quantity);
 
   const displayUnitPrice = $derived(
-    quantity > 0 ? (props?.lineItem?.amount / quantity).toFixed(2) : "0.00"
+    formatLineItemUnitPrice(props.lineItem.amount, quantity)
   );
 
   let unitPrice = $derived(
-    quantity > 0 ? (props?.lineItem?.amount / quantity).toFixed(2) : "0.00"
+    formatLineItemUnitPrice(props.lineItem.amount, quantity)
   );
 
   function patch(update: LineItemUpdate) {

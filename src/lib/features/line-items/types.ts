@@ -19,7 +19,12 @@ export type UIKey = number;
 
 export type Key = UIKey | CursorId;
 
-export type NewLineItemWithId = Omit<LineItemInsert, "id"> & {
+/* A UI row is always fully populated — `newLineItem` supplies every field. The
+   insert schema leaves `quantity` optional because the column carries a SQL
+   default, and the valibot adapter types that as `number | undefined`, so
+   deriving from it would claim a row can lack a field a row always has. The
+   select shape is the row contract; `LineItemInsert` stays the write contract. */
+export type NewLineItemWithId = Omit<LineItemEditRow, "id"> & {
   id: Key;
 };
 

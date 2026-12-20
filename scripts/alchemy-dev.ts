@@ -26,6 +26,7 @@ import {
   applyLocalAlchemyD1Migrations,
   ensureLocalAlchemyProfile,
 } from "./alchemy-d1.ts";
+import { describeGuardFailure, guardLocalD1 } from "./local-d1-guard.ts";
 
 export const ALCHEMY_DEV_COMMAND = `bun run panda:build && bun x varlock run -- bun x alchemy dev --stage ${ALCHEMY_LOCAL_STAGE}`;
 
@@ -40,6 +41,28 @@ const remoteId = process.env.CLOUDFLARE_D1_DATABASE_ID?.trim() ?? "";
 if (remoteId === LIVE_PRODUCTION_D1_UUID) {
   console.warn(
     "CLOUDFLARE_D1_DATABASE_ID is LIVE_PRODUCTION_D1_UUID (dolla-holla). Local alchemy dev ignores it and uses `.alchemy/local/d1`."
+  );
+}
+
+/*
+ * Snapshot first, then stop if this run's env bindings would make Alchemy
+ * replace the local D1. This has to happen before `alchemy dev` plans: the
+ * replace is decided during the plan, and by then the rows are gone.
+ */
+const guard = guardLocalD1({
+  allowReplace: process.env.ALCHEMY_ALLOW_DB_REPLACE === "1",
+  label: "pre-dev",
+});
+console.log(
+  `Local D1 snapshot: ${guard.snapshotDir.replace(`${process.cwd()}/`, "")}`
+);
+if (guard.blocked) {
+  console.error(`\n${describeGuardFailure(guard)}\n`);
+  process.exit(1);
+}
+if (guard.previous !== null && guard.previous.digest !== guard.current.digest) {
+  console.warn(
+    `ALCHEMY_ALLOW_DB_REPLACE=1: replacing the local D1 (${guard.previous.env ?? "?"} -> ${guard.current.env ?? "?"}). Restore with \`bun run db:restore\`.`
   );
 }
 

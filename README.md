@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![SvelteKit](https://img.shields.io/badge/SvelteKit-3.4.1-orange?logo=svelte&logoColor=white)](https://kit.svelte.dev/) [![Svelte](https://img.shields.io/badge/Svelte-5.59.2-red?logo=svelte&logoColor=white)](https://svelte.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-6.0.2-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-1.0.0--rc.6-green?logo=sqlite&logoColor=white)](https://orm.drizzle.team/) [![Better Auth](https://img.shields.io/badge/Better%20Auth-1.7.29-purple?logo=auth0&logoColor=white)](https://www.better-auth.com/) [![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/) [![D1](https://img.shields.io/badge/D1-SQLite-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/) [![Panda CSS](https://img.shields.io/badge/Panda%20CSS-2.6.0-16A34A?logo=css3&logoColor=white)](https://panda-css.com/) [![Sentry](https://img.shields.io/badge/Sentry-11.20.0-362D59?logo=sentry&logoColor=white)](https://sentry.io/)
+[![SvelteKit](https://img.shields.io/badge/SvelteKit-3.4.1-orange?logo=svelte&logoColor=white)](https://kit.svelte.dev/) [![Svelte](https://img.shields.io/badge/Svelte-5.59.2-red?logo=svelte&logoColor=white)](https://svelte.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-6.0.2-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-1.0.0--rc.6-green?logo=sqlite&logoColor=white)](https://orm.drizzle.team/) [![Better Auth](https://img.shields.io/badge/Better%20Auth-1.7.29-purple?logo=auth0&logoColor=white)](https://www.better-auth.com/) [![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/) [![D1](https://img.shields.io/badge/D1-SQLite-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/) [![Panda CSS](https://img.shields.io/badge/Panda%20CSS-2.6.0-16A34A?logo=css3&logoColor=white)](https://panda-css.com/) [![Sentry](https://img.shields.io/badge/Sentry-11.28.0-362D59?logo=sentry&logoColor=white)](https://sentry.io/)
 
 </div>
 
@@ -87,13 +87,13 @@ GitHub Actions proof gates (lint, typecheck, test, dependency audit, production 
 - `bun run format` - Format with Prettier
 - `bun run format:check` - Check Prettier formatting
 - `bun run stylelint` - Lint CSS under `src/**/*.css`
-- `bun run check` - ESLint, Prettier check, Stylelint, `check:tokens`, `check:brand`, `check:css-pipeline`, then `svelte-check`
+- `bun run check` - ESLint, Prettier check, Stylelint, `check:tokens`, `check:brand`, `check:css-pipeline`, then `svelte-check --tsgo`
 - `bun run check:tokens` - Keep `src/error.html` CSS tokens honest vs `theme/tokens.ts`
 - `bun run check:brand` - Keep `src/error.html` brand copy honest vs `src/lib/brand.ts`
 - `bun run check:css-pipeline` - Allowlist `src/**/*.css` (layout layers + fonts) so styles stay in Panda
-- `bun run check:watch` - `svelte-kit sync` then `svelte-check --watch`
-- `bun run typecheck` - `panda:build` then `svelte-check` (CI typecheck; generates gitignored `styled-system/`)
-- `bun run tsc` - Type-check with native TypeScript 7 preview (`@typescript/native`)
+- `bun run check:watch` - `svelte-kit sync` then `svelte-check --tsgo --watch`
+- `bun run typecheck` - `panda:build` then `svelte-check --tsgo` (CI typecheck; generates gitignored `styled-system/`)
+- `bun run tsc` - Type-check with TypeScript 7.1 (`@typescript/native`, `--runExternalCode` for the Svelte content mapper)
 - `bun run tsc6` - Type-check with TypeScript 6
 - `bun run test` - Run Bun unit tests (`*.test.ts`); [`bunfig.toml`](./bunfig.toml) `[test].preload` mocks `$app/env` via [`scripts/app-env-preload.ts`](./scripts/app-env-preload.ts)
 - `bun run fix` - `lint:fix`, `format`, and Stylelint with `--fix`

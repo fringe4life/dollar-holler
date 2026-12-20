@@ -12,6 +12,9 @@
     "types": ["bun", "node", "$app/types"],
     "exactOptionalPropertyTypes": false,
   },
+  "contentMappers": [
+    { "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }
+  ],
   "include": [
     "src",
     "panda.config.ts",

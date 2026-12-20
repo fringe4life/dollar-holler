@@ -8,7 +8,7 @@ const config: Configuration = {
     "eslint --fix --no-warn-ignored",
     "prettier --write --experimental-cli",
     // Function form: no staged filenames (project-wide). Array = sequential, no shell.
-    () => ["svelte-kit sync", "svelte-check --tsconfig ./tsconfig.json"],
+    () => ["svelte-kit sync", "svelte-check --tsgo --tsconfig ./tsconfig.json"],
   ],
   // Fast lockfile gate only — do not hang off the svelte-check path (#233).
   // `dedupe` rewrites bun.lock when ranges already allow collapsing versions; lint-staged re-stages it.

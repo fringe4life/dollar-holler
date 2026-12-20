@@ -8,12 +8,12 @@
   const reviewGridClass = grid({
     alignItems: "start",
     columns: { base: 1, md: 2 },
-    gap: { base: 5, md: 7 },
+    gap: { base: "5", md: "7" },
   });
 
   const cardOffsetClass = css({
     "& > *": {
-      _even: { marginBlockStart: { base: 0, md: 7 } },
+      _even: { marginBlockStart: { base: "0", md: "7" } },
     },
   });
 </script>

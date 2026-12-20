@@ -25,64 +25,67 @@
   const shouldersClass = css({
     transformBox: "fill-box",
     transformOrigin: "50% 100%",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "glide",
-    },
-    ".group:active:not(:disabled) &": { scale: "1.08 1" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    ".group:active:not(:disabled) &": { scale: "[1.08 1]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const plusClass = css({
     transformBox: "view-box",
     transformOrigin: `${PLUS.cx}px ${PLUS.cy}px`,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
-    },
-    _focusVisible: { scale: 1.16 },
-    _groupFocusVisible: { scale: 1.16 },
-    _groupHoverEnabled: { scale: 1.16 },
-    _hover: { scale: 1.16 },
-    ".group:active:not(:disabled) &": { scale: 1.3 },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "squish",
+    _focusVisible: { scale: "[1.16]" },
+    _groupFocusVisible: { scale: "[1.16]" },
+    _groupHoverEnabled: { scale: "[1.16]" },
+    _hover: { scale: "[1.16]" },
+    ".group:active:not(:disabled) &": { scale: "[1.3]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const armBase = {
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
-    },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "squish",
+    _motionReduce: { transitionDuration: "instant" },
   } as const;
 
   /* Horizontal arm leads; the vertical one arrives a beat later. */
   const armHClass = css({
     ...armBase,
-    _focusVisible: { scale: "1 1.35" },
-    _groupFocusVisible: { scale: "1 1.35" },
-    _groupHoverEnabled: { scale: "1 1.35" },
-    _hover: { scale: "1 1.35" },
-    ".group:active:not(:disabled) &": { scale: "1 1.6" },
+    _focusVisible: { scale: "[1 1.35]" },
+    _groupFocusVisible: { scale: "[1 1.35]" },
+    _groupHoverEnabled: { scale: "[1 1.35]" },
+    _hover: { scale: "[1 1.35]" },
+    ".group:active:not(:disabled) &": { scale: "[1 1.6]" },
   });
 
   const armVClass = css({
     ...armBase,
-    _focusVisible: { scale: "1.35 1", transitionDelay: "50ms" },
-    _groupFocusVisible: { scale: "1.35 1", transitionDelay: "50ms" },
-    _groupHoverEnabled: { scale: "1.35 1", transitionDelay: "50ms" },
-    _hover: { scale: "1.35 1", transitionDelay: "50ms" },
+    _focusVisible: {
+      scale: "[1.35 1]",
+      transitionDelay: "[calc({durations.tick} * 0.5)]",
+    },
+    _groupFocusVisible: {
+      scale: "[1.35 1]",
+      transitionDelay: "[calc({durations.tick} * 0.5)]",
+    },
+    _groupHoverEnabled: {
+      scale: "[1.35 1]",
+      transitionDelay: "[calc({durations.tick} * 0.5)]",
+    },
+    _hover: {
+      scale: "[1.35 1]",
+      transitionDelay: "[calc({durations.tick} * 0.5)]",
+    },
     ".group:active:not(:disabled) &": {
-      scale: "1.6 1",
-      transitionDelay: "50ms",
+      scale: "[1.6 1]",
+      transitionDelay: "[calc({durations.tick} * 0.5)]",
     },
   });
 

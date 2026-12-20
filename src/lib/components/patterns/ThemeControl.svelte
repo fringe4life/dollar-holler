@@ -14,8 +14,8 @@
     borderStyle: "solid",
     borderWidth: 1,
     display: "inline-flex",
-    gap: 0.5,
-    padding: 0.5,
+    gap: "0.5",
+    padding: "0.5",
   });
 
   /**
@@ -35,21 +35,22 @@
   const optionBase = css({
     alignItems: "center",
     borderRadius: "md",
-    blockSize: 8,
+    blockSize: "8",
     color: "inherit",
     cursor: "pointer",
     display: "grid",
-    inlineSize: 8,
+    inlineSize: "8",
     justifyContent: "center",
     opacity: 0.62,
     placeItems: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "background-color, opacity, scale",
-    transitionTimingFunction: "anticipate",
-    _active: { scale: 0.9 },
+    // A press: it settles with the overshoot rather than winding up first.
+    transitionTimingFunction: "squish",
+    _active: { scale: "[0.225rem]" },
     _focusVisible: {
       outlineColor: "ring",
-      outlineOffset: 2,
+      outlineOffset: "2",
       outlineStyle: "solid",
       outlineWidth: 2,
     },
@@ -57,7 +58,7 @@
       backgroundColor: "current/12",
       opacity: 1,
     },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const optionSelected = css({

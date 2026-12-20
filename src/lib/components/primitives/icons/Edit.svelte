@@ -16,22 +16,22 @@
   const pencilClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "rotate, scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
+    transitionTimingFunction: "squish",
+    _focusVisible: { rotate: "[-7deg]", scale: "[1.05 0.95]" },
+    _groupFocusVisible: { rotate: "[-7deg]", scale: "[1.05 0.95]" },
+    _groupHoverEnabled: { rotate: "[-7deg]", scale: "[1.05 0.95]" },
+    _hover: { rotate: "[-7deg]", scale: "[1.05 0.95]" },
+    ".group:active:not(:disabled) &": {
+      rotate: "[3deg]",
+      scale: "[1.14 0.84]",
     },
-    _focusVisible: { rotate: "-7deg", scale: "1.05 0.95" },
-    _groupFocusVisible: { rotate: "-7deg", scale: "1.05 0.95" },
-    _groupHoverEnabled: { rotate: "-7deg", scale: "1.05 0.95" },
-    _hover: { rotate: "-7deg", scale: "1.05 0.95" },
-    ".group:active:not(:disabled) &": { rotate: "3deg", scale: "1.14 0.84" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const tintClass = {
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "fill, opacity",
   } as const;
 

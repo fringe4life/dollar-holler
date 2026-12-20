@@ -13,3 +13,7 @@ Canonical roles mapped in `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context glossary + ADRs. See `docs/agents/domain.md`.
+
+### Design
+
+Panda styles, tokens, leftover CSS, `app.css`, fonts. See [`DESIGN.md`](./DESIGN.md).

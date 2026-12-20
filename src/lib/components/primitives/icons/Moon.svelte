@@ -10,26 +10,26 @@
   const glowClass = css({
     fill: "warning",
     opacity: 0,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "opacity",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
+    transitionTimingFunction: "glide",
     ".group:active:not(:disabled) &": { opacity: 0.55 },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const moonClass = css({
     fill: "currentColor",
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "rotate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { rotate: "-10deg" },
-    _groupFocusVisible: { rotate: "-10deg" },
-    _groupHoverEnabled: { rotate: "-10deg" },
-    _hover: { rotate: "-10deg" },
-    ".group:active:not(:disabled) &": { rotate: "-16deg" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _focusVisible: { rotate: "[-10deg]" },
+    _groupFocusVisible: { rotate: "[-10deg]" },
+    _groupHoverEnabled: { rotate: "[-10deg]" },
+    _hover: { rotate: "[-10deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[-16deg]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 </script>
 

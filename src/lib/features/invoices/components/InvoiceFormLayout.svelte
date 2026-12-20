@@ -86,7 +86,7 @@
   class={grid({
     alignItems: "start",
     columns: 6,
-    columnGap: { base: 2, md: 5 },
+    columnGap: { base: "2", md: "5" },
   })}
 >
   <ClientField {clientOptions} bind:invoice bind:isNewClient bind:newClient />
@@ -116,7 +116,7 @@
       class={cx(
         grid({
           alignItems: "start",
-          columnGap: { base: 2, md: 5 },
+          columnGap: { base: "2", md: "5" },
           columns: { base: 1, sm: 3 },
           gridTemplateAreas: {
             base: '"email" "street" "city" "state" "zip"',
@@ -283,7 +283,7 @@
     {/snippet}
   </FormField>
   <FormField
-    class={cx(gridItem({ gridColumn: "1 / -1" }), css({ marginBlockEnd: 0 }))}
+    class={cx(gridItem({ gridColumn: "1 / -1" }), css({ marginBlockEnd: "0" }))}
     issues={saveInvoice.fields.lineItems.allIssues()}
   />
 

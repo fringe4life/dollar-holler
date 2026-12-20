@@ -47,8 +47,9 @@ type SummaryBucket = "draft" | "outstanding" | "overdue" | "paid";
 const RING_STROKE = "clamp(9px, 3.6cqw, 16px)";
 const RING_NAME = "clamp(19px, 5.8cqw, 26px)";
 const RING_BODY = "clamp(12px, 3.2cqw, 14px)";
-const RING_META = "clamp(11.5px, 3.1cqw, 12px)";
-const RING_READOUT = "clamp(15px, 4.4cqw, 19px)";
+// Fluid type: off the size scale on purpose, so both are escape-hatched.
+const RING_META = "[clamp(11.5px, 3.1cqw, 12px)]";
+const RING_READOUT = "[clamp(15px, 4.4cqw, 19px)]";
 
 /** Ring stroke as a mask, so each arc can carry its own thickness. */
 const ringMask = (thickness: string): string =>
@@ -56,10 +57,10 @@ const ringMask = (thickness: string): string =>
 
 export const clientSummarySection = cx(
   css({
-    marginBlockEnd: 10,
+    marginBlockEnd: "10",
     // Archived clients step back: the state is carried by the badge, not the type.
     "&[data-state='archive'] [data-role='avatar']": {
-      filter: "grayscale(1)",
+      filter: "[grayscale(1)]",
       opacity: 0.7,
     },
     "&[data-state='archive'] [data-role='name']": { color: "textMuted" },
@@ -78,7 +79,7 @@ export const clientSummarySection = cx(
 
 export const clientSummaryHero = grid({
   alignItems: "center",
-  columnGap: { base: 3, "@clientTotals/ledger": 7 },
+  columnGap: { base: "3", "@clientTotals/ledger": "7" },
   gridTemplateAreas: {
     base: '"gauge gauge" "overdue outstanding" "draft paid"',
     "@clientTotals/ledger":
@@ -95,10 +96,10 @@ export const clientSummaryHero = grid({
   },
   // Boxed tiles need air; ledger rows are separated by their own rule.
   rowGap: {
-    base: 2.5,
-    "@clientTotals/ledger": 2,
-    "@clientTotals/rows": 0,
-    "@clientTotals/3xl": 6,
+    base: "2.5",
+    "@clientTotals/ledger": "2",
+    "@clientTotals/rows": "0",
+    "@clientTotals/3xl": "[1.5rem]",
   },
   // Card ↔ arc/mouth via :has — no hover $state. `data-bucket` only when amount is ready.
   "&:has([data-bucket='draft']:is(:hover, :focus-within)) [data-arc]:not([data-arc='draft'])":
@@ -140,7 +141,7 @@ export const clientSummaryHeroEmpty = grid({
   gridTemplateAreas: '"gauge" "empty"',
   gridTemplateColumns: "minmax(0, 1fr)",
   justifyItems: "center",
-  rowGap: { base: 5, "@clientTotals/ledger": 7 },
+  rowGap: { base: "5", "@clientTotals/ledger": "7" },
 });
 
 /** The list blank states' arrow, sized against the panel. */
@@ -168,15 +169,15 @@ export const clientSummaryEmptyPanel = css({
   cornerShape: CORNER_SHAPE,
   display: "flex",
   flexDirection: "column",
-  gap: 1.5,
+  gap: "1.5",
   gridArea: "empty",
-  inlineSize: "100%",
-  maxInlineSize: "34rem",
+  inlineSize: "[100%]",
+  maxInlineSize: "[34rem]",
   // Reserve the arrow's band on both sides: top so the copy never runs under the
   // doodle, bottom so it stays optically centred instead of being pushed down.
   justifyContent: "center",
-  paddingBlock: `calc(${EMPTY_ARROW_SIZE} + 18px)`,
-  paddingInline: { base: 4, "@clientTotals/3xl": 6 },
+  paddingBlock: `[calc(${EMPTY_ARROW_SIZE} + 18px)]`,
+  paddingInline: { base: "4", "@clientTotals/3xl": "[1.5rem]" },
   textAlign: "center",
 });
 
@@ -187,13 +188,13 @@ export const clientSummaryEmptyTitle = css({
   fontSize: { base: "2xl", "@clientTotals/3xl": "3xl" },
   fontWeight: "bold",
   lineHeight: "tight",
-  margin: 0,
+  margin: "0",
 });
 
 export const clientSummaryEmptyBody = css({
   color: "textMuted",
   fontSize: "sm",
-  margin: 0,
+  margin: "0",
 });
 
 export const clientSummaryGaugeCol = css({
@@ -207,12 +208,12 @@ export const clientSummaryGaugeCol = css({
      * the full width, so the whole cell is its to use; the swap to
      * beside-the-rows is where it hands width back to the cards.
      */
-    base: "100cqi",
+    base: "[100cqi]",
     // The rows tier used to drop to `min(392px, 46cqi)`, which at 640 shrank the
     // ring to 294 — *narrower* than the 318 the tier below gives it, so the
     // identity got worse at the switch. Floor it at the base ring instead.
-    "@clientTotals/ledger": "clamp(318px, 46cqi, 392px)",
-    "@clientTotals/3xl": "clamp(392px, 42cqi, 440px)",
+    "@clientTotals/ledger": "[clamp(318px, 46cqi, 392px)]",
+    "@clientTotals/3xl": "[clamp(392px, 42cqi, 440px)]",
   },
   justifySelf: "center",
   /**
@@ -223,19 +224,19 @@ export const clientSummaryGaugeCol = css({
    * puts the reservation back for the band where the ring is small again.
    */
   paddingBlockEnd: {
-    base: "68px",
-    "@clientTotals/sm": 0,
-    "@clientTotals/ledger": "68px",
-    "@clientTotals/3xl": 0,
+    base: "[68px]",
+    "@clientTotals/sm": "0",
+    "@clientTotals/ledger": "[68px]",
+    "@clientTotals/3xl": "0",
   },
   position: "relative",
 });
 
 export const clientSummaryGauge = css({
-  aspectRatio: "1",
+  aspectRatio: "square",
   containerName: "gauge",
   containerType: "inline-size",
-  inlineSize: "100%",
+  inlineSize: "[100%]",
   position: "relative",
 });
 
@@ -245,14 +246,17 @@ export const clientSummaryGauge = css({
  * the sequencing comes for free, no per-arc delay or keyframe target.
  *
  * The mask edge is driven by `--arc-sweep`, registered as an `<angle>` in
- * `app.css` so it can interpolate. The element's resting value is the end
- * state; only `arc-fill` lowers it, so nothing can leave the ring hidden.
+ * `panda.config.ts` `globalVars` so it can interpolate. The element's resting
+ * value is the end state; only `arc-fill` (emitted under no-preference in
+ * `theme/global-styles.ts`) lowers it, so nothing can leave the ring hidden.
  */
 export const clientSummaryArcSweep = css({
-  // `glide` front-loads 97% of the sweep into the first half and then crawls;
-  // `out` gets the horseshoe drawn briskly while still travelling at 50%.
-  animation: "arc-fill 800ms var(--easings-out) both",
-  inset: 0,
+  // A one-shot fill reaching its value, which is the arrival curve's job: it is
+  // decelerating, so the horseshoe is drawn briskly and still travelling halfway
+  // through. `slow` is the top of the scale; the arc is the longest single move
+  // in the app.
+  animation: "[arc-fill {durations.slow} {easings.arrive} both]",
+  inset: "0",
   // #000 is opaque: everything up to the sweep is revealed, the rest is not.
   maskImage:
     "conic-gradient(from 135deg, #000 0deg var(--arc-sweep), transparent var(--arc-sweep) 360deg)",
@@ -276,11 +280,12 @@ export const clientSummaryArcSweep = css({
  */
 const clientSummaryArcBase = css({
   // Fill comes from the element style (`--arc-from` / `--arc-to` + conic-gradient).
-  borderRadius: "50%",
-  inset: 0,
+  borderRadius: "[50%]",
+  inset: "0",
   pointerEvents: "none",
   position: "absolute",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty: "opacity",
 });
 
@@ -317,11 +322,11 @@ export function clientSummaryArc({
  * cqw-based weight without a second clamp.
  */
 export const clientSummaryGhostRing = css({
-  blockSize: "100%",
+  blockSize: "[100%]",
   color: "borderSubtle",
   fill: "none",
-  inlineSize: "100%",
-  inset: 0,
+  inlineSize: "[100%]",
+  inset: "0",
   opacity: 0.9,
   position: "absolute",
   stroke: "currentColor",
@@ -337,8 +342,8 @@ export const clientSummaryPlate = css({
   alignItems: "center",
   display: "flex",
   flexDirection: "column",
-  gap: { base: 3, "@clientTotals/ledger": 4 },
-  inset: 0,
+  gap: { base: "3", "@clientTotals/ledger": "4" },
+  inset: "0",
   justifyContent: "center",
   marginInline: "auto",
   textAlign: "start",
@@ -349,9 +354,9 @@ export const clientSummaryPlate = css({
    * the widest `3xl` plate (78% of 440 = 343), so that tier is unchanged.
    */
   inlineSize: {
-    base: "100%",
-    "@clientTotals/sm": { "@clientTotals/ledgerDown": PLATE_INSIDE },
-    "@clientTotals/3xl": PLATE_INSIDE,
+    base: "full",
+    "@clientTotals/sm": { "@clientTotals/ledgerDown": `[${PLATE_INSIDE}]` },
+    "@clientTotals/3xl": `[${PLATE_INSIDE}]`,
   },
   position: "absolute",
 });
@@ -359,13 +364,13 @@ export const clientSummaryPlate = css({
 export const clientSummaryAvatar = css({
   alignSelf: "center",
   display: "inline-flex",
-  marginBlockEnd: 1,
+  marginBlockEnd: "1",
 });
 
 export const clientSummaryIdentity = css({
   display: "flex",
   flexDirection: "column",
-  gap: "clamp(4px, 2.2cqw, 7px)",
+  gap: "[clamp(4px, 2.2cqw, 7px)]",
   /**
    * 78% of the 318 ring is the width this stack was designed against. Now that
    * the stacked ring fills its cell it can be 560, and 78% of that stretched the
@@ -376,32 +381,32 @@ export const clientSummaryIdentity = css({
    * fills it again, as it does at `3xl`.
    */
   inlineSize: {
-    base: "min(78%, 21rem)",
-    "@clientTotals/sm": { "@clientTotals/ledgerDown": "100%" },
-    "@clientTotals/3xl": "100%",
+    base: "[min(78%, 21rem)]",
+    "@clientTotals/sm": { "@clientTotals/ledgerDown": "full" },
+    "@clientTotals/3xl": "full",
   },
-  minInlineSize: 0,
+  minInlineSize: "0",
 });
 
 export const clientSummaryHead = grid({
   alignItems: "center",
-  columnGap: 2.5,
+  columnGap: "2.5",
   gridTemplateColumns: "minmax(0, 1fr) auto",
-  minInlineSize: 0,
+  minInlineSize: "0",
 });
 
 export const clientSummaryName = css({
   color: "foreground",
-  fontSize: RING_NAME,
+  fontSize: `[${RING_NAME}]`,
   fontWeight: "bold",
   letterSpacing: "tight",
-  lineHeight: 1.05,
-  margin: 0,
-  marginBlockEnd: "-0.14em",
-  minInlineSize: 0,
+  lineHeight: "[1.05]",
+  margin: "0",
+  marginBlockEnd: "[-0.14em]",
+  minInlineSize: "0",
   overflow: "hidden",
   // Display leading crops descenders once the name is clipped to one line.
-  paddingBlockEnd: "0.14em",
+  paddingBlockEnd: "[0.14em]",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 });
@@ -419,15 +424,15 @@ export const clientSummaryEditButton = css({
 
 export const clientSummaryMeta = grid({
   alignItems: "center",
-  columnGap: 2,
+  columnGap: "2",
   gridTemplateColumns: "minmax(0, 1fr) auto",
-  minInlineSize: 0,
+  minInlineSize: "0",
 });
 
 export const clientSummaryEmail = css({
   color: "textMuted",
-  fontSize: RING_BODY,
-  minInlineSize: 0,
+  fontSize: `[${RING_BODY}]`,
+  minInlineSize: "0",
   overflow: "hidden",
   textDecoration: "none",
   textOverflow: "ellipsis",
@@ -446,7 +451,7 @@ export const clientSummaryBadge = css({ justifySelf: "end" });
  * hands it 392 again.
  */
 const FIELDS_INSIDE = {
-  columnGap: 3,
+  columnGap: "3",
   insetBlockStart: "auto",
   position: "static",
 } as const;
@@ -456,14 +461,14 @@ export const clientSummaryFields = grid({
   borderBlockStartColor: "borderSubtle",
   borderBlockStartStyle: "solid",
   borderBlockStartWidth: "1px",
-  columnGap: 3.5,
+  columnGap: "3.5",
   gridTemplateColumns: "minmax(0, 1fr) auto",
-  insetBlockStart: "calc(100% + 12px)",
-  insetInline: 0,
-  inlineSize: "100%",
+  insetBlockStart: "[calc(100% + 12px)]",
+  insetInline: "0",
+  inlineSize: "[100%]",
   marginInline: "auto",
-  minInlineSize: 0,
-  paddingBlockStart: 2.5,
+  minInlineSize: "0",
+  paddingBlockStart: "2.5",
   position: "absolute",
   textAlign: "start",
   "@clientTotals/sm": { "@clientTotals/ledgerDown": FIELDS_INSIDE },
@@ -471,12 +476,12 @@ export const clientSummaryFields = grid({
 });
 
 export const clientSummaryAddress = css({
-  minInlineSize: 0,
+  minInlineSize: "0",
   "& p": {
     color: "textMuted",
     fontSize: RING_META,
-    lineHeight: 1.45,
-    margin: 0,
+    lineHeight: "snug",
+    margin: "0",
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -484,7 +489,7 @@ export const clientSummaryAddress = css({
 });
 
 export const clientSummarySince = css({
-  margin: 0,
+  margin: "0",
   textAlign: "end",
   "& span": {
     color: "metricLabel",
@@ -499,7 +504,7 @@ export const clientSummarySince = css({
     display: "block",
     fontSize: RING_META,
     fontWeight: "bold",
-    lineHeight: 1.45,
+    lineHeight: "snug",
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -510,24 +515,24 @@ export const clientSummaryReadout = css({
   alignItems: "center",
   display: "flex",
   flexDirection: "column",
-  gap: "1px",
-  inlineSize: "64%",
+  gap: "[1px]",
+  inlineSize: "[64%]",
   maxInlineSize: {
-    base: "172px",
-    "@clientTotals/ledger": "186px",
-    "@clientTotals/3xl": "224px",
+    base: "[172px]",
+    "@clientTotals/ledger": "[186px]",
+    "@clientTotals/3xl": "[224px]",
   },
   textAlign: "center",
-  "@clientTotals/3xl": { inlineSize: "100%" },
+  "@clientTotals/3xl": { inlineSize: "[100%]" },
 });
 
 export const clientSummaryReadoutItem = css({
   alignItems: "center",
   display: "flex",
   flexDirection: "column",
-  gap: "1px",
-  inlineSize: "100%",
-  minInlineSize: 0,
+  gap: "[1px]",
+  inlineSize: "[100%]",
+  minInlineSize: "0",
 });
 
 export const clientSummaryReadoutLabel = css({
@@ -536,8 +541,8 @@ export const clientSummaryReadoutLabel = css({
   display: "inline-flex",
   fontSize: RING_META,
   fontWeight: "semibold",
-  gap: 1.5,
-  minInlineSize: 0,
+  gap: "1.5",
+  minInlineSize: "0",
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
@@ -548,7 +553,7 @@ export const clientSummaryReadoutAmount = css({
   fontSize: RING_READOUT,
   fontWeight: "bold",
   letterSpacing: "tight",
-  lineHeight: 1.2,
+  lineHeight: "[1.2]",
   whiteSpace: "nowrap",
 });
 
@@ -571,20 +576,21 @@ const clientTotalsCardBase = css({
   display: "flex",
   flexDirection: "column",
   font: "inherit",
-  gap: 1,
+  gap: "1",
   // Own stacking context, so the `::before` wash paints above the card's own
   // background and below its text at every tier.
   isolation: "isolate",
-  inlineSize: "100%",
-  minInlineSize: 0,
-  paddingBlock: 2.5,
-  paddingInline: 3,
+  inlineSize: "[100%]",
+  minInlineSize: "0",
+  paddingBlock: "2.5",
+  paddingInline: "3",
   position: "relative",
   textAlign: "start",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty:
     "border-color, border-radius, box-shadow, translate, opacity",
-  _hover: { boxShadow: "sm", translate: "0 -2px" },
+  _hover: { boxShadow: "sm", translate: "[0 -2px]" },
   /**
    * Hover has to survive three shapes — a boxed tile, a borderless ledger row,
    * and a bare flank at 3xl. The bucket's own colour does the work, and every
@@ -597,11 +603,12 @@ const clientTotalsCardBase = css({
   _before: {
     borderRadius: "inherit",
     content: '""',
-    inset: 0,
+    inset: "0",
     opacity: 0,
     pointerEvents: "none",
     position: "absolute",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
+    transitionTimingFunction: "arrive",
     transitionProperty: "opacity",
     zIndex: -1,
   },
@@ -612,17 +619,18 @@ const clientTotalsCardBase = css({
    * register with the divider it is supposed to be filling.
    */
   _after: {
-    blockSize: "2px",
+    blockSize: "[2px]",
     borderRadius: "full",
     content: '""',
-    insetBlockEnd: "-1px",
-    insetInline: 0,
+    insetBlockEnd: "[-1px]",
+    insetInline: "0",
     opacity: 0,
     pointerEvents: "none",
     position: "absolute",
     transform: "scaleX(0)",
     transformOrigin: "left center",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
+    transitionTimingFunction: "arrive",
     transitionProperty: "opacity, transform",
   },
   // Only a ledger row has a rule for the sweep to fill; the rows band turns the
@@ -640,7 +648,7 @@ const clientTotalsCardBase = css({
     outlineColor: "primary",
     outlineStyle: "solid",
     outlineWidth: "2px",
-    outlineOffset: "2px",
+    outlineOffset: "[2px]",
   },
   /**
    * Each chrome mode owns a *disjoint* band, because every rule below is
@@ -665,22 +673,22 @@ const clientTotalsCardBase = css({
       // Rows don't lift; a floating row would break the ledger rhythm.
       _hover: { boxShadow: "none", translate: "none" },
       backgroundColor: "transparent",
-      borderRadius: 0,
+      borderRadius: "[0]",
       borderBlockEndColor: "borderSubtle",
       borderBlockEndStyle: "solid",
       borderBlockEndWidth: "1px",
       borderWidth: 0,
-      columnGap: 2.5,
+      columnGap: "2.5",
       display: "grid",
       // The amount column is reserved rather than `auto`: with `auto`, a wider
       // amount pushed its count left and the invoice counts stopped lining up
       // across rows. 7.5rem covers the usual `$12,345.67` at this size.
       gridTemplateColumns: "minmax(0, 1fr) minmax(7.5rem, auto)",
-      paddingBlock: 3,
-      paddingInline: 0,
+      paddingBlock: "3",
+      paddingInline: "0",
       // Vertical bleed only: an inline bleed painted past the section's right
       // edge and added 10px to `scrollWidth`.
-      _before: { borderRadius: "lg", inset: "-6px 0" },
+      _before: { borderRadius: "lg", inset: "[-6px 0]" },
       "&:is(:hover, :focus-visible)::after": { opacity: 1 },
     },
   },
@@ -692,15 +700,15 @@ const clientTotalsCardBase = css({
    * disjoint.
    */
   "@clientTotals/3xl": {
-    _before: { borderRadius: "lg", inset: "-6px 0" },
+    _before: { borderRadius: "lg", inset: "[-6px 0]" },
     backgroundColor: "transparent",
     borderBlockEndWidth: 0,
-    borderRadius: 0,
+    borderRadius: "[0]",
     borderWidth: 0,
-    columnGap: 0,
+    columnGap: "0",
     display: "flex",
     flexDirection: "column",
-    paddingBlock: 2.5,
+    paddingBlock: "2.5",
   },
 });
 
@@ -766,30 +774,32 @@ export const clientTotalsTerm = css({
   display: "inline-flex",
   fontSize: "sm",
   fontWeight: "semibold",
-  gap: 2,
-  minInlineSize: 0,
-  transitionDuration: "normal",
+  gap: "2",
+  minInlineSize: "0",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty: "color",
   // Fill the column so the count has an edge to align to. Both boxed-beside and
   // rows get this; the flank tier keeps a shrink-wrapped term so the card's
   // `alignItems` can mirror label and amount toward the ring.
   "@clientTotals/ledger": {
-    "@clientTotals/rowsDown": { display: "flex", inlineSize: "100%" },
+    "@clientTotals/rowsDown": { display: "flex", inlineSize: "[100%]" },
   },
   "@clientTotals/rows": {
-    "@clientTotals/3xlDown": { display: "flex", inlineSize: "100%" },
+    "@clientTotals/3xlDown": { display: "flex", inlineSize: "[100%]" },
   },
 });
 
 const clientTotalsKeyBase = css({
-  blockSize: "3px",
+  blockSize: "[3px]",
   borderRadius: "sm",
   display: "block",
   flexShrink: 0,
-  inlineSize: "14px",
+  inlineSize: "[14px]",
   // Scaled on hover rather than resized, so the label never shifts.
   transformOrigin: "center",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty: "transform",
 });
 
@@ -798,8 +808,8 @@ const clientTotalsKeyByBucket = {
   outstanding: css({ backgroundColor: "primary" }),
   overdue: css({
     backgroundColor: "statusLate",
-    blockSize: "4px",
-    inlineSize: "22px",
+    blockSize: "[4px]",
+    inlineSize: "[22px]",
   }),
   paid: css({ backgroundColor: "success" }),
 } as const satisfies Record<SummaryBucket, string>;
@@ -855,13 +865,14 @@ const clientTotalsAmountBase = css({
   },
   fontWeight: "bold",
   letterSpacing: "tight",
-  lineHeight: 1.1,
-  margin: 0,
+  lineHeight: "[1.1]",
+  margin: "0",
   // Narrow two-column cards: shrink rather than spill past the tile.
-  maxInlineSize: "100%",
-  minInlineSize: 0,
+  maxInlineSize: "[100%]",
+  minInlineSize: "0",
   overflowWrap: "anywhere",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty: "color",
   whiteSpace: "normal",
   // A row reserves the amount column, so the number sits on its right edge and
@@ -893,17 +904,17 @@ export function clientTotalsAmount({
 }
 
 export const clientSummarySkeletonRing = css({
-  aspectRatio: "1",
+  aspectRatio: "square",
   borderColor: "borderSubtle",
-  borderRadius: "50%",
+  borderRadius: "[50%]",
   borderStyle: "solid",
   borderWidth: "clamp(9px, 3.6cqi, 16px)",
-  inlineSize: "100%",
+  inlineSize: "[100%]",
   opacity: 0.4,
 });
 
 export const clientSummarySkeletonLine = css({
-  backgroundColor: "skeletonSubtle/40",
-  blockSize: 4,
+  backgroundColor: "skeleton/40",
+  blockSize: "4",
   borderRadius: "sm",
 });

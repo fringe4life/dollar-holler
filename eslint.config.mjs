@@ -56,6 +56,97 @@ export default defineConfig(
       },
     },
   },
+  {
+    files: ["**/*.svelte"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          message:
+            "Do not use Svelte <style> blocks. Styles go through Panda (css()/cva, feature styles.ts, or theme/global-styles.ts).",
+          selector: "SvelteStyleElement",
+        },
+      ],
+      "svelte/no-restricted-html-elements": [
+        "error",
+        {
+          elements: ["style"],
+          message:
+            "Do not use <style> elements. Nested tags are unscoped; component stylesheets skip Panda. Use Panda instead.",
+        },
+      ],
+    },
+  },
+  {
+    files: ["**/*.{js,ts,svelte}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              message:
+                "CSS imports are limited to src/app.css from the root layout and src/lib/fonts/ from the files that load those faces. Other styles go through Panda.",
+              regex: "\\.css$",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/routes/+layout.svelte"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              message: "Root layout may import only ../app.css.",
+              regex: "^(?!\\.\\./app\\.css$).*\\.css$",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [
+      "src/routes/+page.svelte",
+      "src/lib/features/pagination/components/BlankState.svelte",
+      "src/lib/features/pagination/components/NoSearchResults.svelte",
+      "src/lib/features/clients/components/ClientInvoiceOverview.svelte",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              message: "This file may import only #lib/fonts/kalam.css.",
+              regex: "^(?!#lib/fonts/kalam\\.css$).*\\.css$",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/lib/components/primitives/money/money.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              message: "Money may import only #lib/fonts/money/money.css.",
+              regex: "^(?!#lib/fonts/money/money\\.css$).*\\.css$",
+            },
+          ],
+        },
+      ],
+    },
+  },
   await panda.configs.recommended({
     configPath: "./panda.config.ts",
     files: ["**/*.{ts,js,svelte}"],

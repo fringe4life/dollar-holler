@@ -25,7 +25,7 @@
   let {
     status,
     detail,
-    minBlockSize = css({ minBlockSize: "100dvh" }),
+    minBlockSize = css({ minBlockSize: "[100dvh]" }),
   }: Props = $props();
 
   const copy = $derived(routeErrorCopy(status));

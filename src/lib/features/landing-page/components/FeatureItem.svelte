@@ -16,29 +16,29 @@
     display: "flex",
     flexDirection: "column",
     inlineSize: "full",
-    minBlockSize: { md: 44 },
-    paddingBlockStart: 5,
+    minBlockSize: { md: "[11rem]" },
+    paddingBlockStart: "5",
     _supportsViewTimeline: {
       "--slide-distance": {
         _even: "var(--spacing-6)",
         _odd: "calc(var(--spacing-6) * -1)",
       },
       animationFillMode: "both",
-      animationName: "fade-in, slide-in",
+      animationName: "[fade-in, slide-in]",
       animationRange: "entry 0% entry 100%, entry 0% entry 100%",
       animationTimeline: "view(block), view(block)",
-      animationTimingFunction: "glide",
+      animationTimingFunction: "linear",
     },
-    _motionReduce: { animation: "none" },
+    _motionReduce: { animation: "[none]" },
   });
 
   const markClass = css({
     borderRadius: "full",
     display: "block",
-    height: 1.5,
-    marginBlockEnd: 4,
-    rotate: "-3deg",
-    width: 12,
+    height: "1.5",
+    marginBlockEnd: "4",
+    rotate: "[-3deg]",
+    width: "12",
   });
 
   const titleClass = css({
@@ -48,14 +48,14 @@
     fontWeight: "black",
     letterSpacing: "tight",
     lineHeight: "tight",
-    marginBlockEnd: 2,
+    marginBlockEnd: "2",
   });
 
   const descriptionClass = css({
     color: "linkMuted",
     fontSize: "md",
     lineHeight: "relaxed",
-    maxInlineSize: "36ch",
+    maxInlineSize: "[36ch]",
   });
 </script>
 

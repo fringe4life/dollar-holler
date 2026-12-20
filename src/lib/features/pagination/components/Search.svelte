@@ -20,8 +20,9 @@
 
   const searchIconVt = viewTransition({
     group: {
-      animationDuration: "slow",
-      animationTimingFunction: "glide",
+      // The icon morphing into the spinner and back: a surface arriving.
+      animationDuration: "enter",
+      animationTimingFunction: "arrive",
     },
     old: { mixBlendMode: "normal" },
     new: { mixBlendMode: "normal" },
@@ -71,7 +72,7 @@
     gridAutoFlow: "column",
     gridTemplateColumns: "24px 1fr",
     alignItems: "baseline",
-    columnGap: 2,
+    columnGap: "2",
   })}
 >
   <span
@@ -92,7 +93,7 @@
         aria-hidden="true"
         class={circle({
           display: "block",
-          size: 5,
+          size: "5",
           animation: "spin",
           borderWidth: 2,
           borderColor: "currentColor",
@@ -123,8 +124,8 @@
           backgroundColor: "transparent",
           color: "foreground",
           transitionProperty: "colors",
-          transitionDuration: "normal",
-          inlineSize: { base: "full", md: 52, lg: 72 },
+          transitionDuration: "tick",
+          inlineSize: { base: "full", md: "[13rem]", lg: "72" },
           _placeholder: {
             color: "transparent",
           },
@@ -143,18 +144,18 @@
       aria-hidden="true"
       class={css({
         transitionProperty: "opacity, scale",
-        transitionDuration: "normal",
-        blockSize: 2,
-        inlineSize: { base: "full", md: 52, lg: 72 },
+        transitionDuration: "quick",
+        blockSize: "2",
+        inlineSize: { base: "full", md: "[13rem]", lg: "72" },
         ".peer:is(:focus, :not(:placeholder-shown)) ~ &": {
-          scale: "1",
+          scale: "[1]",
           opacity: "1",
         },
         transitionTimingFunction: "anticipate",
 
         position: "absolute",
-        insetInlineStart: 0,
-        insetBlockEnd: 0,
+        insetInlineStart: "0",
+        insetBlockEnd: "0",
         scaleX: "0.9",
         opacity: "0",
         borderBottomWidth: 2,
@@ -177,23 +178,22 @@
         ".peer:is(:focus, :not(:placeholder-shown)) ~ &": {
           pointerEvents: "auto",
           color: "ring",
-          insetInlineEnd: { base: 0, md: "auto" },
+          insetInlineEnd: { base: "0", md: "auto" },
           translate: {
-            base: "0 100%",
-            md: "token(sizes.52) 0",
-            lg: "token(sizes.72) 0",
+            base: "[0 100%]",
+            md: "[{sizes.52} 0]",
+            lg: "[{sizes.72} 0]",
           },
         },
-        insetInlineStart: 0,
+        insetInlineStart: "0",
         fontSize: "xl",
         fontWeight: "black",
         transitionProperty: "translate",
-        transitionDuration: "normal",
-        transitionTimingFunction: {
-          base: "ease-out",
-          _supportsLinear: "anticipate",
-        },
-        inlineSize: 15,
+        transitionDuration: "quick",
+        // The label travels a long way into its slot: it glides, it does not
+        // wind up or overshoot.
+        transitionTimingFunction: "glide",
+        inlineSize: "[3.75rem]",
         _focus: { outline: "none" },
         _focusVisible: {
           outlineColor: "ring",

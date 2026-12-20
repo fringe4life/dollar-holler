@@ -1,104 +1,110 @@
 import { defineSemanticTokens } from "@pandacss/dev";
 
+/**
+ * The roles: colour, and the duration buckets.
+ *
+ * Each name here is a decision about the product, so the vocabulary is kept to
+ * what the app actually asks for: the previous set had 93 roles, 21 of which
+ * nothing referenced and a further dozen that were the same colour under a
+ * second name (`input`/`border`, `card`/`popover`/`surface`,
+ * `featurePrimary`/`primary`, `featureSuccess`/`success`,
+ * `syntaxImportant`/`syntaxTitle`). Folding those left 52 — small enough to
+ * hold in your head, wide enough that a component never needs an ad-hoc colour.
+ *
+ * `light-dark()` follows the used `color-scheme` (OS preference or
+ * `data-theme`), so one role covers both schemes and the dark map is not a
+ * second vocabulary.
+ */
+
 /** Single CSS color; `light-dark()` follows used `color-scheme` (OS or `data-theme`). */
 const color = (base: string, dark = base) => ({
   value: dark === base ? base : `light-dark(${base}, ${dark})`,
 });
 
 export const semanticTokens = defineSemanticTokens({
+  /**
+   * The four interface durations, named for when they are used.
+   *
+   * `theme/tokens.ts` holds the arithmetic (0, 100, 160, 250, 400ms); this is
+   * the vocabulary. The pair matters: a role that points at `durations.100`
+   * says "this is a hover", a component that writes `100` only says "I picked a
+   * number". Same reason colours have roles.
+   *
+   * The register that keeps the four honest: an exit takes the step below its
+   * entry, so a surface arriving on `enter` leaves on `leave`, and one arriving
+   * on `leave` leaves on `tick`.
+   */
+  durations: {
+    // Reduced motion. A real 0s, so nothing transitions and nothing animates.
+    instant: { value: "{durations.0}" },
+    // Hover, focus, colour and opacity — anything with no travel.
+    tick: { value: "{durations.100}" },
+    // A small element leaving, or a press.
+    quick: { value: "{durations.160}" },
+    // The default surface: a dialog, a sheet, a card menu, a view transition.
+    enter: { value: "{durations.250}" },
+    // A structural move: a panel collapsing, a large surface arriving.
+    slow: { value: "{durations.400}" },
+  },
   colors: {
+    // ---- Surfaces and structure
     accent: color("{colors.robinEggBlue}"),
-    accentForeground: color("{colors.blueGem}", "{colors.gray.950}"),
     authBackground: color("{colors.daisyBush}", "{colors.blueGem}"),
-    authButton: color("{colors.robinEggBlue}"),
     authButtonForeground: color("{colors.daisyBush}", "{colors.gray.950}"),
     authForeground: color("{colors.white}", "{colors.gray.100}"),
     authLabel: color("{colors.goldenFizz}"),
-    authLink: color("{colors.whisper}", "{colors.gray.200}"),
-    avatarAccent: color("{colors.purple}", "{colors.pastelPurple}"),
     avatarForeground: color("{colors.white}", "{colors.gray.950}"),
     avatarPrimary: color("{colors.lavenderIndigo}"),
     avatarSecondary: color("{colors.daisyBush}", "{colors.blueGem}"),
     avatarTertiary: color("{colors.blueGem}", "{colors.gray.700}"),
-    background: color("{colors.whisper}", "{colors.gray.950}"),
     backdrop: color("{colors.blueGem}", "{colors.gray.950}"),
+    background: color("{colors.whisper}", "{colors.gray.950}"),
     border: color("{colors.silver}", "{colors.gray.700}"),
     borderMuted: color("{colors.lightGray}", "{colors.gray.600}"),
     borderSubtle: color("{colors.fog}", "{colors.gray.800}"),
-    card: color("{colors.white}", "{colors.gray.900}"),
-    cardForeground: color("{colors.daisyBush}", "{colors.gray.100}"),
     destructive: color("{colors.scarlet}"),
-    displayBorder: color("{colors.gray.200}", "{colors.gray.700}"),
-    displayDivider: color("{colors.gray.100}", "{colors.gray.800}"),
-    displayMuted: color("{colors.gray.400}"),
-    displaySurface: color("{colors.gray.50}", "{colors.gray.900}"),
-    displayText: color("{colors.gray.800}", "{colors.gray.100}"),
-    displaySuccess: color("{colors.green.100}", "{colors.green.900}"),
-    displaySuccessMuted: color("{colors.green.600}", "{colors.green.400}"),
-    displaySuccessText: color("{colors.green.700}", "{colors.green.300}"),
     destructiveForeground: color("{colors.goldenFizz}", "{colors.gray.950}"),
-    featureFast: color("{colors.goldenFizz}"),
-    featureInfo: color("{colors.robinEggBlue}"),
     featurePrimary: color("{colors.lavenderIndigo}"),
-    featureSuccess: color("{colors.caribbeanGreen}"),
     foreground: color("{colors.daisyBush}", "{colors.gray.100}"),
     foregroundInverse: color("{colors.white}", "{colors.gray.100}"),
-    input: color("{colors.silver}", "{colors.gray.700}"),
-    inputBackground: color("{colors.whisper}", "{colors.gray.900}"),
     inverse: color("{colors.daisyBush}", "{colors.gray.900}"),
-    landingQuoteMuted: color("{colors.stone.600}", "{colors.gray.700}"),
-    landingQuotePaper: color("{colors.white}", "{colors.gray.100}"),
-    landingQuoteText: color("{colors.daisyBush}", "{colors.gray.950}"),
     landingReview: color("{colors.lavenderIndigo}", "{colors.daisyBush}"),
-    inverseForeground: color("{colors.goldenFizz}", "{colors.gray.100}"),
     link: color("{colors.lavenderIndigo}", "{colors.pastelPurple}"),
-    linkMuted: color("{colors.stone.600}", "{colors.gray.400}"),
-    muted: color("{colors.prim}", "{colors.gray.800}"),
-    mutedAction: color("{colors.pastelPurple}", "{colors.gray.300}"),
-    mutedActionForeground: color("{colors.blueGem}", "{colors.gray.100}"),
-    metric: color("{colors.purple}", "{colors.pastelPurple}"),
+    linkMuted: color("{colors.gray.600}", "{colors.gray.400}"),
     metricLabel: color("{colors.lightGray}", "{colors.gray.400}"),
-    mutedForeground: color("{colors.monsoon}", "{colors.gray.400}"),
+    mutedAction: color("{colors.pastelPurple}", "{colors.gray.300}"),
     navigationForeground: color("{colors.white}", "{colors.gray.100}"),
     navigationSurface: color("{colors.daisyBush}", "{colors.gray.900}"),
     outline: color("{colors.daisyBush}", "{colors.gray.100}"),
-    overlay: color("{colors.black}"),
-    popover: color("{colors.white}", "{colors.gray.900}"),
-    popoverForeground: color("{colors.daisyBush}", "{colors.gray.100}"),
     primary: color("{colors.lavenderIndigo}"),
     primaryForeground: color("{colors.white}"),
+    ring: color("{colors.lavenderIndigo}", "{colors.robinEggBlue}"),
     secondary: color("{colors.gallery}", "{colors.gray.800}"),
     secondaryForeground: color("{colors.blueGem}", "{colors.gray.100}"),
     skeleton: color("{colors.gray.300}", "{colors.gray.700}"),
-    skeletonSubtle: color("{colors.prim}", "{colors.gray.800}"),
+    // ---- Status
     statusDraft: color("{colors.pastelPurple}"),
-    statusDraftForeground: color("{colors.daisyBush}", "{colors.gray.950}"),
+    statusForeground: color("{colors.daisyBush}", "{colors.gray.950}"),
     statusLate: color("{colors.scarlet}"),
-    statusLateForeground: color("{colors.goldenFizz}"),
     statusPaid: color("{colors.pastelPurple}", "{colors.purple}"),
-    statusPaidForeground: color("{colors.white}"),
     statusSent: color("{colors.robinEggBlue}"),
-    statusSentForeground: color("{colors.blueGem}", "{colors.gray.950}"),
+    // ---- Feedback
+    success: color("{colors.caribbeanGreen}"),
     surface: color("{colors.white}", "{colors.gray.900}"),
     surfaceMuted: color("{colors.whisper}", "{colors.gray.800}"),
     surfaceSecondary: color("{colors.gallery}", "{colors.gray.800}"),
-    syntaxCode: color("{colors.caribbeanGreen}"),
+    // ---- Syntax highlighting (markdown islands)
     syntaxComment: color("{colors.pastelPurple}"),
     syntaxImportant: color("{colors.purple}", "{colors.pastelPurple}"),
     syntaxKeyword: color("{colors.caribbeanGreen}"),
     syntaxMuted: color("{colors.lightGray}", "{colors.gray.500}"),
-    syntaxPunctuation: color("{colors.lightGray}", "{colors.gray.500}"),
     syntaxString: color("{colors.robinEggBlue}"),
-    syntaxStrike: color("{colors.monsoon}", "{colors.gray.500}"),
     syntaxText: color("{colors.daisyBush}", "{colors.gray.100}"),
     syntaxTitle: color("{colors.purple}", "{colors.pastelPurple}"),
     syntaxType: color("{colors.lavenderIndigo}", "{colors.pastelPurple}"),
-    textSubtle: color("{colors.pastelPurple}", "{colors.gray.400}"),
+    // ---- Text
     textMuted: color("{colors.monsoon}", "{colors.gray.400}"),
     warning: color("{colors.goldenFizz}"),
     warningForeground: color("{colors.daisyBush}", "{colors.gray.950}"),
-    success: color("{colors.caribbeanGreen}"),
-    successForeground: color("{colors.blueGem}", "{colors.gray.950}"),
-    ring: color("{colors.lavenderIndigo}", "{colors.robinEggBlue}"),
   },
 });

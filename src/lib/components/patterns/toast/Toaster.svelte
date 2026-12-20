@@ -32,41 +32,44 @@
     borderStyle: "solid",
     borderWidth: "2px",
     boxShadow: "md",
-    columnGap: 4,
+    columnGap: "4",
     cornerShape: CORNER_SHAPE,
     fontFamily: "sansserif",
     fontSize: { base: "md", md: "lg" },
     fontWeight: "bold",
-    inlineSize: "min(calc(100% - 2rem), 26rem)",
+    inlineSize: "[min(calc(100% - 2rem), 26rem)]",
     inset: "auto",
-    insetBlockStart: `calc(${TOAST_TOP} + var(--i) * ${TOAST_STACK_STEP})`,
+    insetBlockStart: `[calc(${TOAST_TOP} + var(--i) * ${TOAST_STACK_STEP})]`,
     insetInline: "0",
     justifyContent: "space-between",
-    margin: 0,
+    margin: "0",
     marginInline: "auto",
-    maxInlineSize: "26rem",
-    minBlockSize: 12,
+    maxInlineSize: "[26rem]",
+    minBlockSize: "12",
     opacity: 0,
-    paddingBlock: 3,
-    paddingInline: 5,
+    paddingBlock: "3",
+    paddingInline: "5",
     pointerEvents: "auto",
     position: "fixed",
     transitionBehavior: "allow-discrete",
-    transitionDuration: "normal",
+    // Closed state, i.e. the exit: one step below the entry, on depart.
+    transitionDuration: "tick",
     transitionProperty:
       "opacity, translate, display, overlay, inset-block-start",
-    transitionTimingFunction: "ease-out",
-    translate: "0 0.5rem",
+    transitionTimingFunction: "depart",
+    translate: "[0 0.5rem]",
     _groupHasToastHover: {
-      insetBlockStart: `calc(${TOAST_TOP} + var(--i) * (${TOAST_STACK_STEP} + ${TOAST_HOVER_FAN_STEP}) + ${TOAST_HOVER_LIFT})`,
+      insetBlockStart: `[calc(${TOAST_TOP} + var(--i) * (${TOAST_STACK_STEP} + ${TOAST_HOVER_FAN_STEP}) + ${TOAST_HOVER_LIFT})]`,
     },
     _open: {
       display: "flex",
       opacity: 1,
-      translate: "0 0",
+      transitionDuration: "quick",
+      transitionTimingFunction: "arrive",
+      translate: "[0 0]",
       _starting: {
         opacity: 0,
-        translate: "0 -0.5rem",
+        translate: "[0 -0.5rem]",
       },
     },
   });
@@ -79,7 +82,7 @@
       color: "destructiveForeground",
     }),
     info: css({
-      backgroundColor: "muted",
+      backgroundColor: "surfaceMuted",
       borderColor: "borderSubtle",
       color: "foreground",
     }),
@@ -128,7 +131,7 @@
 
   const titleClass = css({
     fontWeight: "bold",
-    lineHeight: "short",
+    lineHeight: "snug",
   });
 
   const descriptionClass = css({
@@ -138,14 +141,14 @@
   });
 
   const contentClass = css({
-    flex: 1,
-    minInlineSize: 0,
+    flex: "[1]",
+    minInlineSize: "0",
   });
 
   const closeButtonClass = css({
     _focusVisible: {
       outlineColor: "currentColor",
-      outlineOffset: "2px",
+      outlineOffset: "[2px]",
       outlineStyle: "solid",
       outlineWidth: "2px",
     },
@@ -156,7 +159,7 @@
     cursor: "pointer",
     display: "inline-flex",
     flexShrink: 0,
-    padding: 0,
+    padding: "0",
   });
 </script>
 

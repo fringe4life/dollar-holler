@@ -116,7 +116,7 @@
   <div
     class={gridItem({
       gridArea: "from",
-      paddingBlockStart: 4,
+      paddingBlockStart: "4",
     })}
   >
     <div class={css({ color: "textMuted", fontWeight: "bold" })}>From</div>
@@ -135,7 +135,7 @@
         class={center({
           backgroundColor: "surfaceSecondary",
           borderRadius: "md",
-          minBlockSize: 17,
+          minBlockSize: "[4.25rem]",
         })}
       >
         <a
@@ -205,13 +205,13 @@
     class={grid({
       gridAutoFlow: { base: "row", md: "column" },
       justifyContent: "space-between",
-      rowGap: 5,
+      rowGap: "5",
       inlineSize: "full",
       maxInlineSize: "5xl",
-      paddingInline: { base: 4, lg: 0 },
+      paddingInline: { base: "4", lg: "0" },
       position: "fixed",
       zIndex: 0,
-      marginBlockEnd: 16,
+      marginBlockEnd: "[16]",
       _print: { display: "none" },
     })}
   >
@@ -227,7 +227,7 @@
     <div
       class={wrap({
         align: "center",
-        gap: 2,
+        gap: "2",
       })}
     >
       <Button onclick={printInvoice} size="short" variant="outline">
@@ -241,18 +241,18 @@
   <section
     class={grid({
       columns: 6,
-      columnGap: 5,
-      rowGap: 8,
+      columnGap: "5",
+      rowGap: "8",
       gridTemplateAreas: {
         base: '"logo logo logo logo logo logo" "from from from from from from" "bill bill bill bill bill bill" "invoiceId invoiceId invoiceId invoiceId invoiceId invoiceId" "due due due issued issued issued" "subject subject subject subject subject subject"',
         sm: '"logo logo logo . from from" "bill bill bill . invoiceId invoiceId" "due due due . issued issued" "subject subject subject subject subject subject"',
         _print:
           '"logo logo logo from from from" "bill bill bill invoiceId invoiceId invoiceId" "due due due issued issued issued" "subject subject subject subject subject subject"',
       },
-      paddingInline: { base: 5, md: 32 },
-      paddingBlock: { base: 8, md: 16 },
+      paddingInline: { base: "5", md: "32" },
+      paddingBlock: { base: "8", md: "16" },
       position: "relative",
-      insetBlockStart: { base: 36, _print: 0 },
+      insetBlockStart: { base: "[9rem]", _print: "0" },
       zIndex: 10,
       shadow: { base: "addInvoice", _print: "none" },
       backgroundColor: "surface",
@@ -261,7 +261,7 @@
     <div class={gridItem({ gridArea: "logo" })}>
       <img
         alt="Compressed fm"
-        class={css({ inlineSize: "316px", blockSize: "134px" })}
+        class={css({ inlineSize: "[316px]", blockSize: "[134px]" })}
         height="134"
         src={asset("images/logo-wordmark.svg")}
         width="316"

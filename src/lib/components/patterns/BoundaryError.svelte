@@ -33,14 +33,14 @@
       backgroundColor: "destructive",
       clipPath: "polygon(0 0, 100% 0, 100% 100%)",
       content: '""',
-      height: 3,
-      insetBlockStart: 0,
-      insetInlineEnd: 0,
+      height: "3",
+      insetBlockStart: "0",
+      insetInlineEnd: "0",
       position: "absolute",
-      width: 3,
+      width: "3",
     },
     alignItems: { base: "stretch", sm: "center" },
-    backgroundColor: "card",
+    backgroundColor: "surface",
     borderColor: "destructive/30",
     borderRadius: "xl",
     borderStyle: "solid",
@@ -49,11 +49,11 @@
     cornerShape: CORNER_SHAPE,
     display: "flex",
     flexDirection: { base: "column", sm: "row" },
-    gap: { base: 4, sm: 5 },
+    gap: { base: "4", sm: "5" },
     inlineSize: "full",
     isolation: "isolate",
     overflow: "hidden",
-    padding: { base: 5, sm: 6 },
+    padding: { base: "5", sm: "[1.5rem]" },
     position: "relative",
   });
 
@@ -65,19 +65,19 @@
     display: "flex",
     flexShrink: 0,
     justifyContent: "center",
-    padding: 3,
+    padding: "3",
     width: "fit-content",
   });
 
   const iconClass = css({
-    blockSize: 6,
+    blockSize: "[1.5rem]",
     color: "currentColor",
-    inlineSize: 6,
+    inlineSize: "[1.5rem]",
   });
 
   const contentClass = css({
-    flex: 1,
-    minInlineSize: 0,
+    flex: "[1]",
+    minInlineSize: "0",
   });
 
   const titleClass = css({
@@ -85,7 +85,7 @@
     fontSize: "xl",
     fontWeight: "bold",
     lineHeight: "tight",
-    marginBlockEnd: 1,
+    marginBlockEnd: "1",
   });
 
   const messageClass = css({

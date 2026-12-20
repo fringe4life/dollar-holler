@@ -74,7 +74,7 @@ Hue indexes motion at 16–20px; keep most of the silhouette on ink.
 | [`theme/keyframes.ts`](../theme/keyframes.ts) | shared by three or more glyphs |
 | Part-level classes | independent motion |
 | `transform-box: fill-box` + `transform-origin` | rotate about a part’s centre |
-| `@property` in [`src/app.css`](../src/app.css) | animated custom properties (Panda cannot emit them) |
+| `@property` via `globalVars` in [`panda.config.ts`](../panda.config.ts) | animated custom properties (`--rotate-distance`, `--arc-sweep`, …) |
 
 Draw beats use `scale` / `clip-path` / `fill-opacity` on filled parts, or a deliberately stroked trail. Press that must beat hover uses a more specific selector (pilot: `.group:active:not(:disabled) &`). `will-change` only after a measurement.
 
@@ -83,7 +83,7 @@ Draw beats use `scale` / `clip-path` / `fill-opacity` on filled parts, or a deli
 - Enumerated literal `css()` — computed maps bail the Svelte transform and ship the style runtime (`Spinner.svelte` precedent).
 - Glyph styles its own **parts**; size and colour come from owner props and `currentColor` (#116).
 - Prefer `_current`, a `group` class, or a plain class over valued attribute selectors inside `:has()`.
-- Register `@property` in `src/app.css`.
+- Register `@property` in `panda.config.ts` `globalVars`, not `src/app.css`.
 - Prefer top-level `css()` maps over local `cva` when `hash: true` would pull the recipe runtime into the client (#109).
 
 ## Inventory

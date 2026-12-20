@@ -26,7 +26,10 @@ export const hoverShadow = definePattern({
         opacity: "0",
         position: "absolute",
         rounded: "inherit",
-        transitionDuration: "normal",
+        // Hover feedback with no travel: the `tick` bucket. `normal` was a name
+        // from the retired scale, and a pattern transform is a plain object, so
+        // nothing but the text scan could see it.
+        transitionDuration: "tick",
         transitionProperty: "opacity",
         zIndex: -1,
       },

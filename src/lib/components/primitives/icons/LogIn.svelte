@@ -22,44 +22,44 @@
   const arrowClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "translate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { translate: "1.4px 0" },
-    _groupFocusVisible: { translate: "1.4px 0" },
-    _groupHoverEnabled: { translate: "1.4px 0" },
-    _hover: { translate: "1.4px 0" },
-    ".group:active:not(:disabled) &": { translate: "2.8px 0" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _focusVisible: { translate: "[1.4px 0]" },
+    _groupFocusVisible: { translate: "[1.4px 0]" },
+    _groupHoverEnabled: { translate: "[1.4px 0]" },
+    _hover: { translate: "[1.4px 0]" },
+    ".group:active:not(:disabled) &": { translate: "[2.8px 0]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   /* Origin is the tip in user units: the barbs pivot where they meet. */
   const barbRoot = {
     transformBox: "view-box",
     transformOrigin: `${ARROW_TIP.x}px ${ARROW_TIP.y}px`,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "rotate",
     transitionTimingFunction: "glide",
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   } as const;
 
   /* 90° closed to 60°: each barb swings 15° toward the shaft. */
   const upperBarb = css({
     ...barbRoot,
-    _focusVisible: { rotate: "-15deg" },
-    _groupFocusVisible: { rotate: "-15deg" },
-    _groupHoverEnabled: { rotate: "-15deg" },
-    _hover: { rotate: "-15deg" },
-    ".group:active:not(:disabled) &": { rotate: "-22deg" },
+    _focusVisible: { rotate: "[-15deg]" },
+    _groupFocusVisible: { rotate: "[-15deg]" },
+    _groupHoverEnabled: { rotate: "[-15deg]" },
+    _hover: { rotate: "[-15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[-22deg]" },
   });
 
   const lowerBarb = css({
     ...barbRoot,
-    _focusVisible: { rotate: "15deg" },
-    _groupFocusVisible: { rotate: "15deg" },
-    _groupHoverEnabled: { rotate: "15deg" },
-    _hover: { rotate: "15deg" },
-    ".group:active:not(:disabled) &": { rotate: "22deg" },
+    _focusVisible: { rotate: "[15deg]" },
+    _groupFocusVisible: { rotate: "[15deg]" },
+    _groupHoverEnabled: { rotate: "[15deg]" },
+    _hover: { rotate: "[15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[22deg]" },
   });
 
   const inkClass = css({ fill: "currentColor" });

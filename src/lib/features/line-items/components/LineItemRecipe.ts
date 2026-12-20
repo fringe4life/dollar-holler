@@ -1,5 +1,6 @@
 import { css } from "#styled-system/css/css.js";
 import { cx } from "#styled-system/css/cx.js";
+import { LINE_ITEM_TIER } from "../styles";
 
 type LineItemAlign = "center" | "left" | "right";
 type LineItemInputType = "number" | "text";
@@ -32,19 +33,23 @@ const lineItemInputBase = css({
     outline: "none",
   },
   _userInvalid: { borderColor: "destructive" },
-  blockSize: 10,
+  blockSize: "10",
   borderBottomWidth: 2,
   borderColor: "borderMuted",
   borderStyle: "dashed",
   display: "block",
   inlineSize: "full",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
   transitionProperty: "colors",
 });
 
 const lineItemLabelBase = css({
   color: "textMuted",
-  display: { base: "block", sm: "none" },
+  /* The table's own width, not the viewport — see LINE_ITEM_TIER. A field label
+     that hides on a narrow viewport but shows on a narrow panel would land in a
+     row that is already tabular. */
+  display: { _print: "none", [LINE_ITEM_TIER]: "none", base: "block" },
   fontFamily: "sansserif",
   fontWeight: "bold",
 });

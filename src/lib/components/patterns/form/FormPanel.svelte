@@ -26,8 +26,8 @@
     fontFamily: "sansserif",
     fontSize: "3xl",
     fontWeight: "bold",
-    marginBlockEnd: 7,
-    marginBlockStart: { base: 9, lg: 0 },
+    marginBlockEnd: "7",
+    marginBlockStart: { base: "[2.25rem]", lg: "0" },
   });
 </script>
 

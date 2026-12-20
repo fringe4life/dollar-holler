@@ -1,7 +1,7 @@
 import { css } from "#styled-system/css/css.js";
 
 export const navItemLiClass = css({
-  "&:not(:last-child)": { marginBlockEnd: 6 },
+  "&:not(:last-child)": { marginBlockEnd: "[1.5rem]" },
 });
 
 /**
@@ -24,8 +24,9 @@ export const navItemControlClass = css({
   fontSize: "inherit",
   fontWeight: "inherit",
   lineHeight: "inherit",
-  paddingInline: 8,
+  paddingInline: "8",
   position: "relative",
   transitionProperty: "colors",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
+  transitionTimingFunction: "arrive",
 });

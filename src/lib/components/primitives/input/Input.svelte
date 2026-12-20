@@ -11,16 +11,16 @@
     _userInvalid: {
       borderColor: "destructive",
     },
-    backgroundColor: "inputBackground",
+    backgroundColor: "surfaceMuted",
     blockSize: { base: "10", lg: "14" },
-    borderColor: "input",
+    borderColor: "border",
     borderRadius: "lg",
     borderWidth: 2,
     cornerShape: CORNER_SHAPE,
     fontFamily: "sansserif",
     inlineSize: "full",
-    minInlineSize: 0,
-    paddingInline: 4,
+    minInlineSize: "0",
+    paddingInline: "4",
   });
 
   const dateInputClass = css({
@@ -28,8 +28,8 @@
       backgroundColor: "transparent",
       blockSize: "full",
       borderWidth: 0,
-      minInlineSize: 0,
-      paddingInline: 0,
+      minInlineSize: "0",
+      paddingInline: "0",
     },
   });
 
@@ -39,16 +39,16 @@
       borderColor: "destructive",
     },
     alignItems: "center",
-    backgroundColor: "inputBackground",
+    backgroundColor: "surfaceMuted",
     blockSize: { base: "10", lg: "14" },
-    borderColor: "input",
+    borderColor: "border",
     borderRadius: "lg",
     borderWidth: 2,
     cornerShape: CORNER_SHAPE,
     display: "flex",
     inlineSize: "full",
-    minInlineSize: 0,
-    paddingInline: 4,
+    minInlineSize: "0",
+    paddingInline: "4",
   });
 
   let {

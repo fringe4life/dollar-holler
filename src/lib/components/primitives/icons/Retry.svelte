@@ -1,6 +1,5 @@
 <script lang="ts" module>
   import { css } from "#styled-system/css/css.js";
-  import { keyframes } from "#styled-system/css/keyframes.js";
 
   /**
    * Try again. Three quarters of a ring with the head on the right, pointing
@@ -46,29 +45,19 @@
   /* Wider than the band, so the head overhangs on both sides. */
   const HEAD_PATH = `M${at(OUTER + 1.2, END)}L${toUnits(apex.x)} ${toUnits(apex.y)}L${at(INNER - 1.2, END)}Z`;
 
-  const spin = keyframes({
-    from: { rotate: "0deg" },
-    to: { rotate: "360deg" },
-  });
-
   const glyphClass = css({
     transformBox: "view-box",
     transformOrigin: `${CENTER}px ${CENTER}px`,
-    transitionDuration: "420ms",
+    transitionDuration: "slow",
     transitionProperty: "rotate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { rotate: "90deg" },
-    _groupFocusVisible: { rotate: "90deg" },
-    _groupHoverEnabled: { rotate: "90deg" },
-    _hover: { rotate: "90deg" },
-    _groupActive: {
-      animationDuration: "680ms",
-      animationIterationCount: "infinite",
-      animationName: spin,
-      animationTimingFunction: "linear",
-      rotate: "0deg",
-    },
-    _motionReduce: { animationName: "none", transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _focusVisible: { rotate: "[90deg]" },
+    _groupFocusVisible: { rotate: "[90deg]" },
+    _groupHoverEnabled: { rotate: "[90deg]" },
+    _hover: { rotate: "[90deg]" },
+    /* The held spin is the shared rate, not a second one tuned by hand. */
+    _groupActive: { animation: "spin", rotate: "[0deg]" },
+    _motionReduce: { animation: "[none]", transitionDuration: "instant" },
   });
 
   const inkClass = css({ fill: "currentColor" });

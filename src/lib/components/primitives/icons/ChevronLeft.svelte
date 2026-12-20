@@ -15,13 +15,13 @@
   const echoClass = css({
     fill: "currentColor",
     opacity: 0,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "opacity",
     transitionTimingFunction: "glide",
     _groupFocusVisible: { opacity: 0.45 },
     _groupHoverEnabled: { opacity: 0.45 },
     _groupDisabled: { opacity: 0 },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const chevronClass = css({ fill: "currentColor" });

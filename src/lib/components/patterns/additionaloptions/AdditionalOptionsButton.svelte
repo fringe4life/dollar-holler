@@ -17,21 +17,18 @@
       _hover: "foreground",
     },
     cursor: "pointer",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
     transitionProperty: "colors",
     "& > svg": {
-      rotate: "0deg",
-      transitionDuration: "normal",
+      rotate: "[0deg]",
+      transitionDuration: "tick",
       transitionProperty: "rotate",
-      transitionTimingFunction: {
-        base: "anticipate",
-        _supportsLinear: "elastic",
-      },
+      transitionTimingFunction: "glide",
     },
     "&:has(+ [popover]:popover-open) > svg": {
-      rotate: "90deg",
+      rotate: "[90deg]",
       _starting: {
-        rotate: "0deg",
+        rotate: "[0deg]",
       },
     },
   })}

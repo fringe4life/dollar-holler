@@ -5,6 +5,7 @@ Proof gates only — **no deploy from GitHub Actions** yet. Ship stays local (`b
 ## Pre-commit (husky + lint-staged)
 
 - ESLint / Prettier / Stylelint / `svelte-check` on staged sources
+- `bun run check:css-pipeline` when CSS, Svelte, theme, or `panda.config.ts` is staged (no Svelte `<style>`; `src/app.css` is `@layer` + body `@font-face` only)
 - `bun run dedupe` then `bun run audit:deps` when `package.json` or `bun.lock` is staged (`dedupe` collapses removable duplicate versions into `bun.lock`; CI uses `bun run dedupe:check`)
 
 ## Workflows

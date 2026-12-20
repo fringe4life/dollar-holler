@@ -19,7 +19,7 @@
   import ArrowUpRight from "#lib/components/primitives/icons/ArrowUpRight.svelte";
 
   /* The glyph owns its push along its own diagonal; the recipe travels along X. */
-  const arrowClass = css({ flexShrink: 0, height: 4, width: 4 });
+  const arrowClass = css({ flexShrink: 0, height: "4", width: "4" });
 
   const pageClass = css({
     backgroundColor: "background",
@@ -35,8 +35,8 @@
       "polygon(0 0, 100% 0, 100% 91%, 87% 95%, 70% 92%, 53% 100%, 35% 95%, 17% 99%, 0 93%)",
     isolation: "isolate",
     overflow: "clip",
-    paddingBlockEnd: { base: 24, md: 32 },
-    paddingBlockStart: { base: 8, md: 10 },
+    paddingBlockEnd: { base: "24", md: "32" },
+    paddingBlockStart: { base: "8", md: "10" },
     position: "relative",
     _dark: {
       backgroundImage:
@@ -53,13 +53,13 @@
   const heroLayoutClass = grid({
     alignItems: "center",
     columns: { base: 1, sm: 2 },
-    gap: { base: 5, md: 8, lg: 16 },
+    gap: { base: "5", md: "8", lg: "16" },
     marginInline: "auto",
     maxInlineSize: "6xl",
-    paddingInline: { base: 5, md: 6 },
+    paddingInline: { base: "5", md: "[1.5rem]" },
   });
 
-  const heroCopyClass = stack({ align: "start", gap: { base: 4, md: 5 } });
+  const heroCopyClass = stack({ align: "start", gap: { base: "4", md: "5" } });
 
   const kickerClass = css({
     alignItems: "center",
@@ -67,9 +67,9 @@
     display: "inline-flex",
     fontSize: { base: "xs", md: "sm" },
     fontWeight: "bold",
-    gap: 2.5,
+    gap: "2.5",
     letterSpacing: "widest",
-    marginBlockEnd: 1,
+    marginBlockEnd: "1",
     textTransform: "uppercase",
     _before: {
       backgroundColor: "warning",
@@ -79,8 +79,8 @@
       borderWidth: 1,
       content: '""',
       flexShrink: 0,
-      height: 3,
-      width: 3,
+      height: "3",
+      width: "3",
     },
   });
 
@@ -91,8 +91,8 @@
     fontWeight: "black",
     letterSpacing: "tighter",
     lineHeight: "none",
-    maxInlineSize: "10ch",
-    margin: 0,
+    maxInlineSize: "[10ch]",
+    margin: "0",
     _dark: {
       color: "foreground",
     },
@@ -108,12 +108,12 @@
       backgroundColor: "warning",
       borderRadius: "full",
       content: '""',
-      height: 3,
-      insetBlockEnd: 0.5,
-      insetInline: "-2%",
+      height: "3",
+      insetBlockEnd: "0.5",
+      insetInline: "[-2%]",
       opacity: 0.7,
       position: "absolute",
-      rotate: "-2deg",
+      rotate: "[-2deg]",
       zIndex: -1,
     },
     _dark: {
@@ -126,30 +126,30 @@
     color: "linkMuted",
     fontSize: { base: "md", md: "lg" },
     lineHeight: "relaxed",
-    marginBlock: { base: 4, md: 5 },
-    maxInlineSize: "46ch",
+    marginBlock: { base: "4", md: "5" },
+    maxInlineSize: "[46ch]",
   });
 
   const heroActionsClass = hstack({
     alignItems: "center",
     flexWrap: "wrap",
-    gap: { base: 3, md: 4 },
+    gap: { base: "3", md: "4" },
   });
 
   const primaryButtonClass = css({
     boxShadow: "colored",
-    paddingBlock: { base: 2.5, md: 3 },
-    paddingInline: { base: 5, md: 6 },
-    _hover: { rotate: "-1deg", translate: "0 -2px" },
+    paddingBlock: { base: "2.5", md: "3" },
+    paddingInline: { base: "5", md: "[1.5rem]" },
+    _hover: { rotate: "[-1deg]", translate: "[0 -2px]" },
   });
 
   const heroNoteClass = css({
     color: "textMuted",
     fontFamily: "handwriting",
     fontSize: { base: "sm", md: "md" },
-    marginBlockStart: 2,
-    marginInlineStart: 1,
-    rotate: "-2deg",
+    marginBlockStart: "2",
+    marginInlineStart: "1",
+    rotate: "[-2deg]",
   });
 
   const heroLoginClass = css({
@@ -162,7 +162,7 @@
     _hover: { color: "primary" },
     _focusVisible: {
       outlineColor: "ring",
-      outlineOffset: 3,
+      outlineOffset: "3",
       outlineStyle: "solid",
       outlineWidth: 2,
     },
@@ -176,7 +176,7 @@
       "polygon(0 4%, 12% 0, 28% 3%, 47% 0, 67% 4%, 86% 1%, 100% 4%, 100% 95%, 87% 100%, 68% 96%, 47% 100%, 27% 96%, 9% 100%, 0 96%)",
     isolation: "isolate",
     overflow: "clip",
-    paddingBlock: { base: 20, md: 28 },
+    paddingBlock: { base: "20", md: "28" },
     position: "relative",
     _dark: {
       backgroundImage:
@@ -193,7 +193,7 @@
   const sectionContainerClass = css({
     marginInline: "auto",
     maxInlineSize: "6xl",
-    paddingInline: { base: 5, md: 6 },
+    paddingInline: { base: "5", md: "[1.5rem]" },
     position: "relative",
   });
 
@@ -201,9 +201,9 @@
     alignItems: { base: "start", md: "end" },
     display: "flex",
     flexDirection: { base: "column", md: "row" },
-    gap: { base: 3, md: 8 },
+    gap: { base: "3", md: "8" },
     justifyContent: "space-between",
-    marginBlockEnd: { base: 8, md: 12 },
+    marginBlockEnd: { base: "8", md: "12" },
   });
 
   const reviewEyebrowClass = css({
@@ -211,7 +211,7 @@
     fontSize: "xs",
     fontWeight: "bold",
     letterSpacing: "widest",
-    marginBlockEnd: 2,
+    marginBlockEnd: "2",
     textTransform: "uppercase",
   });
 
@@ -222,7 +222,7 @@
     fontWeight: "black",
     letterSpacing: "tight",
     lineHeight: "tight",
-    margin: 0,
+    margin: "0",
     whiteSpace: { base: "normal", md: "nowrap" },
   });
 
@@ -230,8 +230,8 @@
     color: "foregroundInverse/85",
     fontSize: { base: "sm", md: "md" },
     lineHeight: "relaxed",
-    margin: 0,
-    maxInlineSize: "32ch",
+    margin: "0",
+    maxInlineSize: "[32ch]",
   });
 
   const footerClass = css({
@@ -240,7 +240,7 @@
       "linear-gradient(115deg, color-mix(in srgb, var(--colors-warning) 13%, var(--colors-background)), color-mix(in srgb, var(--colors-feature-primary) 10%, var(--colors-background)) 52%, var(--colors-background))",
     clipPath:
       "polygon(0 6%, 12% 0, 31% 5%, 49% 0, 68% 6%, 85% 1%, 100% 6%, 100% 96%, 83% 100%, 62% 96%, 42% 100%, 19% 96%, 0 100%)",
-    paddingBlock: { base: 7, md: 9 },
+    paddingBlock: { base: "7", md: "[2.25rem]" },
     position: "relative",
     _dark: {
       backgroundImage:
@@ -256,13 +256,13 @@
     alignItems: { base: "start", sm: "center" },
     display: "flex",
     flexDirection: { base: "column", sm: "row" },
-    gap: { base: 3, sm: 5 },
+    gap: { base: "3", sm: "5" },
     justifyContent: "space-between",
     marginInline: "auto",
     maxInlineSize: "6xl",
-    minBlockSize: { sm: 20 },
-    paddingBlockStart: 4,
-    paddingInline: { base: 5, md: 6 },
+    minBlockSize: { sm: "20" },
+    paddingBlockStart: "4",
+    paddingInline: { base: "5", md: "[1.5rem]" },
   });
 
   const footerBrandClass = hstack({
@@ -270,25 +270,25 @@
     fontFamily: "sansserif",
     fontSize: "md",
     fontWeight: "black",
-    gap: 2.5,
+    gap: "2.5",
   });
 
   const footerLogoClass = css({
-    height: 8,
+    height: "8",
     objectFit: "contain",
-    width: 8,
+    width: "8",
   });
 
   const footerTagClass = css({
     color: "textMuted",
     fontFamily: "handwriting",
     fontSize: "sm",
-    margin: 0,
+    margin: "0",
   });
 
   const footerLinksClass = hstack({
     flexWrap: "wrap",
-    gap: { base: 3, md: 5 },
+    gap: { base: "3", md: "5" },
   });
 </script>
 

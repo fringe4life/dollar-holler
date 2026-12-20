@@ -63,10 +63,11 @@
       zIndex: 1000,
       color: { base: "mutedAction", _hover: "foreground" },
       position: "fixed",
-      insetInlineStart: 7,
-      insetBlockStart: 5,
+      insetInlineStart: "7",
+      insetBlockStart: "5",
       transitionProperty: "colors",
-      transitionDuration: "normal",
+      transitionDuration: "tick",
+      transitionTimingFunction: "arrive",
       maxInlineSize: "full",
       _print: { display: "none" },
     })
@@ -81,12 +82,12 @@
   class={css({
     backgroundColor: { base: "background", _print: "transparent" },
     overflowY: "clip",
-    paddingBlockStart: { base: 16, lg: 12 },
-    paddingBlockEnd: { lg: 32 },
+    paddingBlockStart: { base: "16", lg: "12" },
+    paddingBlockEnd: { lg: "32" },
     blockSize: "full",
     inlineSize: "full",
-    minBlockSize: "100dvh",
-    paddingY: { _print: 0 },
+    minBlockSize: "[100dvh]",
+    paddingY: { _print: "0" },
   })}
 >
   <main
@@ -94,18 +95,19 @@
       css({
         marginInline: "auto",
         maxInlineSize: "5xl",
-        minBlockSize: "100dvh",
+        minBlockSize: "[100dvh]",
         // Keep the visually offset invoice surface inside the scrollable flow.
-        paddingBlockEnd: { base: 36, _print: 0 },
-        translate: "0 0",
+        paddingBlockEnd: { base: "[9rem]", _print: "0" },
+        translate: "[0 0]",
         transitionProperty: "translate",
-        transitionDuration: "normal",
-        _starting: { translate: "0 var(--slide-distance)" },
+        transitionDuration: "quick",
+        transitionTimingFunction: "glide",
+        _starting: { translate: "[0 var(--slide-distance)]" },
       }),
       isExiting &&
         css({
           animationName: "slide-down",
-          animationDuration: "normal",
+          animationDuration: "quick",
           animationFillMode: "forwards",
         })
     )}

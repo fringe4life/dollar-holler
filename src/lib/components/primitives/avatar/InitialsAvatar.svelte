@@ -43,27 +43,27 @@
     flexShrink: 0,
     justifyContent: "center",
     lineHeight: "none",
-    textShadow: "0 1px 1px rgb(0 0 0 / 0.28)",
+    textShadow: "[0 1px 1px rgb(0 0 0 / 0.28)]",
     textTransform: "uppercase",
   });
 
   const avatarBySize = {
     sm: css({
-      blockSize: 6,
+      blockSize: "6",
       boxShadow:
-        "inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -1px 1px rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16)",
+        "[inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -1px 1px rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16)]",
       fontSize: "xs",
       fontWeight: "bold",
-      inlineSize: 6,
+      inlineSize: "[1.5rem]",
     }),
     md: css({
-      blockSize: 10,
+      blockSize: "10",
       // Deeper rim + a longer shadow, so the extra 16px reads as thickness.
       boxShadow:
-        "inset 0 0 0 1.5px rgb(255 255 255 / 0.32), inset 0 -3px 6px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.18), 0 5px 12px -5px rgb(0 0 0 / 0.45)",
+        "[inset 0 0 0 1.5px rgb(255 255 255 / 0.32), inset 0 -3px 6px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.18), 0 5px 12px -5px rgb(0 0 0 / 0.45)]",
       fontSize: "md",
       fontWeight: "black",
-      inlineSize: 10,
+      inlineSize: "10",
       letterSpacing: "tight",
     }),
   } as const satisfies Record<InitialsAvatarSize, string>;
@@ -77,7 +77,7 @@
     css({ backgroundColor: "avatarPrimary" }),
     css({ backgroundColor: "avatarSecondary" }),
     css({ backgroundColor: "avatarTertiary" }),
-    css({ backgroundColor: "avatarAccent" }),
+    css({ backgroundColor: "avatarPrimary" }),
   ];
 
   const HASH_PRIME = 31;

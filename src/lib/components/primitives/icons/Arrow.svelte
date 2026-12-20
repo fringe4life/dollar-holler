@@ -21,46 +21,46 @@
   const barbBase = {
     transformBox: "view-box",
     transformOrigin: `${TIP.x}px ${TIP.y}px`,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "rotate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _motionReduce: { transitionDuration: "instant" },
   } as const;
 
   /* Positive rotation is clockwise, so the upper barb closes downward. */
   const upperBarb = css({
     ...barbBase,
-    _focusVisible: { rotate: "15deg" },
-    _groupFocusVisible: { rotate: "15deg" },
-    _groupHoverEnabled: { rotate: "15deg" },
-    _hover: { rotate: "15deg" },
-    ".group:active:not(:disabled) &": { rotate: "20deg" },
+    _focusVisible: { rotate: "[15deg]" },
+    _groupFocusVisible: { rotate: "[15deg]" },
+    _groupHoverEnabled: { rotate: "[15deg]" },
+    _hover: { rotate: "[15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[20deg]" },
   });
 
   const lowerBarb = css({
     ...barbBase,
-    _focusVisible: { rotate: "-15deg" },
-    _groupFocusVisible: { rotate: "-15deg" },
-    _groupHoverEnabled: { rotate: "-15deg" },
-    _hover: { rotate: "-15deg" },
-    ".group:active:not(:disabled) &": { rotate: "-20deg" },
+    _focusVisible: { rotate: "[-15deg]" },
+    _groupFocusVisible: { rotate: "[-15deg]" },
+    _groupHoverEnabled: { rotate: "[-15deg]" },
+    _hover: { rotate: "[-15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[-20deg]" },
   });
 
   /* Grows out of the tip rather than fading in from the middle. */
   const shaftClass = css({
     opacity: 0,
-    scale: "0.42 1",
+    scale: "[0.42 1]",
     transformBox: "view-box",
     transformOrigin: `${TIP.x}px ${TIP.y}px`,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "opacity, scale",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { opacity: 1, scale: "1 1" },
-    _groupFocusVisible: { opacity: 1, scale: "1 1" },
-    _groupHoverEnabled: { opacity: 1, scale: "1 1" },
-    _hover: { opacity: 1, scale: "1 1" },
-    ".group:active:not(:disabled) &": { opacity: 1, scale: "1 1" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _focusVisible: { opacity: 1, scale: "[1 1]" },
+    _groupFocusVisible: { opacity: 1, scale: "[1 1]" },
+    _groupHoverEnabled: { opacity: 1, scale: "[1 1]" },
+    _hover: { opacity: 1, scale: "[1 1]" },
+    ".group:active:not(:disabled) &": { opacity: 1, scale: "[1 1]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 </script>
 

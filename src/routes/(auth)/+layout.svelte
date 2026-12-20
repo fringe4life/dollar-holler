@@ -19,8 +19,8 @@
     backgroundSize: "cover",
     backgroundPosition: "center",
     inlineSize: "full",
-    minBlockSize: "100dvh",
-    backgroundImage: { base: "none", md: "var(--bg-image)" },
+    minBlockSize: "[100dvh]",
+    backgroundImage: { base: "none", md: "[var(--bg-image)]" },
   })}
   style:--bg-image={`url(${asset("images/bg-auth.svg")})`}
 >
@@ -28,9 +28,9 @@
     class={grid({
       columns: 12,
       placeContent: "center",
-      paddingInline: { base: 4, xl: 0 },
-      minBlockSize: "100dvh",
-      gap: { base: 0, md: 5 },
+      paddingInline: { base: "4", xl: "0" },
+      minBlockSize: "[100dvh]",
+      gap: { base: "0", md: "5" },
       gridAutoRows: { base: "min", md: "fr" },
       gridTemplateAreas: {
         base: '"logo logo logo logo logo logo logo logo logo logo logo logo" "form form form form form form form form form form form form"',
@@ -43,7 +43,7 @@
     <div
       class={gridItem({
         gridArea: "logo",
-        paddingBlockStart: 8,
+        paddingBlockStart: "8",
         marginBlock: { md: "auto" },
       })}
     >

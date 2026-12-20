@@ -31,16 +31,16 @@
     inlineSize: "fit-content",
     justifyContent: "center",
     lineHeight: "tight",
-    minBlockSize: 5,
-    paddingBlock: 0.5,
+    minBlockSize: "5",
+    paddingBlock: "0.5",
     textAlign: "center",
     textTransform: "capitalize",
     whiteSpace: "nowrap",
   });
 
   const badgeBySize = {
-    default: css({ paddingBlock: 1, paddingInline: 3 }),
-    small: css({ paddingBlock: 0.5, paddingInline: 2 }),
+    default: css({ paddingBlock: "1", paddingInline: "3" }),
+    small: css({ paddingBlock: "0.5", paddingInline: "2" }),
   } as const satisfies Record<BadgeSize, string>;
 
   const badgeByVariant = {
@@ -61,17 +61,17 @@
     late: css({
       backgroundColor: "statusLate",
       borderColor: "statusLate",
-      color: "statusLateForeground",
+      color: "statusForeground",
     }),
     paid: css({
       backgroundColor: "statusPaid",
       borderColor: "statusPaid",
-      color: "statusPaidForeground",
+      color: "statusForeground",
     }),
     sent: css({
       backgroundColor: "statusSent",
       borderColor: "statusSent",
-      color: "statusSentForeground",
+      color: "statusForeground",
     }),
   } as const satisfies Record<BadgeVariant, string>;
 

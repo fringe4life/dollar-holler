@@ -40,7 +40,7 @@ Facts from the tree + `fallow agent status` (fallow 3.22.0):
 - `AGENTS.md` is Ultracite, **no fallow task-map block**. Do not let the installer append one.
 - `.cursor/mcp.json` is tracked. Fallow, Panda, and ESLint MCP use local `node` + `args` bins. svelte-devtools stays remote.
 - Cursor hooks: Ultracite-style `afterFileEdit` (`bun run fix`) + Fallow `beforeShellExecution` + Fallow `stop`.
-- Human git: Husky → lint-staged (ESLint / Prettier / Stylelint / `svelte-check`). No fallow on staged files.
+- Human git: Husky → lint-staged (ESLint / Prettier / Stylelint / `svelte-check` / `check:css-pipeline`). No fallow on staged files.
 - CI: `.github/workflows/fallow.yml` runs `bun run fallow:boundary-violations` with `VARLOCK_ENV=test`.
 
 `fallow agent install --harness cursor --dry-run` plan (not run unattended):

@@ -13,6 +13,7 @@
     listClients,
     updateClientStatus,
   } from "#features/clients/clients.remote.ts";
+  import { clientTable } from "#features/clients/styles.ts";
   import type {
     ClientListResponse,
     ClientSelect,
@@ -89,7 +90,7 @@
 
 <svelte:boundary>
   {#snippet pending()}
-    <PaginatedListSkeleton>
+    <PaginatedListSkeleton rowGridClass={clientTable}>
       {#snippet skeleton()}
         <ClientRowSkeleton />
       {/snippet}
@@ -107,6 +108,7 @@
   <PaginatedList
     items={list.items}
     paginationMetadata={list.paginationMetadata}
+    rowGridClass={clientTable}
   >
     {#snippet row(client)}
       <ClientRow

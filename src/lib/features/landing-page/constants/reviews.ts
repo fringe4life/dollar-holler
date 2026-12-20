@@ -6,14 +6,14 @@ export const reviews = [
     quote:
       "I can put an invoice together without losing track of all the little details.",
     role: "independent designer",
-    rotate: css({ rotate: "-1deg" }),
-    surface: css({ backgroundColor: "landingQuotePaper" }),
+    rotate: css({ rotate: "[-1deg]" }),
+    surface: css({ backgroundColor: "surface" }),
   },
   {
     name: "Jordan",
     quote: "It’s nice having my client notes and invoices in one place.",
     role: "freelance illustrator",
-    rotate: css({ rotate: "1deg" }),
+    rotate: css({ rotate: "[1deg]" }),
     surface: css({ backgroundColor: "warning" }),
   },
 ] as const;

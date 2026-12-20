@@ -6,6 +6,7 @@
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
   import { BRAND_NAME } from "#lib/brand.ts";
+  import PendingSwap from "#lib/components/primitives/PendingSwap.svelte";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
   import { logout } from "#features/auth/auth.remote.ts";
@@ -23,6 +24,9 @@
     { href: resolve("settings"), title: "Settings" },
   ];
   const path = $derived(page.url.pathname);
+  // Sign-out is the one remote call the drawer has to sit through, so it owns a
+  // visible pending state: the label is swapped for the spinner in place.
+  const logoutPending = $derived(logout.pending > 0);
 
   let navElement: HTMLElement | undefined;
 
@@ -70,53 +74,54 @@
   };
 
   const navLayer = css({
-    blockSize: "100dvh",
+    blockSize: "[100dvh]",
     display: { base: "none", md: "flex" },
     inlineSize: "full",
-    inset: 0,
+    inset: "0",
     isolation: "isolate",
-    margin: 0,
+    margin: "0",
     maxBlockSize: "none",
     maxInlineSize: "none",
-    padding: 0,
+    padding: "0",
     position: { base: "fixed", md: "sticky" },
     transitionBehavior: "allow-discrete",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
     transitionProperty: "display, overlay",
     zIndex: 9999,
 
     _open: { display: "flex" },
     "&:popover-open > div": {
-      translate: { base: "0 0", md: "0 0" },
+      translate: { base: "[0 0]", md: "[0 0]" },
       _starting: {
-        translate: { base: "-100% 0", md: "0 0" },
+        translate: { base: "[-100% 0]", md: "[0 0]" },
       },
     },
     "&:not(:popover-open) > button > span": {
-      rotate: "0deg",
-      _after: { rotate: "0deg", translate: "0 5px" },
-      _before: { opacity: 1, translate: "0 -10px" },
+      rotate: "[0deg]",
+      _after: { rotate: "[0deg]", translate: "[0 5px]" },
+      _before: { opacity: 1, translate: "[0 -10px]" },
     },
   });
 
   const navDrawer = css({
     alignItems: "center",
     backgroundColor: "navigationSurface",
-    blockSize: "100dvh",
+    blockSize: "[100dvh]",
     color: "navigationForeground",
     display: "flex",
     flexDirection: "column",
     inlineSize: "full",
-    inset: 0,
-    minBlockSize: 0,
+    inset: "0",
+    minBlockSize: "0",
     overflowY: "auto",
     overscrollBehavior: "contain",
     scrollbar: "hidden",
     position: "absolute",
     textAlign: "center",
-    translate: { base: "-100% 0", md: "0 0" },
-    transitionDuration: "normal",
+    translate: { base: "[-100% 0]", md: "[0 0]" },
+    transitionDuration: "quick",
     transitionProperty: "translate",
+    transitionTimingFunction: "glide",
     zIndex: 0,
   });
 </script>
@@ -145,7 +150,7 @@
       state="close"
     />
     <div class={navDrawer}>
-      <div class={css({ marginBlock: 10, marginBlockEnd: 24 })}>
+      <div class={css({ marginBlock: "10", marginBlockEnd: "[24]" })}>
         <a data-sveltekit-reload href={resolve("/")}>
           <img
             alt={`${BRAND_NAME} logo`}
@@ -174,21 +179,22 @@
             data-sveltekit-replacestate
           >
             <button
+              aria-busy={logoutPending || undefined}
               class={navItemControlClass}
-              disabled={logout.pending > 0}
+              disabled={logoutPending}
               type="submit"
             >
-              Logout
+              <PendingSwap pending={logoutPending}>Logout</PendingSwap>
             </button>
           </form>
         </li>
       </ul>
       <div
         class={css({
-          inlineSize: "calc(100% - 3rem)",
+          inlineSize: "[calc(100% - 3rem)]",
           marginBlockStart: "auto",
-          maxInlineSize: 72,
-          paddingBlockEnd: 8,
+          maxInlineSize: "72",
+          paddingBlockEnd: "8",
         })}
       >
         <ThemeControl />

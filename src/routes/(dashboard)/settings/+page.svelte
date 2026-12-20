@@ -43,14 +43,14 @@
   <h2
     class={css({
       color: "foreground",
-      marginBlockEnd: 1,
+      marginBlockEnd: "1",
       fontSize: "3xl",
       fontWeight: "black",
     })}
   >
     Invoice Details
   </h2>
-  <p class={css({ marginBlockEnd: 8 })}>
+  <p class={css({ marginBlockEnd: "8" })}>
     This information gets included on each invoice.
   </p>
 
@@ -59,7 +59,7 @@
       class={grid({
         alignItems: "start",
         columns: 6,
-        columnGap: 5,
+        columnGap: "5",
         gridTemplateAreas: {
           base: '"name name name name name name" "invoiceEmail invoiceEmail invoiceEmail invoiceEmail invoiceEmail invoiceEmail" "address address address address address address" "city city city city city city" "state state state state state state" "zip zip zip zip zip zip"',
           md: '"name name name invoiceEmail invoiceEmail invoiceEmail" "address address address address address address" "city city state state zip zip"',

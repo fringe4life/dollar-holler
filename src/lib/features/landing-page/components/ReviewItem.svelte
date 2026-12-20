@@ -10,17 +10,18 @@
   let { review }: Props = $props();
 
   const reviewRevealClass = css({
-    borderRadius: "26px 9px 24px 9px",
+    borderRadius: "[26px 9px 24px 9px]",
     boxShadow: "lg",
     display: "flex",
     flexDirection: "column",
     inlineSize: "full",
     justifyContent: "space-between",
-    minBlockSize: { base: 48, md: 56 },
-    padding: { base: 5, md: 7 },
-    transitionDuration: "normal",
+    minBlockSize: { base: "[12rem]", md: "[14rem]" },
+    padding: { base: "5", md: "7" },
+    transitionDuration: "quick",
     transitionProperty: "translate, rotate",
-    _hover: { translate: "0 -2px" },
+    transitionTimingFunction: "glide",
+    _hover: { translate: "[0 -2px]" },
     _supportsViewTimeline: {
       "--rotate-distance": {
         _even: "-1deg",
@@ -31,33 +32,35 @@
         _odd: "calc(var(--spacing-6) * -1)",
       },
       animationFillMode: "both",
-      animationName: "fade-in, slide-in, rotate-reveal",
+      animationName: "[fade-in, slide-in, rotate-reveal]",
       animationRange:
         "entry 0% entry 100%, entry 0% entry 100%, entry 0% entry 100%",
       animationTimeline: "view(block), view(block), view(block)",
-      animationTimingFunction: "glide",
+      // A scroll-driven reveal reports progress, it does not perform a gesture:
+      // the curve is linear, so the reveal is exactly where the scroll is.
+      animationTimingFunction: "linear",
     },
     _motionReduce: {
-      animation: "none",
-      transitionDuration: "0.01ms",
+      animation: "[none]",
+      transitionDuration: "instant",
     },
   });
 
   const quoteClass = css({
-    color: "landingQuoteText",
+    color: "foreground",
     fontFamily: "sansserif",
     fontSize: { base: "xl", md: "2xl" },
     fontWeight: "bold",
     letterSpacing: "tight",
     lineHeight: "snug",
-    margin: 0,
+    margin: "0",
   });
 
   const bylineClass = css({
-    color: "landingQuoteMuted",
+    color: "textMuted",
     fontSize: "sm",
     fontWeight: "bold",
-    marginBlockStart: 5,
+    marginBlockStart: "5",
   });
 </script>
 

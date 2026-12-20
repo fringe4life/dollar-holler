@@ -1,6 +1,5 @@
 <script lang="ts">
-  import Loader from "#lib/components/primitives/Loader.svelte";
-  import { css } from "#styled-system/css/css.js";
+  import PendingSwap from "#lib/components/primitives/PendingSwap.svelte";
   import Button, { type ButtonProps } from "./button.svelte";
 
   type Props = ButtonProps & {
@@ -22,24 +21,7 @@
   {type}
   {...rest}
 >
-  <span
-    class={css({
-      display: "inline-grid",
-      placeItems: "center",
-    })}
-  >
-    <span
-      class={css({
-        gridArea: "1 / 1",
-        visibility: pending ? "hidden" : "visible",
-      })}
-    >
-      {@render children?.()}
-    </span>
-    {#if pending}
-      <span aria-hidden="true" class={css({ gridArea: "1 / 1" })}>
-        <Loader />
-      </span>
-    {/if}
-  </span>
+  <PendingSwap {pending}>
+    {@render children?.()}
+  </PendingSwap>
 </Button>

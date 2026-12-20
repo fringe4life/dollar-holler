@@ -7,7 +7,7 @@
 <div
   aria-label="Loading pagination controls"
   aria-live="polite"
-  class={between({ marginBlockEnd: 6, gap: 4 })}
+  class={between({ marginBlockEnd: "[1.5rem]", gap: "4" })}
   role="status"
 >
   <PaginationLimitSkeleton />

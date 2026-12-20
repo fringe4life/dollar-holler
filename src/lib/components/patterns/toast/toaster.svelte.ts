@@ -6,8 +6,30 @@ import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
 const TOAST_MAX = 3;
 const TOAST_DURATION_MS = 3_000;
-/** Fallback if `transitionend` does not fire (prefers-reduced-motion, etc.). */
-const TOAST_EXIT_MS = 250;
+/** Slack on top of the CSS exit duration, for a `transitionend` that is late. */
+const TOAST_EXIT_MARGIN_MS = 50;
+/** Used when the element reports no transition (reduced motion, unmounted style). */
+const TOAST_EXIT_FALLBACK_MS = 250;
+
+/**
+ * The exit duration is read off the element rather than restated here: the
+ * toast's CSS exit is a duration token, and a second number in JS would drift
+ * from it silently the first time the token changes. Under reduced motion the
+ * element reports no transition, so the fallback is the thing that unmounts it.
+ */
+const exitDurationMs = (element: HTMLElement): number => {
+  const declared = getComputedStyle(element).transitionDuration;
+  const longest = declared.split(",").reduce((max, part) => {
+    const value = part.trim();
+    const duration = Number.parseFloat(value);
+    if (!Number.isFinite(duration)) {
+      return max;
+    }
+    return Math.max(max, value.endsWith("ms") ? duration : duration * 1000);
+  }, 0);
+
+  return longest > 0 ? longest + TOAST_EXIT_MARGIN_MS : TOAST_EXIT_FALLBACK_MS;
+};
 
 export type ToastType = "success" | "error" | "warning" | "info";
 
@@ -120,7 +142,7 @@ class Toaster {
           }
           unmount();
         });
-        exitTimeout = setTimeout(unmount, TOAST_EXIT_MS);
+        exitTimeout = setTimeout(unmount, exitDurationMs(element));
       });
 
       return () => {

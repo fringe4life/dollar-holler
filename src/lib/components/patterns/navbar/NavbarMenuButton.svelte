@@ -28,13 +28,13 @@
    * @see https://github.com/fringe4life/dollar-holler/issues/109 — tracking
    */
   const navbarButtonBase = css({
-    blockSize: 12,
+    blockSize: "12",
     cursor: "pointer",
     display: { md: "none" },
-    insetBlockStart: 6,
-    insetInlineEnd: 6,
-    padding: 2,
-    transitionDuration: "normal",
+    insetBlockStart: "[1.5rem]",
+    insetInlineEnd: "[1.5rem]",
+    padding: "2",
+    transitionDuration: "tick",
     transitionProperty: "colors",
     zIndex: 10_000,
   });
@@ -42,13 +42,17 @@
   const navbarIconBase = css({
     "&::after,&::before,&": {
       backgroundColor: "currentColor",
-      blockSize: "5px",
-      borderRadius: "3px",
+      blockSize: "[5px]",
+      borderRadius: "[3px]",
       content: "''",
       display: "block",
-      inlineSize: "32px",
-      transitionDuration: "normal",
-      transitionProperty: ["rotate", "translate", "opacity"],
+      inlineSize: "[32px]",
+      transitionDuration: "quick",
+      // Comma-separated, not an array: Panda reads an array as one value per
+      // breakpoint, so `["rotate", "translate", "opacity"]` emitted a single
+      // property at each tier instead of all three at every width.
+      transitionProperty: "rotate, translate, opacity",
+      transitionTimingFunction: "glide",
     },
   });
 
@@ -65,18 +69,18 @@
 
   const navbarIconByState = {
     close: css({
-      rotate: "45deg",
-      _after: { rotate: "-90deg", translate: "0 -3px" },
-      _before: { opacity: 0, translate: "0 -10px" },
+      rotate: "[45deg]",
+      _after: { rotate: "[-90deg]", translate: "[0 -3px]" },
+      _before: { opacity: 0, translate: "[0 -10px]" },
       _starting: {
-        _after: { rotate: "0deg", translate: "0 5px" },
+        _after: { rotate: "[0deg]", translate: "[0 5px]" },
         _before: { opacity: 1 },
-        rotate: "0deg",
+        rotate: "[0deg]",
       },
     }),
     open: css({
-      _after: { translate: "0 5px" },
-      _before: { translate: "0 -10px" },
+      _after: { translate: "[0 5px]" },
+      _before: { translate: "[0 -10px]" },
     }),
   } as const satisfies Record<NavbarMenuButtonState, string>;
 

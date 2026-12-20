@@ -15,13 +15,10 @@ export const conditions = defineConditions({
     // the specificity of a plain group hover, so press states still win.
     groupHoverEnabled: ":where(.group):hover:not(:disabled) &",
     hoverNone: "@media (hover: none)",
-    notSupportsLinear:
-      "@supports not (animation-timing-function: linear(0, 1))",
     notSupportsScroll: "@supports not (animation-timeline: scroll())",
     ariaInvalid: "&[aria-invalid='true']",
     peerNotExpanded: "&[aria-expanded='false'] ~ *",
     supportsBaseSelect: "@supports (appearance: base-select)",
-    supportsLinear: "@supports (animation-timing-function: linear(0, 1))",
     supportsScroll: "@supports (animation-timeline: scroll())",
     supportsViewTimeline: "@supports (animation-timeline: view())",
   },

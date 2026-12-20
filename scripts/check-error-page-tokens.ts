@@ -20,8 +20,8 @@
  * button ink and other tints belong on annotated custom properties so they
  * cannot drift independently of the theme.
  *
- * Token names resolve against `theme/tokens.ts` first (camelCase: `daisyBush`)
- * and then `@pandacss/preset-panda` (dotted: `gray.950`). Base tokens are used
+ * Token names resolve against `theme/tokens.ts` (camelCase `daisyBush`, or
+ * dotted for a nested ramp: `gray.950`). Base tokens are used
  * rather than semantic ones because the page pairs them itself — the desk is
  * `gallery` in light and `gray.950` in dark, which no single semantic token
  * expresses.
@@ -36,7 +36,6 @@
  * @see https://svelte.dev/docs/kit/project-structure — `error.html` placeholders
  */
 import { readFile } from "node:fs/promises";
-import presetPanda from "@pandacss/preset-panda";
 import { tokens } from "../theme/tokens.ts";
 
 const PAGE = "src/error.html";
@@ -210,22 +209,13 @@ const parseValue = (raw: string): ParsedValue | null => {
 
 const baseColors = tokens.colors as unknown as Record<
   string,
-  TokenEntry | undefined
+  TokenEntry | Record<string, TokenEntry> | undefined
 >;
-
-const presetColors =
-  (
-    presetPanda as unknown as {
-      theme?: {
-        tokens?: { colors?: Record<string, Record<string, TokenEntry>> };
-      };
-    }
-  ).theme?.tokens?.colors ?? {};
 
 const resolveToken = (name: string): string | null => {
   const direct = baseColors[name];
-  if (direct) {
-    return direct.value;
+  if (direct && typeof direct === "object" && "value" in direct) {
+    return (direct as TokenEntry).value;
   }
 
   const separator = name.indexOf(".");
@@ -235,7 +225,11 @@ const resolveToken = (name: string): string | null => {
 
   const group = name.slice(0, separator);
   const key = name.slice(separator + 1);
-  return presetColors[group]?.[key]?.value ?? null;
+  const ramp = baseColors[group];
+  if (!ramp || typeof ramp !== "object") {
+    return null;
+  }
+  return (ramp as Record<string, TokenEntry | undefined>)[key]?.value ?? null;
 };
 
 const close = (left: number, right: number, tolerance: number): boolean =>
@@ -380,7 +374,7 @@ const checkAnnotatedHalf = (
 ): string | null => {
   const tokenValue = resolveToken(entry.name);
   if (!tokenValue) {
-    return `${declaration.name}: unknown token "${entry.name}" — not in theme/tokens.ts or the Panda preset`;
+    return `${declaration.name}: unknown token "${entry.name}" — not in theme/tokens.ts`;
   }
 
   const expected = parseOklch(tokenValue);

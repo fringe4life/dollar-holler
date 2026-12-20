@@ -2,33 +2,42 @@ import { css } from "#styled-system/css/css.js";
 import { cx } from "#styled-system/css/cx.js";
 import { grid } from "#styled-system/patterns/index.js";
 
+/**
+ * The client list's columns, and the row that sits in them. Same shape as the
+ * invoice list: the columns are declared once in `clientTable`, which
+ * `PaginatedList` puts on the rows grid, and every row is a `subgrid` item of
+ * it. See `#features/invoices/styles.ts` and
+ * `docs/adr/0003-list-rows-as-subgrid-items.md`.
+ */
 const clientColumns = {
   base: "minmax(0, 1fr) max-content",
   "@item-row/xl":
     "max-content minmax(0, 1.15fr) minmax(8rem, 0.9fr) minmax(8rem, 0.9fr)",
 } as const;
 
+/** The list's columns. Applied to the rows grid, never to a single row. */
 export const clientTable = grid({
-  columnGap: { base: 3, "@item-row/xl": 4 },
+  columnGap: { base: "3", "@item-row/xl": "4" },
   gridTemplateColumns: clientColumns,
   inlineSize: "full",
-  minInlineSize: 0,
-  paddingInline: { base: 3, "@item-row/xl": 4 },
+  minInlineSize: "0",
 });
 
+/** One row: adopts the list's columns; areas, rhythm and the card's inset. */
 export const clientRow = grid({
   alignItems: "center",
-  columnGap: { base: 3, "@item-row/xl": 4 },
+  gridColumn: "1 / -1",
   gridTemplateAreas: {
     base: '"clientName status" "received balance" "swipeHint swipeHint" "actions actions"',
     "@item-row/xl":
       '"status clientName received balance" "actions actions actions actions"',
   },
-  gridTemplateColumns: clientColumns,
+  gridTemplateColumns: "subgrid",
   inlineSize: "full",
-  minInlineSize: 0,
-  paddingBlock: { base: 3, "@item-row/md": 3.5, "@item-row/xl": 3 },
-  rowGap: { base: 2, "@item-row/md": 2.5, "@item-row/xl": 2 },
+  minInlineSize: "0",
+  paddingBlock: { base: "3", "@item-row/md": "3.5", "@item-row/xl": "3" },
+  paddingInline: { base: "3", "@item-row/xl": "4" },
+  rowGap: { base: "2", "@item-row/md": "2.5", "@item-row/xl": "2" },
 });
 
 export const clientName = grid({
@@ -38,7 +47,7 @@ export const clientName = grid({
   gridArea: "clientName",
   letterSpacing: "tight",
   lineHeight: "tight",
-  minInlineSize: 0,
+  minInlineSize: "0",
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
@@ -52,12 +61,12 @@ export const clientStatus = grid({
 
 export const clientReceived = grid({
   alignItems: "baseline",
-  columnGap: 1.5,
+  columnGap: "1.5",
   display: "flex",
   fontSize: { base: "sm", "@item-row/md": "lg", "@item-row/xl": "md" },
   fontWeight: "bold",
   gridArea: "received",
-  minInlineSize: 0,
+  minInlineSize: "0",
   whiteSpace: "nowrap",
   // Label only — amount is a second span (money() CVA, #210).
   "& > span:first-child": {
@@ -71,14 +80,14 @@ export const clientReceived = grid({
 
 export const clientBalance = grid({
   alignItems: "baseline",
-  columnGap: 1.5,
+  columnGap: "1.5",
   color: "destructive",
   display: "flex",
   fontSize: { base: "sm", "@item-row/md": "lg", "@item-row/xl": "md" },
   fontWeight: "bold",
   gridArea: "balance",
   justifyContent: "end",
-  minInlineSize: 0,
+  minInlineSize: "0",
   whiteSpace: "nowrap",
   "& > span:first-child": {
     color: "textMuted",
@@ -102,8 +111,8 @@ export const clientSwipeHint = grid({
   gridArea: "swipeHint",
   justifyContent: "space-between",
   letterSpacing: "wider",
-  minInlineSize: 0,
-  paddingBlockStart: 1.5,
+  minInlineSize: "0",
+  paddingBlockStart: "1.5",
   textTransform: "uppercase",
   "@item-row/md": { display: "none" },
 });
@@ -131,11 +140,11 @@ const clientStateSignalBase = css({
   _before: {
     clipPath: "polygon(0 0, 100% 0, 100% 100%)",
     content: '""',
-    height: 3,
-    insetBlockStart: 0,
-    insetInlineEnd: 0,
+    height: "3",
+    insetBlockStart: "0",
+    insetInlineEnd: "0",
     position: "absolute",
-    width: 3,
+    width: "3",
     zIndex: 1,
   },
 });

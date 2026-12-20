@@ -12,7 +12,11 @@ Canonical roles mapped in `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context glossary + ADRs. See `docs/agents/domain.md`.
+Glossary, ADRs, living ops pointers. See `docs/agents/domain.md`.
+
+### Fallow in Cursor
+
+MCP stdio (`node` bins), no installer. See `docs/agents/fallow-cursor.md`.
 
 ### Repo conventions
 

@@ -64,7 +64,7 @@
   {#snippet footer()}
     <p
       class={css({
-        marginBlockStart: 4,
+        marginBlockStart: "4",
         textAlign: "center",
         fontSize: "sm",
         color: "authForeground",

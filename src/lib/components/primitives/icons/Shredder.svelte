@@ -16,14 +16,14 @@
     opacity: 0.5,
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "opacity, translate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _groupFocusVisible: { translate: "0 2px" },
-    _groupHoverEnabled: { translate: "0 2px" },
-    _hover: { translate: "0 2px" },
-    _groupActive: { opacity: 0.26, translate: "0 4.4px" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _groupFocusVisible: { translate: "[0 2px]" },
+    _groupHoverEnabled: { translate: "[0 2px]" },
+    _hover: { translate: "[0 2px]" },
+    _groupActive: { opacity: 0.26, translate: "[0 4.4px]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const bodyClass = css({ fill: "destructive" });
@@ -34,18 +34,15 @@
     opacity: 0.62,
     transformBox: "fill-box",
     transformOrigin: "top",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
-    },
-    scale: "1 0.55",
-    _groupFocusVisible: { scale: "1 0.9" },
-    _groupHoverEnabled: { scale: "1 0.9" },
-    _hover: { scale: "1 0.9" },
-    _groupActive: { scale: "1 1.15" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "squish",
+    scale: "[1 0.55]",
+    _groupFocusVisible: { scale: "[1 0.9]" },
+    _groupHoverEnabled: { scale: "[1 0.9]" },
+    _hover: { scale: "[1 0.9]" },
+    _groupActive: { scale: "[1 1.15]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 </script>
 

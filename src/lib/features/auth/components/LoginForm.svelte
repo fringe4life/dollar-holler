@@ -39,7 +39,7 @@
         </Label>
         <a
           class={css({
-            color: "authLink",
+            color: "authForeground",
             fontSize: "sm",
             textDecoration: { base: "underline", _hover: "none" },
           })}
@@ -63,7 +63,7 @@
   {#snippet footer()}
     <p
       class={css({
-        marginBlockStart: 4,
+        marginBlockStart: "4",
         textAlign: "center",
         fontSize: "sm",
         color: "authForeground",

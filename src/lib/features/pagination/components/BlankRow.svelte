@@ -5,11 +5,11 @@
 
 <div
   class={css({
-    backgroundColor: "skeletonSubtle/40",
-    blockSize: 20,
+    backgroundColor: "skeleton/40",
+    blockSize: "20",
     borderRadius: "xl",
     cornerShape: CORNER_SHAPE,
     inlineSize: "full",
-    marginBlockEnd: 3,
+    marginBlockEnd: "3",
   })}
 ></div>

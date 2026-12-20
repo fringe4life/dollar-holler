@@ -137,6 +137,67 @@
         --sans:
           "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
           sans-serif;
+
+        /*
+         * Motion, copied the same way: the four duration roles and the curves
+         * this page actually uses. `scripts/check-error-page-tokens.ts` checks
+         * both against theme/tokens.ts and theme/semantic-tokens.ts, so a curve
+         * retuned on the board cannot leave this page on the old one.
+         */
+        --duration-tick: 100ms;
+        --duration-quick: 160ms;
+        --duration-slow: 400ms;
+        --ease-arrive: linear(
+          0,
+          0.266 6.25%,
+          0.381 9.375%,
+          0.483 12.5%,
+          0.572 15.625%,
+          0.648 18.75%,
+          0.766 25%,
+          0.829 29.688%,
+          0.876 34.375%,
+          0.937 43.75%,
+          0.98 57.813%,
+          0.998 78.906%,
+          1 100%
+        );
+        --ease-squish: linear(
+          0,
+          0.393 8.5%,
+          0.697 17.4%,
+          0.918 26.8%,
+          0.999 31.7%,
+          1.061 36.8%,
+          1.099 41.3%,
+          1.124 46%,
+          1.137 51%,
+          1.138 56.3%,
+          1.115 66%,
+          1.025 88.8%,
+          1 100%
+        );
+        --ease-glide: linear(
+          0,
+          0.004 3.125%,
+          0.012 6.25%,
+          0.024 9.375%,
+          0.041 12.5%,
+          0.087 18.75%,
+          0.15 25%,
+          0.213 30.272%,
+          0.284 35.547%,
+          0.369 41.478%,
+          0.644 59.278%,
+          0.756 67.188%,
+          0.843 74.219%,
+          0.881 77.734%,
+          0.915 81.25%,
+          0.951 85.938%,
+          0.978 90.625%,
+          0.994 95.313%,
+          1 100%
+        );
       }
 
       :root[data-theme="light"] {
@@ -306,7 +367,7 @@
           transparent
         );
         text-underline-offset: 4px;
-        transition: color 180ms ease;
+        transition: color var(--duration-tick) var(--ease-arrive);
       }
 
       .quiet-link:hover {
@@ -334,9 +395,9 @@
         text-decoration: none;
         cursor: pointer;
         transition:
-          translate 260ms cubic-bezier(0.8, -0.4, 0.5, 1),
-          rotate 260ms cubic-bezier(0.8, -0.4, 0.5, 1),
-          box-shadow 200ms ease;
+          translate var(--duration-quick) var(--ease-squish),
+          rotate var(--duration-quick) var(--ease-squish),
+          box-shadow var(--duration-tick) var(--ease-arrive);
       }
 
       .btn-primary {
@@ -363,7 +424,7 @@
       .glyph-spin {
         transform-box: fill-box;
         transform-origin: center;
-        transition: rotate 420ms cubic-bezier(0.8, -0.4, 0.5, 1);
+        transition: rotate var(--duration-slow) var(--ease-glide);
       }
 
       .btn-primary:hover .glyph-spin {
@@ -429,7 +490,7 @@
         .btn,
         .glyph-spin,
         .quiet-link {
-          transition-duration: 0.01ms;
+          transition-duration: 0s;
         }
       }
     </style>

@@ -44,11 +44,11 @@
         class={flex({
           flexWrap: { base: "wrap", sm: "nowrap" },
           alignItems: "center",
-          gap: { base: 2, md: 5 },
+          gap: { base: "2", md: "5" },
         })}
       >
         <Select
-          class={css({ marginBlockEnd: { base: 2, sm: 0 } })}
+          class={css({ marginBlockEnd: { base: "2", sm: "0" } })}
           id="client"
           required={!isNewClient}
           aria-describedby={errorId}
@@ -101,11 +101,11 @@
         class={flex({
           flexWrap: { base: "wrap", sm: "nowrap" },
           alignItems: "end",
-          gap: { base: 2, md: 5 },
+          gap: { base: "2", md: "5" },
         })}
       >
         <Input
-          class={css({ marginBlockEnd: { base: 2, sm: 0 } })}
+          class={css({ marginBlockEnd: { base: "2", sm: "0" } })}
           id="newClient"
           required={isNewClient}
           type="text"

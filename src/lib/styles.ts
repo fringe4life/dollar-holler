@@ -48,24 +48,22 @@ type ButtonIconKind = "check" | "plus";
 const directionalArrowBase = css({
   fill: "none",
   flexShrink: 0,
-  paddingInline: 0,
-  transitionDuration: "normal",
+  paddingInline: "0",
+  transitionDuration: "quick",
   transitionProperty: "translate",
-  transitionTimingFunction: {
-    base: "anticipate",
-    _supportsLinear: "glide",
-  },
-  _groupDisabled: { translate: "0 0" },
+  // An arrow sliding into a new slot is a value changing position, not a press.
+  transitionTimingFunction: "glide",
+  _groupDisabled: { translate: "[0 0]" },
 });
 
 const directionalArrowByDirection = {
   backward: css({
-    _groupActive: { translate: "-0.25rem 0" },
-    _groupHoverEnabled: { translate: "-0.25rem 0" },
+    _groupActive: { translate: "[-0.25rem 0]" },
+    _groupHoverEnabled: { translate: "[-0.25rem 0]" },
   }),
   forward: css({
-    _groupActive: { translate: "0.25rem 0" },
-    _groupHoverEnabled: { translate: "0.25rem 0" },
+    _groupActive: { translate: "[0.25rem 0]" },
+    _groupHoverEnabled: { translate: "[0.25rem 0]" },
   }),
 } as const satisfies Record<ArrowDirection, string>;
 
@@ -73,34 +71,33 @@ export function directionalArrow({ direction }: { direction: ArrowDirection }) {
   return cx(directionalArrowBase, directionalArrowByDirection[direction]);
 }
 
-const iconRest = { rotate: "0deg", scale: "1" } as const;
+const iconRest = { rotate: "[0deg]", scale: "[1]" } as const;
 
 const buttonIconBase = css({
   display: "inline-block",
   flexShrink: 0,
   transformOrigin: "center",
-  transitionDuration: "normal",
+  transitionDuration: "quick",
   transitionProperty: "rotate, scale",
-  transitionTimingFunction: {
-    base: "anticipate",
-    _supportsLinear: "elastic",
-  },
+  // A glyph beat: the same overshoot as a press, kept to the icon and never
+  // applied to chrome.
+  transitionTimingFunction: "squish",
   _disabled: iconRest,
   _groupDisabled: iconRest,
 });
 
 const buttonIconByKind = {
   check: css({
-    _active: { rotate: "-4deg", scale: "0.9" },
-    _groupActive: { rotate: "-4deg", scale: "0.9" },
-    _groupHoverEnabled: { rotate: "4deg", scale: "1.1" },
-    _hover: { rotate: "4deg", scale: "1.1" },
+    _active: { rotate: "[-4deg]", scale: "[0.9]" },
+    _groupActive: { rotate: "[-4deg]", scale: "[0.9]" },
+    _groupHoverEnabled: { rotate: "[4deg]", scale: "[1.1]" },
+    _hover: { rotate: "[4deg]", scale: "[1.1]" },
   }),
   plus: css({
-    _active: { rotate: "90deg", scale: "0.9" },
-    _groupActive: { rotate: "90deg", scale: "0.9" },
-    _groupHoverEnabled: { rotate: "90deg", scale: "1.1" },
-    _hover: { rotate: "90deg", scale: "1.1" },
+    _active: { rotate: "[90deg]", scale: "[0.9]" },
+    _groupActive: { rotate: "[90deg]", scale: "[0.9]" },
+    _groupHoverEnabled: { rotate: "[90deg]", scale: "[1.1]" },
+    _hover: { rotate: "[90deg]", scale: "[1.1]" },
   }),
 } as const satisfies Record<ButtonIconKind, string>;
 
@@ -118,9 +115,9 @@ export const rowActionRail = css({
   display: "none",
   gridArea: "actions",
   justifyContent: "space-between",
-  minInlineSize: 0,
-  paddingBlock: 2,
-  paddingInline: { base: 3, "@item-row/xl": 4 },
+  minInlineSize: "0",
+  paddingBlock: "2",
+  paddingInline: { base: "3", "@item-row/xl": "4" },
   "@item-row/md": { display: "flex" },
 });
 
@@ -135,7 +132,7 @@ export const rowActionLabel = css({
 
 export const rowActionButtonGroup = flex({
   align: "center",
-  gap: 2,
+  gap: "2",
   justify: "end",
   wrap: "wrap",
 });
@@ -149,25 +146,26 @@ export const rowSwipeTrigger = css({
   display: "inline-flex",
   fontSize: "2xs",
   fontWeight: "bold",
-  gap: 1,
+  gap: "1",
   letterSpacing: "wider",
-  paddingBlock: 1,
-  paddingInline: 1,
+  paddingBlock: "1",
+  paddingInline: "1",
   textTransform: "uppercase",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
   transitionProperty: "background-color, color, translate",
+  transitionTimingFunction: "glide",
   _hover: {
     backgroundColor: "warning/20",
     color: "foreground",
-    translate: "2px 0",
+    translate: "[2px 0]",
   },
   _focusVisible: {
     outlineColor: "ring",
-    outlineOffset: 2,
+    outlineOffset: "2",
     outlineStyle: "solid",
     outlineWidth: 2,
   },
-  _active: { translate: "0 0" },
+  _active: { translate: "[0 0]" },
   _dark: {
     color: "mutedAction",
     _hover: {
@@ -197,14 +195,14 @@ export const rowActionButton = cx(
     flexShrink: 0,
     fontSize: { base: "2xs", "@item-row/md": "sm" },
     fontWeight: "bold",
-    gap: { base: 1, "@item-row/md": 1.5 },
+    gap: { base: "1", "@item-row/md": "1.5" },
     justifyContent: "center",
-    minBlockSize: { base: 12, "@item-row/md": 10 },
-    minInlineSize: { base: 12, "@item-row/md": 11 },
-    paddingBlock: { base: 1, "@item-row/md": 0 },
-    paddingInline: { base: 1, "@item-row/md": 2.5 },
+    minBlockSize: { base: "12", "@item-row/md": "10" },
+    minInlineSize: { base: "12", "@item-row/md": "[2.75rem]" },
+    paddingBlock: { base: "1", "@item-row/md": "0" },
+    paddingInline: { base: "1", "@item-row/md": "2.5" },
     textDecoration: "none",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
     transitionProperty:
       "background-color, border-color, border-radius, box-shadow, color, corner-shape, rotate, translate",
     transitionTimingFunction: "glide",
@@ -213,18 +211,18 @@ export const rowActionButton = cx(
       borderColor: "warning/70",
       borderRadius: "lg",
       boxShadow: "colored",
-      rotate: "-0.5deg",
-      translate: "0 -1px",
+      rotate: "[-0.5deg]",
+      translate: "[0 -1px]",
     },
     _focusVisible: {
       outlineColor: "ring",
-      outlineOffset: 2,
+      outlineOffset: "2",
       outlineStyle: "solid",
       outlineWidth: 2,
     },
     _active: {
       boxShadow: "none",
-      translate: "0 0",
+      translate: "[0 0]",
     },
     _dark: {
       _hover: {
@@ -240,7 +238,7 @@ export const rowActionButton = cx(
         color: "success",
       },
     },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   })
 );
 
@@ -256,6 +254,33 @@ export const rowActionDangerButton = css({
   },
 });
 
+/**
+ * The row frame — a list row is one `subgrid` item of its list's column grid.
+ *
+ * The list declares the columns once, on the rows container (`invoiceTable` /
+ * `clientTable`); this spans them and adopts them, so no row can size a column
+ * of its own. `position: relative` is what the swipe's revealed layer is placed
+ * against; `isolation: isolate` keeps that layer under the front of the row and
+ * above the page.
+ *
+ * It carries no `container-type`: a size-contained subgrid item drops out of
+ * its parent's track sizing and every content-sized column collapses to zero
+ * (see the ADR). The `item-row` container sits on the list, one level above the
+ * rows grid, and the row's width is that container's content box by
+ * construction — no inline padding or border is added in between.
+ *
+ * @see ../../docs/adr/0003-list-rows-as-subgrid-items.md
+ */
+export const tableRowFrame = css({
+  display: "grid",
+  gridColumn: "1 / -1",
+  gridTemplateColumns: "subgrid",
+  inlineSize: "full",
+  isolation: "isolate",
+  minInlineSize: "0",
+  position: "relative",
+});
+
 export const tableRowBase = css({
   alignItems: "center",
   backgroundColor: "surface",
@@ -266,7 +291,7 @@ export const tableRowBase = css({
   cornerShape: CORNER_SHAPE,
   overflow: "hidden",
   shadow: "tableRow",
-  transitionDuration: "normal",
+  transitionDuration: "tick",
   transitionProperty:
     "background-color, border-color, border-radius, box-shadow, corner-shape",
   transitionTimingFunction: "glide",
@@ -278,7 +303,7 @@ export const tableRowBase = css({
   _focusWithin: {
     borderRadius: "2xl",
     outlineColor: "ring",
-    outlineOffset: 2,
+    outlineOffset: "2",
     outlineStyle: "solid",
     outlineWidth: "1px",
   },
@@ -294,5 +319,5 @@ export const tableRowBase = css({
     boxShadow: "none",
     cornerShape: "round",
   },
-  _motionReduce: { transitionDuration: "0.01ms" },
+  _motionReduce: { transitionDuration: "instant" },
 });

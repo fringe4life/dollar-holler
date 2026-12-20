@@ -1,6 +1,7 @@
 <script lang="ts" module>
   import { css } from "#styled-system/css/css.js";
   import { keyframes } from "#styled-system/css/keyframes.js";
+  import type { SystemStyleObject } from "#styled-system/types/index.js";
 
   /**
    * Dashboard. Four panels, two per column, heights alternating between the
@@ -9,38 +10,43 @@
    * rather than as a window frame; four equal panes read as a browser.
    *
    * Vendored from van-life's `dashboard-icon`, geometry and stagger intact: the
-   * panels land in reading order 60ms apart, each dropping 1.6px and scaling up
-   * on `spring`. Theirs filled one panel on hover because their glyph was
-   * strokes; ours are already solid, so the landing itself is the event.
+   * panels land in reading order, one tick apart, each dropping 1.6px and
+   * scaling up on the settle curve. Theirs filled one panel on hover because
+   * their glyph was strokes; ours are already solid, so the landing itself is
+   * the event.
    */
   const tileIn = keyframes({
-    from: { scale: "0.82", translate: "0 -1.6px" },
-    to: { scale: "1", translate: "0 0" },
+    from: { scale: "[0.82]", translate: "[0 -1.6px]" },
+    to: { scale: "[1]", translate: "[0 0]" },
   });
 
-  const tileDrop = (delay: string) =>
-    ({
-      _groupFocusVisible: {
-        animationDelay: delay,
-        animationDuration: "520ms",
-        animationName: tileIn,
-        animationTimingFunction: "anticipate",
-      },
-      _groupHoverEnabled: {
-        animationDelay: delay,
-        animationDuration: "520ms",
-        animationName: tileIn,
-        animationTimingFunction: "anticipate",
-      },
-      _motionReduce: { animationName: "none" },
+  /**
+   * @param delay - a duration token, or an escape holding one (`tick` × n).
+   * Typed from the style object itself so both forms stay valid.
+   */
+  const tileDrop = (
+    delay: NonNullable<SystemStyleObject["animationDelay"]>
+  ) => {
+    const landing = {
+      animationDelay: delay,
+      animationDuration: "slow",
+      animationName: `[${tileIn}]`,
+      animationTimingFunction: "squish",
+    } as const;
+
+    return {
+      _groupFocusVisible: landing,
+      _groupHoverEnabled: landing,
+      _motionReduce: { animationName: "[none]" },
       transformBox: "fill-box",
       transformOrigin: "center",
-    }) as const;
+    } as const;
+  };
 
-  const shortLeft = css(tileDrop("0ms"));
-  const tallRight = css(tileDrop("60ms"));
-  const tallLeft = css(tileDrop("120ms"));
-  const shortRight = css(tileDrop("180ms"));
+  const shortLeft = css(tileDrop("0"));
+  const tallRight = css(tileDrop("tick"));
+  const tallLeft = css(tileDrop("[calc({durations.tick} * 2)]"));
+  const shortRight = css(tileDrop("[calc({durations.tick} * 3)]"));
 
   const inkClass = css({ fill: "currentColor" });
 </script>

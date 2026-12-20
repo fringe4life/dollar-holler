@@ -39,7 +39,7 @@
 <div
   class={cx(
     css({
-      marginBlockEnd: 5,
+      marginBlockEnd: "5",
     }),
     className
   )}

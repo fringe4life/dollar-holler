@@ -12,8 +12,8 @@
       "linear-gradient(118deg, color-mix(in srgb, var(--colors-feature-primary) 10%, var(--colors-background)), color-mix(in srgb, var(--colors-warning) 8%, var(--colors-background)) 54%, color-mix(in srgb, var(--colors-feature-primary) 7%, var(--colors-background)))",
     clipPath:
       "polygon(0 3%, 12% 0, 29% 3%, 46% 0, 63% 3%, 81% 0, 100% 2.5%, 100% 96%, 85% 100%, 68% 96%, 47% 100%, 26% 96%, 9% 100%, 0 97%)",
-    marginBlockStart: -1,
-    paddingBlock: { base: 20, md: 28 },
+    marginBlockStart: "[-0.25rem]",
+    paddingBlock: { base: "20", md: "28" },
     position: "relative",
     _dark: {
       backgroundImage:
@@ -31,9 +31,9 @@
       clipPath:
         "polygon(0 40%, 13% 0, 28% 66%, 46% 13%, 63% 56%, 80% 0, 100% 44%, 100% 100%, 0 100%)",
       content: '""',
-      height: 3,
-      insetBlockStart: 0,
-      insetInline: 0,
+      height: "3",
+      insetBlockStart: "0",
+      insetInline: "0",
       opacity: 0.55,
       position: "absolute",
     },
@@ -42,7 +42,7 @@
   const containerClass = css({
     marginInline: "auto",
     maxInlineSize: "6xl",
-    paddingInline: { base: 5, md: 6 },
+    paddingInline: { base: "5", md: "[1.5rem]" },
     position: "relative",
   });
 
@@ -50,28 +50,28 @@
     alignItems: { base: "start", md: "end" },
     display: "flex",
     flexDirection: { base: "column", md: "row" },
-    gap: { base: 4, md: 8 },
+    gap: { base: "4", md: "8" },
     justifyContent: "space-between",
-    marginBlockEnd: { base: 8, md: 12 },
+    marginBlockEnd: { base: "8", md: "12" },
   });
 
   const eyebrowClass = css({
     color: "primary",
     fontFamily: "handwriting",
     fontSize: { base: "md", md: "lg" },
-    marginBlockEnd: 2,
-    rotate: "-3deg",
+    marginBlockEnd: "2",
+    rotate: "[-3deg]",
   });
 
   const headingClass = css({
     color: "foreground",
     fontFamily: "sansserif",
-    fontSize: { base: "4xl", sm: "5xl", md: "6xl" },
+    fontSize: { base: "4xl", sm: "[5xl]", md: "6xl" },
     fontWeight: "black",
     letterSpacing: "tighter",
     lineHeight: "tight",
-    margin: 0,
-    maxInlineSize: "12ch",
+    margin: "0",
+    maxInlineSize: "[12ch]",
   });
 
   const headingHighlightClass = css({ color: "primary" });
@@ -80,20 +80,20 @@
     color: "linkMuted",
     fontSize: { base: "md", md: "lg" },
     lineHeight: "relaxed",
-    margin: 0,
-    maxInlineSize: "35ch",
+    margin: "0",
+    maxInlineSize: "[35ch]",
   });
 
   const featuresGridClass = grid({
     columns: { base: 1, md: 3 },
-    gap: { base: 7, md: 8, lg: 10 },
+    gap: { base: "7", md: "8", lg: "10" },
   });
 
   const statusNoteClass = css({
     color: "textMuted",
     fontSize: "sm",
-    marginBlockStart: { base: 7, md: 8 },
-    maxInlineSize: "72ch",
+    marginBlockStart: { base: "7", md: "8" },
+    maxInlineSize: "[72ch]",
   });
 </script>
 

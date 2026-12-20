@@ -13,7 +13,7 @@
   class={css({
     color: "destructive",
     fontSize: "sm",
-    marginBlockStart: 1.5,
+    marginBlockStart: "1.5",
   })}
   {id}
   role="alert"

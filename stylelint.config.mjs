@@ -38,4 +38,30 @@ export default {
       },
     ],
   },
+  overrides: [
+    {
+      files: ["src/app.css"],
+      rules: {
+        "at-rule-allowed-list": ["layer", "font-face"],
+        "selector-max-attribute": 0,
+        "selector-max-class": 0,
+        "selector-max-id": 0,
+        "selector-max-pseudo-class": 0,
+        "selector-max-type": 0,
+        "selector-max-universal": 0,
+      },
+    },
+    {
+      files: ["src/lib/fonts/**/*.css"],
+      rules: {
+        "at-rule-allowed-list": ["font-face", "import"],
+        "selector-max-attribute": 0,
+        "selector-max-class": 0,
+        "selector-max-id": 0,
+        "selector-max-pseudo-class": 0,
+        "selector-max-type": 0,
+        "selector-max-universal": 0,
+      },
+    },
+  ],
 };

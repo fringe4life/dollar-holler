@@ -21,14 +21,14 @@
   <h2
     class={css({
       color: "foreground",
-      marginBlockEnd: 1,
+      marginBlockEnd: "1",
       fontSize: "3xl",
       fontWeight: "black",
     })}
   >
     Update Account Information
   </h2>
-  <p class={css({ marginBlockEnd: 8 })}>
+  <p class={css({ marginBlockEnd: "8" })}>
     This information is used to access your account.
   </p>
 </div>
@@ -37,7 +37,7 @@
     class={grid({
       alignItems: "start",
       columns: 6,
-      columnGap: 5,
+      columnGap: "5",
       gridTemplateAreas: {
         base: '"email email email email email email" "currentPassword currentPassword currentPassword currentPassword currentPassword currentPassword" "newPassword newPassword newPassword newPassword newPassword newPassword" "confirmPassword confirmPassword confirmPassword confirmPassword confirmPassword confirmPassword"',
         md: '"email email email currentPassword currentPassword currentPassword" "newPassword newPassword newPassword confirmPassword confirmPassword confirmPassword"',

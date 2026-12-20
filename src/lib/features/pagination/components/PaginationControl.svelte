@@ -44,7 +44,7 @@
   };
 </script>
 
-<nav aria-busy={pending} aria-label="Pagination" class={hstack({ gap: 2 })}>
+<nav aria-busy={pending} aria-label="Pagination" class={hstack({ gap: "2" })}>
   <span aria-atomic="true" aria-live="polite" class={visuallyHidden()}>
     {#if pending}Loading page…{/if}
   </span>
@@ -60,7 +60,7 @@
     <ChevronLeftIcon
       aria-hidden="true"
       class={cx(
-        square({ size: 4 }),
+        square({ size: "4" }),
         directionalArrow({ direction: "backward" })
       )}
     />
@@ -77,7 +77,7 @@
     <ChevronRightIcon
       aria-hidden="true"
       class={cx(
-        square({ size: 4 }),
+        square({ size: "4" }),
         directionalArrow({ direction: "forward" })
       )}
     />

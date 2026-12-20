@@ -25,9 +25,9 @@
     direction: { base: "column-reverse", md: "row" },
     align: { base: "start", md: "center" },
     justify: "space-between",
-    rowGap: { base: 6, md: 4 },
-    marginBlockEnd: 6,
-    paddingBlock: { base: 2, lg: 3 },
+    rowGap: { base: "[1.5rem]", md: "4" },
+    marginBlockEnd: "[1.5rem]",
+    paddingBlock: { base: "2", lg: "3" },
     fontSize: "lg",
   })}
 >

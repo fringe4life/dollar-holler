@@ -1,7 +1,7 @@
 <script lang="ts">
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
-  import { cq, flex } from "#styled-system/patterns/index.js";
+  import { flex } from "#styled-system/patterns/index.js";
   import type { Snippet } from "svelte";
   import Button from "#lib/components/primitives/button/button.svelte";
   import { swipe } from "./swipe.svelte.ts";
@@ -10,6 +10,7 @@
     rowActionButtonGroup,
     rowActionLabel,
     rowActionRail,
+    tableRowFrame,
   } from "#lib/styles.ts";
 
   interface Props {
@@ -57,10 +58,6 @@
   };
 
   let swipeActionsId = $derived(`${contentViewTransitionName}-actions`);
-  const rowContainerClass = cx(
-    css({ isolation: "isolate", inlineSize: "full", position: "relative" }),
-    cq({ name: "item-row" })
-  );
   const frontLayerClass = css({
     inlineSize: "full",
     position: "relative",
@@ -71,7 +68,7 @@
       align: "center",
       blockSize: "full",
       inlineSize: "full",
-      inset: 0,
+      inset: "0",
       justify: "space-around",
       position: "absolute",
       zIndex: 1,
@@ -83,10 +80,10 @@
     color: "foreground",
     flexDirection: "column",
     fontSize: "2xs",
-    gap: 1,
-    minBlockSize: 12,
-    minInlineSize: 12,
-    padding: 1,
+    gap: "1",
+    minBlockSize: "12",
+    minInlineSize: "12",
+    padding: "1",
     _hover: {
       backgroundColor: "warning/20",
       color: "foreground",
@@ -100,8 +97,16 @@
   });
 </script>
 
+<!--
+  A `Swipeable` row is one `subgrid` item (see `tableRowFrame`) of the list's
+  column grid, so it must be rendered inside a grid that owns those columns, and
+  the `item-row` container has to live on that list: a `container-type` here
+  would take the row out of its parent's track sizing. `contentClass` supplies
+  the row's own template — the areas, and `grid-template-columns: subgrid` to
+  adopt the columns it spans.
+-->
 <div
-  class={rowContainerClass}
+  class={tableRowFrame}
   data-swipeable
   style:view-transition-name={contentViewTransitionName}
 >
@@ -142,15 +147,3 @@
     {@render revealed()}
   </div>
 </div>
-
-<style>
-  /* Kill row VT names during typed pagination transitions (!important overrides inline style). */
-  :global {
-    :active-view-transition-type(forward),
-    :active-view-transition-type(backward) {
-      & [data-swipeable] {
-        view-transition-name: none !important;
-      }
-    }
-  }
-</style>

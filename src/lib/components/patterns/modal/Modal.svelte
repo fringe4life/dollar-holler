@@ -22,19 +22,30 @@
    * @see https://github.com/fringe4life/van-life/issues/471 — established pattern
    * @see https://github.com/fringe4life/dollar-holler/issues/109 — tracking
    */
+  /*
+   * The dialog declares its *closed* timing as its default and its *open*
+   * timing under `_open`. That is the register: an exit takes the step below
+   * its entry, so arriving is `enter` (250ms) and leaving is `quick` (160ms),
+   * with `depart` — arrive reversed — rather than a second tuned curve.
+   */
   const modalDialogBase = css({
     _backdrop: {
       background: "backdrop/60",
       opacity: "0",
       transitionBehavior: "allow-discrete",
-      transitionDuration: "slow",
+      transitionDuration: "tick",
       transitionProperty: "opacity, overlay, display",
+      transitionTimingFunction: "depart",
     },
     _open: {
       _backdrop: {
         opacity: "1",
+        transitionDuration: "quick",
+        transitionTimingFunction: "arrive",
       },
       pointerEvents: "auto",
+      transitionDuration: "enter",
+      transitionTimingFunction: "arrive",
     },
     _starting: {
       _open: {
@@ -44,18 +55,15 @@
       },
     },
     border: "none",
-    margin: 0,
+    margin: "0",
     outlineStyle: "none",
     overflowY: "auto",
-    padding: 0,
+    padding: "0",
     pointerEvents: "none",
     transitionBehavior: "allow-discrete",
-    transitionDuration: "slow",
+    transitionDuration: "quick",
     transitionProperty: "scale, translate, opacity, overlay, display",
-    transitionTimingFunction: {
-      _supportsLinear: "glide",
-      base: "anticipate",
-    },
+    transitionTimingFunction: "depart",
   });
 
   const modalDialogByVariant = {
@@ -63,12 +71,12 @@
       _open: {
         _starting: {
           opacity: "0",
-          scale: "0.95",
-          translate: "-50% -50%",
+          scale: "[0.95]",
+          translate: "[-50% -50%]",
         },
         opacity: "1",
-        scale: "1",
-        translate: "-50% -50%",
+        scale: "[1]",
+        translate: "[-50% -50%]",
       },
       backgroundColor: "surface",
       borderRadius: "2xl",
@@ -77,54 +85,54 @@
       display: "flex",
       flexDirection: "column",
       inlineSize: "full",
-      insetBlockStart: "50%",
-      insetInlineStart: "50%",
-      maxInlineSize: { base: "calc(100% - 2rem)", sm: "30.625rem" },
-      minBlockSize: 57.5,
+      insetBlockStart: "[50%]",
+      insetInlineStart: "[50%]",
+      maxInlineSize: { base: "[calc(100% - 2rem)]", sm: "[30.625rem]" },
+      minBlockSize: "[14.375rem]",
       opacity: "0",
       position: "fixed",
-      scale: "0.95",
-      translate: "-50% -50%",
+      scale: "[0.95]",
+      translate: "[-50% -50%]",
     }),
     panel: css({
       _open: {
         _starting: {
-          translate: "100% 0",
+          translate: "[100% 0]",
         },
-        translate: "0 0",
+        translate: "[0 0]",
       },
       backgroundColor: "surface",
       // Pinned to the viewport edge: the edge-side corners stay square, the
       // free side takes the softest corner in the system.
-      borderEndEndRadius: 0,
-      borderEndStartRadius: { base: 0, lg: "3xl" },
-      borderStartEndRadius: 0,
-      borderStartStartRadius: { base: 0, lg: "3xl" },
+      borderEndEndRadius: "[0]",
+      borderEndStartRadius: { base: "[0]", lg: "3xl" },
+      borderStartEndRadius: "[0]",
+      borderStartStartRadius: { base: "[0]", lg: "3xl" },
       boxShadow: "addInvoice",
       cornerShape: CORNER_SHAPE,
-      inlineSize: { base: "full", lg: "3/4" },
-      insetBlockStart: 0,
-      insetInlineEnd: 0,
+      inlineSize: { base: "full", lg: "[3/4]" },
+      insetBlockStart: "0",
+      insetInlineEnd: "0",
       insetInlineStart: "auto",
-      minBlockSize: "100dvh",
+      minBlockSize: "[100dvh]",
       overflowY: "scroll",
       position: "fixed",
-      translate: "100% 0",
+      translate: "[100% 0]",
     }),
   } as const satisfies Record<ModalVariant, string>;
 
   const modalContentByVariant = {
     modal: css({
       display: "flex",
-      flex: 1,
+      flex: "[1]",
       flexDirection: "column",
       justifyContent: "space-between",
-      paddingBlock: 7,
-      paddingInline: 10,
+      paddingBlock: "7",
+      paddingInline: "10",
     }),
     panel: css({
-      paddingBlock: { base: 2, lg: 12 },
-      paddingInline: { base: 2, lg: 15 },
+      paddingBlock: { base: "2", lg: "12" },
+      paddingInline: { base: "2", lg: "[3.75rem]" },
     }),
   } as const satisfies Record<ModalVariant, string>;
 
@@ -189,9 +197,9 @@
   <Button
     aria-label="Close dialog"
     class={css({
-      _active: { scale: "0.95" },
-      insetBlockStart: 4,
-      insetInlineEnd: 4,
+      _active: { scale: "[0.95]" },
+      insetBlockStart: "4",
+      insetInlineEnd: "4",
       position: "absolute",
     })}
     onclick={onClose}

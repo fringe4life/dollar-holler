@@ -3,4 +3,6 @@
   import Skeleton from "#lib/components/primitives/skeleton/skeleton.svelte";
 </script>
 
-<Skeleton class={css({ aspectRatio: "2/1", inlineSize: 20, rounded: "sm" })} />
+<Skeleton
+  class={css({ aspectRatio: "[2/1]", inlineSize: "20", rounded: "sm" })}
+/>

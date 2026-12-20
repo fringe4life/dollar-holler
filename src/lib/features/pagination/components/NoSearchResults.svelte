@@ -14,13 +14,13 @@
 <!-- <div> -->
 <div
   class={css({
-    marginInlineStart: 2,
-    marginBlockEnd: 10,
+    marginInlineStart: "2",
+    marginBlockEnd: "10",
     backgroundImage: "var(--arrow-left)",
     backgroundPosition: "bottom left",
     backgroundRepeat: "no-repeat",
-    paddingInlineStart: 28,
-    paddingBlockStart: 2,
+    paddingInlineStart: "[28]",
+    paddingBlockStart: "2",
   })}
   style:--arrow-left={`url(${asset("images/arrow-left-up.svg")})`}
 >

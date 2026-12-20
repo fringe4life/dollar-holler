@@ -15,14 +15,14 @@
   let { ogygiaFallback: _ogygiaFallback }: Props = $props();
   keepAnonymousLandingFallback();
 
-  const landingActions = hstack({ gap: { base: 2, md: 3 } });
+  const landingActions = hstack({ gap: { base: "2", md: "3" } });
 
   const landingActionButton = css({
-    gap: { base: 1.5, md: 2 },
-    minBlockSize: { base: 10, md: "auto" },
-    minInlineSize: { base: 10, md: "auto" },
-    paddingBlock: { base: 2.5, md: 2 },
-    paddingInline: { base: 2.5, md: 5 },
+    gap: { base: "1.5", md: "2" },
+    minBlockSize: { base: "10", md: "auto" },
+    minInlineSize: { base: "10", md: "auto" },
+    paddingBlock: { base: "2.5", md: "2" },
+    paddingInline: { base: "2.5", md: "5" },
   });
 
   const landingActionIcon = css({ flexShrink: 0 });

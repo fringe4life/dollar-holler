@@ -17,12 +17,12 @@
 
   const navSolidify = keyframes({
     from: {
-      backdropFilter: "blur(0)",
+      backdropFilter: "[blur(0)]",
       backgroundColor: "transparent",
       boxShadow: "none",
     },
     to: {
-      backdropFilter: "blur(4px)",
+      backdropFilter: "[blur(4px)]",
       // Same opacity path as `_notSupportsScroll` (`background/95` → color-mix).
       backgroundColor: "background/95",
       boxShadow: "xs",
@@ -31,17 +31,17 @@
 
   const landingNav = css({
     backdropFilter: "auto",
-    insetBlockStart: 0,
+    insetBlockStart: "0",
     position: "sticky",
     zIndex: "50",
     _notSupportsScroll: {
       backgroundColor: "background/95",
-      backdropFilter: "xs",
+      backdropFilter: "[blur(8px)]",
       shadow: "xs",
     },
     _supportsScroll: {
       animationFillMode: "both",
-      animationName: navSolidify,
+      animationName: `[${navSolidify}]`,
       animationRange: "0px 80px",
       animationTimeline: "scroll()",
       animationTimingFunction: "linear",
@@ -51,13 +51,13 @@
   const navInner = between({
     marginInline: "auto",
     maxInlineSize: "6xl",
-    paddingBlock: 3,
-    paddingInline: { base: 5, md: 6 },
+    paddingBlock: "3",
+    paddingInline: { base: "5", md: "[1.5rem]" },
   });
 
   const brandClass = hstack({
     flexShrink: 0,
-    gap: { base: 2, md: 2.5 },
+    gap: { base: "2", md: "2.5" },
   });
 
   const brandNameClass = css({
@@ -74,31 +74,31 @@
     display: { base: "none", lg: "flex" },
     fontSize: "sm",
     fontWeight: "semibold",
-    gap: 7,
+    gap: "7",
     _hover: { color: "primary" },
   });
 
   const navLinkClass = css({
     color: "textMuted",
-    transitionDuration: "normal",
+    transitionDuration: "tick",
     transitionProperty: "color",
     _hover: { color: "primary" },
     _focusVisible: {
       outlineColor: "ring",
-      outlineOffset: 3,
+      outlineOffset: "3",
       outlineStyle: "solid",
       outlineWidth: 2,
     },
   });
 
-  const landingActions = hstack({ gap: { base: 2, md: 3 } });
+  const landingActions = hstack({ gap: { base: "2", md: "3" } });
 
   const landingActionButton = css({
-    gap: { base: 1.5, md: 2 },
-    minBlockSize: { base: 10, md: "auto" },
-    minInlineSize: { base: 10, md: "auto" },
-    paddingBlock: { base: 2.5, md: 2 },
-    paddingInline: { base: 2.5, md: 5 },
+    gap: { base: "1.5", md: "2" },
+    minBlockSize: { base: "10", md: "auto" },
+    minInlineSize: { base: "10", md: "auto" },
+    paddingBlock: { base: "2.5", md: "2" },
+    paddingInline: { base: "2.5", md: "5" },
   });
 
   const landingActionIcon = css({ flexShrink: 0 });
@@ -114,7 +114,11 @@
 <nav aria-label="Main navigation" class={landingNav}>
   <div class={navInner}>
     <a aria-label="{BRAND_NAME} home" class={brandClass} href={resolve("/")}>
-      <img alt="" class={square({ size: 8 })} src={asset("images/logo.svg")} />
+      <img
+        alt=""
+        class={square({ size: "8" })}
+        src={asset("images/logo.svg")}
+      />
       <span class={brandNameClass}>{BRAND_NAME}</span>
     </a>
 

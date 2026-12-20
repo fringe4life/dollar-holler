@@ -30,43 +30,43 @@
   const bodyClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "translate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _focusVisible: { translate: "1.1px -1.1px" },
-    _groupFocusVisible: { translate: "1.1px -1.1px" },
-    _groupHoverEnabled: { translate: "1.1px -1.1px" },
-    _hover: { translate: "1.1px -1.1px" },
-    ".group:active:not(:disabled) &": { translate: "2.2px -2.2px" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _focusVisible: { translate: "[1.1px -1.1px]" },
+    _groupFocusVisible: { translate: "[1.1px -1.1px]" },
+    _groupHoverEnabled: { translate: "[1.1px -1.1px]" },
+    _hover: { translate: "[1.1px -1.1px]" },
+    ".group:active:not(:disabled) &": { translate: "[2.2px -2.2px]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   /* Closing toward the shaft is clockwise for the upper barb, counter for the lower. */
   const barbBase = {
     transformBox: "view-box",
     transformOrigin: `${TIP.x}px ${TIP.y}px`,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "rotate",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    _motionReduce: { transitionDuration: "instant" },
   } as const;
 
   const upperBarb = css({
     ...barbBase,
-    _focusVisible: { rotate: "-15deg" },
-    _groupFocusVisible: { rotate: "-15deg" },
-    _groupHoverEnabled: { rotate: "-15deg" },
-    _hover: { rotate: "-15deg" },
-    ".group:active:not(:disabled) &": { rotate: "-20deg" },
+    _focusVisible: { rotate: "[-15deg]" },
+    _groupFocusVisible: { rotate: "[-15deg]" },
+    _groupHoverEnabled: { rotate: "[-15deg]" },
+    _hover: { rotate: "[-15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[-20deg]" },
   });
 
   const lowerBarb = css({
     ...barbBase,
-    _focusVisible: { rotate: "15deg" },
-    _groupFocusVisible: { rotate: "15deg" },
-    _groupHoverEnabled: { rotate: "15deg" },
-    _hover: { rotate: "15deg" },
-    ".group:active:not(:disabled) &": { rotate: "20deg" },
+    _focusVisible: { rotate: "[15deg]" },
+    _groupFocusVisible: { rotate: "[15deg]" },
+    _groupHoverEnabled: { rotate: "[15deg]" },
+    _hover: { rotate: "[15deg]" },
+    ".group:active:not(:disabled) &": { rotate: "[20deg]" },
   });
 </script>
 

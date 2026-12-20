@@ -68,7 +68,7 @@
     class={grid({
       alignItems: "start",
       columns: 6,
-      columnGap: 5,
+      columnGap: "5",
       gridTemplateAreas: {
         base: '"name name name name name name" "email email email email email email" "street street street street street street" "city city city city city city" "state state state state state state" "zip zip zip zip zip zip"',
         sm: '"name name name name name name" "email email email email email email" "street street street street street street" "city city state state zip zip"',
@@ -172,8 +172,8 @@
       class={flex({
         alignItems: "center",
         justifyContent: "space-between",
-        gap: 5,
-        marginBlockStart: 5,
+        gap: "5",
+        marginBlockStart: "5",
       })}
     >
       {#if formState === "edit" && edit}
@@ -188,7 +188,7 @@
       {:else}
         <span></span>
       {/if}
-      <div class={flex({ gap: 5 })}>
+      <div class={flex({ gap: "5" })}>
         <Button onclick={() => closePanel()} variant="secondary">Cancel</Button>
         <LoaderButton class="group" {pending}>
           <Check class={buttonIcon({ icon: "check" })} /> Submit

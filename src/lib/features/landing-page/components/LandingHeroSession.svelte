@@ -16,19 +16,19 @@
   keepAnonymousLandingFallback();
 
   /* The glyph owns its push; `directionalArrow` would fight it along X. */
-  const arrowClass = css({ flexShrink: 0, height: 4, width: 4 });
+  const arrowClass = css({ flexShrink: 0, height: "4", width: "4" });
 
   const heroActionsClass = hstack({
     alignItems: "center",
     flexWrap: "wrap",
-    gap: { base: 3, md: 4 },
+    gap: { base: "3", md: "4" },
   });
 
   const primaryButtonClass = css({
     boxShadow: "colored",
-    paddingBlock: { base: 2.5, md: 3 },
-    paddingInline: { base: 5, md: 6 },
-    _hover: { rotate: "-1deg", translate: "0 -2px" },
+    paddingBlock: { base: "2.5", md: "3" },
+    paddingInline: { base: "5", md: "[1.5rem]" },
+    _hover: { rotate: "[-1deg]", translate: "[0 -2px]" },
   });
 </script>
 

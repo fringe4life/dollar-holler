@@ -52,6 +52,16 @@ jobs:
       - name: Brand spelling
         run: bun run check:brand
 
+      # Also needs no styled-system: CSS file inventory + app.css dump check.
+      - name: CSS pipeline
+        run: bun run check:css-pipeline
+
+      # Also needs no styled-system: reads src/ and theme/ as text. This is the
+      # half of the vocabulary gate the type system cannot see — `[lg]` inside a
+      # bracket escape, a duration name from a retired scale, a style-prop array.
+      - name: Escape hatches
+        run: bun run check:escapes
+
   typecheck:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04-firewall
@@ -67,6 +77,9 @@ jobs:
         uses: $/.github/actions/setup-app
 
       # styled-system/ is gitignored. bun run check does not generate it.
+      # This is also the token-vocabulary gate: strictTokens and
+      # strictPropertyValues are unconditional and no preset backs them, so a
+      # raw value or an undeclared token fails here (see docs/design-system.md).
       - name: Typecheck
         run: bun run typecheck
 

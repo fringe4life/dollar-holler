@@ -2,39 +2,59 @@ import { css } from "#styled-system/css/css.js";
 import { cx } from "#styled-system/css/cx.js";
 import { grid } from "#styled-system/patterns/index.js";
 
+/**
+ * The invoice list's columns, and the row that sits in them.
+ *
+ * The columns are declared once, in `invoiceTable`, which `PaginatedList` puts
+ * on the rows grid; every `InvoiceRow` is a `subgrid` item of that grid
+ * (`tableRowFrame`) and `invoiceRow` gives it the areas to place its cells in.
+ * One template, so no row can disagree with its neighbours about a column — and
+ * because the tracks are shared, the content-sized ones stop drifting: the
+ * status track is `max-content`, and a shared `max-content` track is the widest
+ * value across every row, so "Active" and "Archived" end on the same edge.
+ *
+ * The card's horizontal inset stays on the row (`paddingInline`): a subgrid's
+ * own padding is added to the first and last tracks it spans, and every row
+ * carries the same padding, so the inset lands in the shared edge columns
+ * rather than shifting them.
+ *
+ * @see docs/adr/0003-list-rows-as-subgrid-items.md
+ */
 const invoiceColumns = {
   base: "minmax(0, 1fr) max-content",
   "@item-row/xl": "max-content 12ch 12ch minmax(0, 1fr) max-content",
 } as const;
 
+/** The list's columns. Applied to the rows grid, never to a single row. */
 export const invoiceTable = grid({
-  columnGap: { base: 3, "@item-row/xl": 4 },
+  columnGap: { base: "3", "@item-row/xl": "4" },
   gridTemplateColumns: invoiceColumns,
   inlineSize: "full",
-  minInlineSize: 0,
-  paddingInline: { base: 3, "@item-row/xl": 4 },
+  minInlineSize: "0",
 });
 
+/** One row: adopts the list's columns; areas, rhythm and the card's inset. */
 export const invoiceRow = grid({
   alignItems: "center",
-  columnGap: { base: 3, "@item-row/xl": 4 },
+  gridColumn: "1 / -1",
   gridTemplateAreas: {
     base: '"invoicenumber amount" "clientName amount" "duedate status" "swipeHint swipeHint" "actions actions"',
     "@item-row/xl":
       '"status duedate invoicenumber clientName amount" "actions actions actions actions actions"',
   },
-  gridTemplateColumns: invoiceColumns,
+  gridTemplateColumns: "subgrid",
   inlineSize: "full",
-  minInlineSize: 0,
-  paddingBlock: { base: 3, "@item-row/md": 3.5, "@item-row/xl": 3 },
-  rowGap: { base: 1, "@item-row/md": 2, "@item-row/xl": 2 },
+  minInlineSize: "0",
+  paddingBlock: { base: "3", "@item-row/md": "3.5", "@item-row/xl": "3" },
+  paddingInline: { base: "3", "@item-row/xl": "4" },
+  rowGap: { base: "1", "@item-row/md": "2", "@item-row/xl": "2" },
 });
 
 export const invoiceIdentity = grid({
   alignContent: "center",
-  gap: 0.5,
+  gap: "0.5",
   gridArea: "invoicenumber",
-  minInlineSize: 0,
+  minInlineSize: "0",
 });
 
 export const invoiceNumber = grid({
@@ -44,7 +64,7 @@ export const invoiceNumber = grid({
   fontWeight: "semibold",
   letterSpacing: "wide",
   lineHeight: "tight",
-  minInlineSize: 0,
+  minInlineSize: "0",
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
@@ -60,7 +80,7 @@ export const invoiceClientName = grid({
   gridArea: "clientName",
   letterSpacing: "tight",
   lineHeight: "tight",
-  minInlineSize: 0,
+  minInlineSize: "0",
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
@@ -69,12 +89,12 @@ export const invoiceClientName = grid({
 export const invoiceDueDate = grid({
   alignItems: "baseline",
   color: "textMuted",
-  columnGap: 1.5,
+  columnGap: "1.5",
   display: "flex",
   fontSize: "sm",
   fontVariantNumeric: "tabular-nums",
   gridArea: "duedate",
-  minInlineSize: 0,
+  minInlineSize: "0",
   whiteSpace: "nowrap",
   "& span": {
     color: "textMuted",
@@ -87,7 +107,7 @@ export const invoiceDueDate = grid({
     alignItems: "flex-start",
     flexDirection: "column",
     fontSize: "sm",
-    gap: 0.5,
+    gap: "0.5",
   },
 });
 
@@ -120,8 +140,8 @@ export const invoiceSwipeHint = grid({
   gridArea: "swipeHint",
   justifyContent: "space-between",
   letterSpacing: "wider",
-  minInlineSize: 0,
-  paddingBlockStart: 1.5,
+  minInlineSize: "0",
+  paddingBlockStart: "1.5",
   textTransform: "uppercase",
   "@item-row/md": { display: "none" },
 });
@@ -149,11 +169,11 @@ const invoiceStateSignalBase = css({
   _before: {
     clipPath: "polygon(0 0, 100% 0, 100% 100%)",
     content: '""',
-    height: 3,
-    insetBlockStart: 0,
-    insetInlineEnd: 0,
+    height: "3",
+    insetBlockStart: "0",
+    insetInlineEnd: "0",
     position: "absolute",
-    width: 3,
+    width: "3",
     zIndex: 1,
   },
 });

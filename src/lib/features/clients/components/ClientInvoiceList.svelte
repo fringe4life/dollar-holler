@@ -4,6 +4,7 @@
   import BlankState from "#features/clients/components/BlankState.svelte";
   import InvoiceRow from "#features/invoices/components/InvoiceRow.svelte";
   import InvoiceRowSkeleton from "#features/invoices/components/InvoiceRowSkeleton.svelte";
+  import { invoiceTable } from "#features/invoices/styles.ts";
   import type { InvoiceListResponse } from "#features/invoices/types.ts";
   import NoSearchResults from "#features/pagination/components/NoSearchResults.svelte";
   import PaginatedList from "#features/pagination/components/PaginatedList.svelte";
@@ -27,7 +28,7 @@
 
 <svelte:boundary>
   {#snippet pending()}
-    <PaginatedListSkeleton>
+    <PaginatedListSkeleton rowGridClass={invoiceTable}>
       {#snippet skeleton()}
         <InvoiceRowSkeleton />
       {/snippet}
@@ -45,6 +46,7 @@
   <PaginatedList
     items={invoices.items}
     paginationMetadata={invoices.paginationMetadata}
+    rowGridClass={invoiceTable}
   >
     {#snippet row(item)}
       <InvoiceRow invoice={item} {onDelete} {onEdit} {onSendInvoice} />

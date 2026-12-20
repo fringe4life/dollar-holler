@@ -22,7 +22,7 @@
     _hover: { color: "primary" },
     _focusVisible: {
       outlineColor: "ring",
-      outlineOffset: 3,
+      outlineOffset: "3",
       outlineStyle: "solid",
       outlineWidth: 2,
     },
@@ -30,7 +30,7 @@
 
   const footerLinksClass = hstack({
     flexWrap: "wrap",
-    gap: { base: 3, md: 5 },
+    gap: { base: "3", md: "5" },
   });
 </script>
 

@@ -19,6 +19,8 @@
     noResults?: Snippet;
     paginationMetadata: PaginationMetadata;
     row: Snippet<[T]>;
+    /** The list's column tracks — every row is a `subgrid` item of them. */
+    rowGridClass: string;
   }
 
   let {
@@ -26,6 +28,7 @@
     paginationMetadata,
     class: extraClass,
     row,
+    rowGridClass,
     blankState,
     noResults,
     footer,
@@ -51,7 +54,7 @@
   {:else}
     <div class={cx(paginatedListGrid, extraClass)}>
       <div
-        class={paginatedListRows}
+        class={cx(paginatedListRows, rowGridClass)}
         style:view-transition-name="paginated-list-rows"
       >
         {#each rowsNewestFirst as item (item.id)}

@@ -28,7 +28,6 @@
     invoiceStateSignal,
     invoiceStatus,
     invoiceSwipeHint,
-    invoiceTable,
   } from "../styles";
   import type { InvoiceListResponse } from "../types";
 
@@ -61,7 +60,7 @@
 </script>
 
 <Swipeable
-  contentClass={cx(invoiceTable, invoiceRow, invoiceStateClass, tableRowBase)}
+  contentClass={cx(invoiceRow, invoiceStateClass, tableRowBase)}
   contentViewTransitionName={`invoice-${id}`}
 >
   {#snippet content(showActions: () => void, isRevealed: boolean)}

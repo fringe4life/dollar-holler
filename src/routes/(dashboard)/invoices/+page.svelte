@@ -15,6 +15,7 @@
     listInvoices,
     updateInvoiceStatus,
   } from "#features/invoices/invoices.remote.ts";
+  import { invoiceTable } from "#features/invoices/styles.ts";
   import type { InvoiceListResponse } from "#features/invoices/types.ts";
   import ItemsHeader from "#features/pagination/components/ItemsHeader.svelte";
   import NoSearchResults from "#features/pagination/components/NoSearchResults.svelte";
@@ -82,7 +83,7 @@
 
 <svelte:boundary>
   {#snippet pending()}
-    <PaginatedListSkeleton>
+    <PaginatedListSkeleton rowGridClass={invoiceTable}>
       {#snippet skeleton()}
         <InvoiceRowSkeleton />
       {/snippet}
@@ -100,6 +101,7 @@
   <PaginatedList
     items={list.items}
     paginationMetadata={list.paginationMetadata}
+    rowGridClass={invoiceTable}
   >
     {#snippet row(invoice)}
       <InvoiceRow

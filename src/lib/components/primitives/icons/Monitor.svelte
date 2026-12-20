@@ -9,9 +9,9 @@
   const panelClass = css({
     fill: "currentColor",
     opacity: 0.28,
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "fill, opacity",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
+    transitionTimingFunction: "glide",
     _focusVisible: { opacity: 0.86, _dark: { fill: "warning" } },
     _groupFocusVisible: { opacity: 0.86, _dark: { fill: "warning" } },
     _groupHoverEnabled: { opacity: 0.86, _dark: { fill: "warning" } },
@@ -20,7 +20,7 @@
       opacity: 1,
       _dark: { fill: "warning" },
     },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const bezelClass = css({ fill: "currentColor" });
@@ -29,11 +29,11 @@
     fill: "currentColor",
     transformBox: "fill-box",
     transformOrigin: "top",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: { base: "anticipate", _supportsLinear: "glide" },
-    ".group:active:not(:disabled) &": { scale: "1 0.78" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "glide",
+    ".group:active:not(:disabled) &": { scale: "[1 0.78]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 </script>
 

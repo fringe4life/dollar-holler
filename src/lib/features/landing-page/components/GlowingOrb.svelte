@@ -32,29 +32,29 @@
   });
 
   const artClass = css({
-    aspectRatio: "1.12",
+    aspectRatio: "[1.12]",
     isolation: "isolate",
     marginInline: "auto",
-    maxInlineSize: "560px",
+    maxInlineSize: "[560px]",
     position: "relative",
     width: "full",
     _supportsViewTimeline: {
       animationFillMode: "both",
-      animationName: "fade-in, slide-in",
+      animationName: "[fade-in, slide-in]",
       animationRange: "entry 0% entry 32%, entry 0% entry 32%",
       animationTimeline: "view(block), view(block)",
-      animationTimingFunction: "glide",
+      animationTimingFunction: "linear",
     },
-    _motionReduce: { animation: "none" },
+    _motionReduce: { animation: "[none]" },
   });
 
   const posterClass = css({
     backgroundImage:
       "linear-gradient(140deg, color-mix(in srgb, {colors.featurePrimary} 22%, transparent), color-mix(in srgb, {colors.warning} 18%, transparent) 56%, color-mix(in srgb, {colors.featurePrimary} 20%, transparent))",
     clipPath: "polygon(12% 0, 91% 6%, 100% 44%, 84% 91%, 46% 100%, 0 71%)",
-    inset: "11% 7% 9% 8%",
+    inset: "[11% 7% 9% 8%]",
     position: "absolute",
-    rotate: "2deg",
+    rotate: "[2deg]",
     zIndex: -1,
     _dark: {
       backgroundImage:
@@ -67,24 +67,24 @@
     backgroundImage:
       "radial-gradient(ellipse at 52% 48%, color-mix(in srgb, {colors.background} 88%, {colors.featurePrimary}) 0%, color-mix(in srgb, {colors.featurePrimary} 15%, {colors.background}) 55%, color-mix(in srgb, {colors.warning} 8%, {colors.background}) 100%)",
     borderColor: "featurePrimary/25",
-    borderRadius: "53% 47% 45% 55% / 43% 49% 51% 57%",
+    borderRadius: "[53% 47% 45% 55% / 43% 49% 51% 57%]",
     borderStyle: "solid",
     borderWidth: 1,
-    boxShadow: "0 28px 66px oklch(30% 0.08 300 / 13%)",
-    inset: "9% 9% 8%",
+    boxShadow: "[0 28px 66px oklch(30% 0.08 300 / 13%)]",
+    inset: "[9% 9% 8%]",
     overflow: "hidden",
     position: "absolute",
-    rotate: "-6deg",
+    rotate: "[-6deg]",
     _dark: {
       backgroundImage:
         "radial-gradient(ellipse at 52% 48%, color-mix(in srgb, {colors.gray.800} 92%, {colors.primary}) 0%, color-mix(in srgb, {colors.gray.900} 91%, {colors.primary}) 60%, {colors.gray.950} 100%)",
-      boxShadow: "0 28px 66px oklch(0% 0 0 / 45%)",
+      boxShadow: "[0 28px 66px oklch(0% 0 0 / 45%)]",
     },
   });
 
   const blobFieldClass = css({
     borderRadius: "inherit",
-    inset: "-5%",
+    inset: "[-5%]",
     overflow: "hidden",
     position: "absolute",
   });
@@ -92,63 +92,69 @@
   const glowBlobClass = css({
     borderRadius: "full",
     display: "block",
-    filter: { base: "blur(18px)", smDown: "blur(13px)" },
+    filter: { base: "[blur(18px)]", smDown: "[blur(13px)]" },
     position: "absolute",
     willChange: "transform",
-    _motionReduce: { animation: "none" },
+    _motionReduce: { animation: "[none]" },
   });
 
+  /*
+   * Ambient drifts, not interface transitions: the periods are in seconds and
+   * are deliberately coprime (31s, 37s, 29s) so the three blobs never resync
+   * into a visible loop. They alternate, so they take the symmetric curve —
+   * the one that starts and ends at rest.
+   */
   const violetBlobClass = css({
-    animation: `${violetDrift} 31s cubic-bezier(.48,.07,.42,.94) infinite alternate`,
+    animation: `[${violetDrift} 31s {easings.glide} infinite alternate]`,
     background:
-      "radial-gradient(ellipse at 48% 48%, color-mix(in srgb, {colors.featurePrimary} 92%, transparent) 0 18%, color-mix(in srgb, {colors.featurePrimary} 74%, transparent) 39%, transparent 76%)",
-    height: "52%",
-    left: "5%",
+      "[radial-gradient(ellipse at 48% 48%, color-mix(in srgb, {colors.featurePrimary} 92%, transparent) 0 18%, color-mix(in srgb, {colors.featurePrimary} 74%, transparent) 39%, transparent 76%)]",
+    height: "[52%]",
+    left: "[5%]",
     opacity: 0.82,
-    top: "8%",
-    width: "54%",
+    top: "[8%]",
+    width: "[54%]",
     _dark: { opacity: 0.72 },
   });
 
   const yellowBlobClass = css({
-    animation: `${yellowDrift} 37s cubic-bezier(.37,.12,.58,.96) infinite alternate`,
+    animation: `[${yellowDrift} 37s {easings.glide} infinite alternate]`,
     background:
-      "radial-gradient(ellipse at 45% 48%, color-mix(in srgb, {colors.warning} 95%, transparent) 0 17%, color-mix(in srgb, {colors.warning} 67%, transparent) 42%, transparent 76%)",
-    height: "42%",
+      "[radial-gradient(ellipse at 45% 48%, color-mix(in srgb, {colors.warning} 95%, transparent) 0 17%, color-mix(in srgb, {colors.warning} 67%, transparent) 42%, transparent 76%)]",
+    height: "[42%]",
     opacity: 0.82,
-    right: "4%",
-    top: "1%",
-    width: "39%",
+    right: "[4%]",
+    top: "[1%]",
+    width: "[39%]",
     _dark: { opacity: 0.67 },
   });
 
   const sageBlobClass = css({
-    animation: `${sageDrift} 29s cubic-bezier(.52,.02,.37,.98) infinite alternate`,
+    animation: `[${sageDrift} 29s {easings.glide} infinite alternate]`,
     background:
-      "radial-gradient(ellipse at 50% 50%, color-mix(in srgb, {colors.featureSuccess} 92%, transparent) 0 15%, color-mix(in srgb, {colors.featureSuccess} 67%, transparent) 40%, transparent 77%)",
-    bottom: 0,
-    height: "48%",
+      "[radial-gradient(ellipse at 50% 50%, color-mix(in srgb, {colors.success} 92%, transparent) 0 15%, color-mix(in srgb, {colors.success} 67%, transparent) 40%, transparent 77%)]",
+    bottom: "0",
+    height: "[48%]",
     opacity: 0.76,
-    right: "3%",
-    width: "46%",
+    right: "[3%]",
+    width: "[46%]",
     _dark: { opacity: 0.66 },
   });
 
   const innerHazeClass = css({
     backgroundColor: "background/65",
-    borderRadius: "48% 52% 45% 55%",
-    filter: "blur(20px)",
-    height: "47%",
-    left: "22%",
+    borderRadius: "[48% 52% 45% 55%]",
+    filter: "[blur(20px)]",
+    height: "[47%]",
+    left: "[22%]",
     position: "absolute",
-    top: "28%",
-    width: "56%",
+    top: "[28%]",
+    width: "[56%]",
     zIndex: 1,
   });
 
   const ringClass = css({
     height: "full",
-    inset: 0,
+    inset: "0",
     overflow: "visible",
     pointerEvents: "none",
     position: "absolute",
@@ -167,17 +173,17 @@
     backgroundColor: "primary",
     borderRadius: "full",
     boxShadow:
-      "22px 5px 0 -4px {colors.primary}, -7px 20px 0 -4px {colors.primary}",
-    height: 4,
-    left: "14%",
+      "[22px 5px 0 -4px {colors.primary}, -7px 20px 0 -4px {colors.primary}]",
+    height: "4",
+    left: "[14%]",
     position: "absolute",
-    top: "21%",
-    width: 4,
+    top: "[21%]",
+    width: "4",
     zIndex: 3,
     _dark: {
       backgroundColor: "pastelPurple",
       boxShadow:
-        "22px 5px 0 -4px {colors.pastelPurple}, -7px 20px 0 -4px {colors.pastelPurple}, 0 0 13px {colors.pastelPurple}",
+        "[22px 5px 0 -4px {colors.pastelPurple}, -7px 20px 0 -4px {colors.pastelPurple}, 0 0 13px {colors.pastelPurple}]",
     },
   });
 
@@ -186,16 +192,16 @@
     fontFamily: "sansserif",
     fontSize: { base: "5xl", sm: "4xl", md: "5xl", lg: "7xl" },
     fontWeight: "black",
-    left: "50%",
+    left: "[50%]",
     letterSpacing: "tighter",
     lineHeight: "none",
     position: "absolute",
     textAlign: "center",
     textShadow:
-      "0 2px 16px color-mix(in srgb, {colors.background} 70%, transparent)",
-    top: "50%",
+      "[0 2px 16px color-mix(in srgb, {colors.background} 70%, transparent)]",
+    top: "[50%]",
     transform: "translate(-50%, -50%) rotate(-7deg)",
-    width: "55%",
+    width: "[55%]",
     zIndex: 4,
   });
 
@@ -203,29 +209,29 @@
     color: "primary",
     display: "inline-block",
     fontFamily: "handwriting",
-    fontSize: "0.62em",
+    fontSize: "[0.62em]",
     fontWeight: "bold",
     letterSpacing: "tight",
-    marginBlockStart: 1,
+    marginBlockStart: "1",
     _dark: { color: "warning" },
   });
 
   const badgeClass = css({
     backgroundColor: "warning",
     borderColor: "warning/70",
-    borderRadius: "48% 52% 44% 56% / 52% 44% 56% 48%",
+    borderRadius: "[48% 52% 44% 56% / 52% 44% 56% 48%]",
     borderStyle: "solid",
     borderWidth: 1,
     color: "warningForeground",
     fontFamily: "handwriting",
     fontSize: { base: "xs", md: "sm" },
     lineHeight: "tight",
-    paddingBlock: 3,
-    paddingInline: 4,
+    paddingBlock: "3",
+    paddingInline: "4",
     position: "absolute",
-    right: "3%",
+    right: "[3%]",
     textAlign: "center",
-    top: "17%",
+    top: "[17%]",
     transform: "rotate(8deg)",
     zIndex: 5,
     _after: {
@@ -234,32 +240,32 @@
       borderStyle: "solid",
       borderWidth: 1,
       content: '""',
-      inset: 1,
+      inset: "1",
       position: "absolute",
     },
   });
 
   const captionClass = css({
-    bottom: "9%",
+    bottom: "[9%]",
     color: "primary",
     fontFamily: "handwriting",
     fontSize: { base: "xs", md: "md" },
-    left: "5%",
+    left: "[5%]",
     position: "absolute",
-    rotate: "-7deg",
+    rotate: "[-7deg]",
     zIndex: 5,
     _dark: { color: "pastelPurple" },
   });
 
   const mobileArtClass = css({
     mdDown: {
-      aspectRatio: "1.18",
-      maxInlineSize: "540px",
+      aspectRatio: "[1.18]",
+      maxInlineSize: "[540px]",
       width: "full",
     },
     smDown: {
-      aspectRatio: "1.16",
-      marginBlockStart: 2,
+      aspectRatio: "[1.16]",
+      marginBlockStart: "2",
       width: "full",
     },
   });

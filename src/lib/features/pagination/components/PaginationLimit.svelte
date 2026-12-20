@@ -27,7 +27,7 @@
 
   const limitIconClass = cx(
     css({ color: "textMuted", flexShrink: 0 }),
-    square({ size: 4 })
+    square({ size: "4" })
   );
 
   const pending = $derived($effect.pending() > 0);
@@ -62,9 +62,9 @@
   aria-label="Items per page"
   class={css({
     _supportsBaseSelect: { aspectRatio: "auto" },
-    aspectRatio: "2/1",
+    aspectRatio: "[2/1]",
     maxInlineSize: "fit-content",
-    paddingInlineEnd: 6,
+    paddingInlineEnd: "[1.5rem]",
   })}
   wrapperClass={css({ inlineSize: "fit-content" })}
   bind:value={limitSelectValue}

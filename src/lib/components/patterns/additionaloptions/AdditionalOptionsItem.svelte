@@ -43,13 +43,14 @@
           base: "mutedAction",
           _groupHover: "foreground/50",
         },
-        columnGap: 2,
+        columnGap: "2",
         cornerShape: CORNER_SHAPE,
         cursor: "pointer",
         fontWeight: "bold",
         inlineSize: "full",
-        padding: 4,
-        transitionDuration: "normal",
+        padding: "4",
+        transitionDuration: "tick",
+        transitionTimingFunction: "arrive",
         transitionProperty: "background-color, color",
       })}
       command="hide-popover"

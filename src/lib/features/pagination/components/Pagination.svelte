@@ -21,7 +21,7 @@
 {#if items.length === 0 && !pending}
   <p
     class={css({
-      paddingInlineEnd: 1,
+      paddingInlineEnd: "1",
       textAlign: "right",
       fontSize: "sm",
       color: "textMuted",
@@ -33,8 +33,8 @@
 {:else}
   <div
     class={between({
-      marginBlockEnd: 6,
-      gap: 4,
+      marginBlockEnd: "[1.5rem]",
+      gap: "4",
     })}
   >
     <PaginationLimit />

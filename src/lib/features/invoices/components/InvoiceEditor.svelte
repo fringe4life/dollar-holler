@@ -138,8 +138,8 @@
       class={flex({
         alignItems: "center",
         justifyContent: "space-between",
-        gap: 5,
-        marginBlockStart: 5,
+        gap: "5",
+        marginBlockStart: "5",
       })}
     >
       {#if mode === "edit" && invoice.id}
@@ -162,7 +162,7 @@
       {:else}
         <span></span>
       {/if}
-      <div class={flex({ gap: 5 })}>
+      <div class={flex({ gap: "5" })}>
         <Button onclick={() => closePanel()} variant="secondary">Cancel</Button>
         <LoaderButton class="group" {pending}>
           <Check class={buttonIcon({ icon: "check" })} /> Save

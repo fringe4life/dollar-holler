@@ -7,15 +7,15 @@
    * be seen at 16px. Closing is the almond squashed to a slit.
    */
   const blink = keyframes({
-    "0%, 28%": { scale: "1 1" },
-    "46%": { scale: "1 0.12" },
-    "64%, 100%": { scale: "1 1" },
+    "0%, 28%": { scale: "[1 1]" },
+    "46%": { scale: "[1 0.12]" },
+    "64%, 100%": { scale: "[1 1]" },
   });
 
   const blinkMotion = {
-    animationDuration: "420ms",
-    animationName: blink,
-    animationTimingFunction: "ease-in-out",
+    animationDuration: "slow",
+    animationName: `[${blink}]`,
+    animationTimingFunction: "glide",
   } as const;
 
   /* The group carries the blink only, so it can squash eye and pupil together. */
@@ -26,39 +26,33 @@
     _groupFocusVisible: blinkMotion,
     _groupHoverEnabled: blinkMotion,
     _hover: blinkMotion,
-    _groupDisabled: { animationName: "none" },
-    _motionReduce: { animationName: "none" },
+    _groupDisabled: { animationName: "[none]" },
+    _motionReduce: { animationName: "[none]" },
   });
 
   /* Opening wide belongs to the almond: a round pupil is the whole point of it. */
   const almondClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
-    },
-    _groupActive: { scale: "1 1.18" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "squish",
+    _groupActive: { scale: "[1 1.18]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const pupilClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "translate, scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "elastic",
-    },
-    _focusVisible: { translate: "0 -1.8px" },
-    _groupFocusVisible: { translate: "0 -1.8px" },
-    _groupHoverEnabled: { translate: "0 -1.8px" },
-    _hover: { translate: "0 -1.8px" },
-    _groupActive: { scale: "1.35", translate: "0 -1.8px" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    transitionTimingFunction: "squish",
+    _focusVisible: { translate: "[0 -1.8px]" },
+    _groupFocusVisible: { translate: "[0 -1.8px]" },
+    _groupHoverEnabled: { translate: "[0 -1.8px]" },
+    _hover: { translate: "[0 -1.8px]" },
+    _groupActive: { scale: "[1.35]", translate: "[0 -1.8px]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 </script>
 

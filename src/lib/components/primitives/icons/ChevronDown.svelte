@@ -21,10 +21,10 @@
   const barbBase = {
     transformBox: "view-box",
     transformOrigin: `${TIP.x}px ${TIP.y}px`,
-    transitionDuration: "180ms",
+    transitionDuration: "quick",
     transitionProperty: "rotate",
     transitionTimingFunction: "glide",
-    _motionReduce: { transitionDuration: "0.01ms" },
+    _motionReduce: { transitionDuration: "instant" },
   } as const;
 
   /*
@@ -34,14 +34,14 @@
    */
   const leftBarb = css({
     ...barbBase,
-    ":where(select):active ~ svg &": { rotate: "-6deg" },
-    ":where(select):hover ~ svg &": { rotate: "5deg" },
+    ":where(select):active ~ svg &": { rotate: "[-6deg]" },
+    ":where(select):hover ~ svg &": { rotate: "[5deg]" },
   });
 
   const rightBarb = css({
     ...barbBase,
-    ":where(select):active ~ svg &": { rotate: "6deg" },
-    ":where(select):hover ~ svg &": { rotate: "-5deg" },
+    ":where(select):active ~ svg &": { rotate: "[6deg]" },
+    ":where(select):hover ~ svg &": { rotate: "[-5deg]" },
   });
 
   const inkClass = css({ fill: "currentColor" });

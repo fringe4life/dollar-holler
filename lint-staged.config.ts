@@ -23,6 +23,9 @@ const config: Configuration = {
   ],
   // Any src file can reintroduce a retired spelling, so the scan is project-wide.
   "src/**/*.{ts,svelte,html,css}": () => ["bun run check:brand"],
+  // CSS allowlist + empty dump in app.css. Function form: no staged filenames.
+  "{src/app.css,src/**/*.css,src/**/*.svelte,theme/**/*.ts,panda.config.ts}":
+    () => ["bun run check:css-pipeline"],
 };
 
 export default config;

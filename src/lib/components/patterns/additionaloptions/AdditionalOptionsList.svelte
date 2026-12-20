@@ -16,37 +16,38 @@
 <ul
   aria-label="Additional options"
   class={css({
-    bgColor: "popover",
+    bgColor: "surface",
     inset: "auto",
-    insetBlockStart: "anchor(bottom)",
-    insetInlineEnd: "anchor(right)",
+    insetBlockStart: "[anchor(bottom)]",
+    insetInlineEnd: "[anchor(right)]",
     cornerShape: CORNER_SHAPE,
-    margin: 1,
+    margin: "1",
     opacity: 0,
     overflow: "hidden",
     position: "fixed",
     rounded: "xl",
     shadow: "lg",
-    scale: 0.98,
+    scale: "[0.98]",
     transformOrigin: "top right",
-    translate: "0 -0.25rem",
+    translate: "[0 -0.25rem]",
     transitionBehavior: "allow-discrete",
-    transitionDuration: "normal",
+    // Closed state is the exit: a menu leaves on depart, a step under its entry.
+    transitionDuration: "tick",
     transitionProperty: "opacity, translate, scale, display",
-    transitionTimingFunction: "ease-in",
+    transitionTimingFunction: "depart",
     positionTryFallbacks: "flip-block flip-inline",
 
     _open: {
       opacity: 1,
-      scale: 1,
-      translate: "0 0",
-      transitionDuration: "fast",
-      transitionTimingFunction: "anticipate",
+      scale: "[1]",
+      translate: "[0 0]",
+      transitionDuration: "quick",
+      transitionTimingFunction: "arrive",
 
       _starting: {
         opacity: 0,
-        scale: 0.98,
-        translate: "0 -0.25rem",
+        scale: "[0.98]",
+        translate: "[0 -0.25rem]",
       },
     },
   })}

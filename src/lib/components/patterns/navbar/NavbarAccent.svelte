@@ -11,17 +11,17 @@
    * cannot stand in for the item being pointed at.
    */
   const accentClass = css({
-    blockSize: 30,
+    blockSize: "[7.5rem]",
     display: "grid",
-    insetBlockStart: "50%",
+    insetBlockStart: "[50%]",
     opacity: 0,
     placeItems: "center",
     pointerEvents: "none",
     position: "absolute",
-    transitionDuration: "normal",
+    transitionDuration: "quick",
     transitionProperty: "opacity, translate",
-    transitionTimingFunction: { base: "ease-out", _supportsLinear: "dramatic" },
-    translate: "0 -50%",
+    transitionTimingFunction: "arrive",
+    translate: "[0 -50%]",
     "[aria-current] > &": { opacity: 1 },
     ".group:not([aria-current]):is(:hover, :focus-visible) > &": {
       opacity: 0.4,
@@ -29,15 +29,15 @@
   });
 
   const startClass = css({
-    insetInlineStart: 0,
-    "[aria-current] > &": { translate: "1.5px -50%" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    insetInlineStart: "0",
+    "[aria-current] > &": { translate: "[1.5px -50%]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const endClass = css({
-    insetInlineEnd: 0,
-    "[aria-current] > &": { translate: "-1.5px -50%" },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    insetInlineEnd: "0",
+    "[aria-current] > &": { translate: "[-1.5px -50%]" },
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   const markClass = css({ fill: "success" });
@@ -45,33 +45,32 @@
   const barClass = css({
     transformBox: "fill-box",
     transformOrigin: "center",
-    transitionDuration: "slow",
+    transitionDuration: "quick",
     transitionProperty: "rotate, translate, scale",
-    transitionTimingFunction: {
-      base: "anticipate",
-      _supportsLinear: "dramatic",
-    },
-    _motionReduce: { transitionDuration: "0.01ms" },
+    // Navigation chrome: the bars fan to a new position, so they glide. The
+    // overshoot curves are kept for glyphs and presses, never for chrome.
+    transitionTimingFunction: "glide",
+    _motionReduce: { transitionDuration: "instant" },
   });
 
   /* Top and bottom peel away from the label; the middle bar holds the line. */
   const topBarClass = css({
     ".group:not([aria-current]):is(:hover, :focus-visible) > &": {
-      rotate: "-16deg",
-      translate: "0 -3.4px",
+      rotate: "[-16deg]",
+      translate: "[0 -3.4px]",
     },
   });
 
   const bottomBarClass = css({
     ".group:not([aria-current]):is(:hover, :focus-visible) > &": {
-      rotate: "16deg",
-      translate: "0 3.4px",
+      rotate: "[16deg]",
+      translate: "[0 3.4px]",
     },
   });
 
   const middleBarClass = css({
     ".group:not([aria-current]):is(:hover, :focus-visible) > &": {
-      scale: "0.82 1",
+      scale: "[0.82 1]",
     },
   });
 </script>

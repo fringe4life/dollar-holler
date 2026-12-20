@@ -75,22 +75,15 @@ interface LineItemRowsEditProps {
 
 export type LineItemRowsProps = LineItemRowsViewProps | LineItemRowsEditProps;
 
-interface LineItemRowBase {
+export type LineItemRowViewProps = {
+  lineItem: LineItemEditRow | NewLineItemWithId;
+};
+
+export type LineItemRowEditProps = {
   canDelete: boolean;
+  fieldAttrs: LineItemFormFieldAttrs;
   isRequired: boolean;
   lineItem: LineItemEditRow | NewLineItemWithId;
-}
-
-interface LineItemRowViewProps {
-  mode: "view";
-}
-
-interface LineItemRowEditProps {
-  fieldAttrs: LineItemFormFieldAttrs;
-  mode: "edit" | "create";
   removeLineItem: (id: Key) => void;
   updateLineItem: (id: Key, patch: LineItemUpdate) => void;
-}
-
-export type LineItemRowProps = LineItemRowBase &
-  (LineItemRowViewProps | LineItemRowEditProps);
+};

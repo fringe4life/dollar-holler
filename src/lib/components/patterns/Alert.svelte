@@ -15,9 +15,9 @@
       backgroundColor: "primary",
       color: "primaryForeground",
       cornerShape: CORNER_SHAPE,
-      marginBlockEnd: 8,
-      minBlockSize: 14,
-      p: 4,
+      marginBlockEnd: "8",
+      minBlockSize: "14",
+      p: "4",
       rounded: "lg",
       textAlign: "center",
     })}

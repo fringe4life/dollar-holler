@@ -26,7 +26,6 @@
     clientStateSignal,
     clientStatus,
     clientSwipeHint,
-    clientTable,
   } from "../styles";
   import type { ClientListResponse } from "../types";
 
@@ -59,7 +58,7 @@
 </script>
 
 <Swipeable
-  contentClass={cx(clientTable, clientRow, stateClass, tableRowBase)}
+  contentClass={cx(clientRow, stateClass, tableRowBase)}
   contentViewTransitionName={`client-${client.id}`}
 >
   {#snippet content(showActions: () => void, isRevealed: boolean)}

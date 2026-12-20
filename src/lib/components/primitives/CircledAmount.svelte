@@ -17,10 +17,10 @@
     backgroundImage: "var(--circle)",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
-    columnGap: 4,
+    columnGap: "4",
     float: "right",
-    minBlockSize: 24,
-    minInlineSize: 64,
+    minBlockSize: "24",
+    minInlineSize: "[16rem]",
     textAlign: "center",
   })}
   style:--circle={`url(${asset("images/circle.svg")})`}

@@ -1,6 +1,16 @@
 import { defineKeyframes } from "@pandacss/dev";
 
 export const keyframes = defineKeyframes({
+  // `animations.spin` / `animations.pulse` name these; the preset used to
+  // supply them, and without the preset the tokens would reference nothing.
+  pulse: {
+    "0%, 100%": { opacity: "1" },
+    "50%": { opacity: "0.5" },
+  },
+  spin: {
+    from: { transform: "rotate(0deg)" },
+    to: { transform: "rotate(360deg)" },
+  },
   "fade-in": {
     from: {
       opacity: "0",

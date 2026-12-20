@@ -7,17 +7,21 @@ export type RouteErrorCopy = {
   message: string;
   /** Noun phrase used in `<title>`. */
   label: string;
+  /** Offer a "Log in" action; set when the session is what failed. */
+  signIn: boolean;
 };
 
 const NOT_FOUND: RouteErrorCopy = {
   label: "Not found",
   message: "We can't find the page you're looking for.",
+  signIn: false,
   subheading: "Sorry",
 };
 
 const SIGNED_OUT: RouteErrorCopy = {
   label: "Signed out",
   message: "Your session ended. Log in again to continue.",
+  signIn: true,
   subheading: "Signed out",
 };
 
@@ -25,12 +29,14 @@ const SERVER_ERROR: RouteErrorCopy = {
   label: "Something went wrong",
   message:
     "Something failed on our side. Reloading the page usually clears it.",
+  signIn: false,
   subheading: "Sorry",
 };
 
 const OTHER: RouteErrorCopy = {
   label: "Error",
   message: "That request didn't work. Reloading the page usually clears it.",
+  signIn: false,
   subheading: "Sorry",
 };
 

@@ -6,6 +6,7 @@ import pandacss from "@pandacss/vite";
 import { sentrySvelteKit } from "@sentry/sveltekit/vite";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { FontaineTransform } from "fontaine";
+import { datashake } from "@ogygia/datashake/vite";
 import { devtools as ogygiaDevtools } from "@ogygia/devtools/vite";
 import { ogygia } from "ogygia/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
@@ -63,7 +64,7 @@ const cssfilterStub = workerEmptyStub("cssfilter.ts");
 const xssRoot = dirname(dirname(require.resolve("xss")));
 const cssfilterMain = require.resolve("cssfilter", { paths: [xssRoot] });
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ command, mode }) => ({
   build: {
     rolldownOptions: {
       // Enable Rolldown build-analysis metadata for Vite DevTools panels
@@ -160,9 +161,9 @@ export default defineConfig(({ mode }) => ({
     // Before sveltekit so island import attributes are rewritten first.
     // Feature plugins list beside ogygia() (not as ogygia({ plugins })) — 0.11 split.
     ogygia(),
-    ...(mode !== "production"
-      ? [ogygiaDevtools({ profiler: true })]
-      : []),
+    datashake(),
+    // `command`, not `mode`: Alchemy's build runs one pass with mode "development".
+    ...(command === "serve" ? [ogygiaDevtools({ profiler: true })] : []),
     sveltekit({
       compilerOptions: {
         experimental: {

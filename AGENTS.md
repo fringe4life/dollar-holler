@@ -1,27 +1,23 @@
-Most formatting and common issues are automatically fixed by ESLint + Prettier + Stylelint.
+## Issue tracker
 
-## Agent skills
+GitHub issues, specs, wayfinder: [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
 
-### Issue tracker
+## Triage labels
 
-GitHub Issues via `gh` (`fringe4life/dollar-holler`). See `docs/agents/issue-tracker.md`.
+Issue and PR label roles: [`docs/agents/triage-labels.md`](docs/agents/triage-labels.md).
 
-### Triage labels
+## Domain
 
-Canonical roles mapped in `docs/agents/triage-labels.md`.
+Glossary, ADRs, ops: [`docs/agents/domain.md`](docs/agents/domain.md).
 
-### Domain docs
+## Kody
 
-Glossary, ADRs, living ops pointers. See `docs/agents/domain.md`.
+Skills registry: package `@fringe4life/dollar-holler`. Local `.agents/skills/<name>/` holds the `description` that fires the read; the file is a pointer to `skills/<name>/SKILL.md` on that package, or a verbatim copy.
 
-### Fallow in Cursor
+## Ids
 
-MCP stdio (`node` bins), no installer. See `docs/agents/fallow-cursor.md`.
+New id column, matcher, remote input, session user, mint, cursor query param: [`docs/agents/ids.md`](docs/agents/ids.md).
 
-### Repo conventions
+## Design
 
-`.agents/skills/feature-blueprint/` is a verbatim copy of the skill in the Kody registry `@fringe4life/dollar-holler`. Edit it there, publish, then copy it down.
-
-### Design
-
-Panda styles, tokens, leftover CSS, `app.css`, fonts. See [`DESIGN.md`](./DESIGN.md).
+Panda, tokens, leftover CSS, `app.css`, fonts: [`DESIGN.md`](./DESIGN.md). `bun run check:product-name` is display spelling (`Dolla Holla`).

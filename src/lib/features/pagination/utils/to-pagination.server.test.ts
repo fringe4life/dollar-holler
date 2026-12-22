@@ -1,14 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import type { CursorRow } from "#features/pagination/types.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import { DEFAULT_PAGINATION_METADATA } from "../constants";
-import { tryParseCursorId } from "./parse-cursor-id";
+import { tryParseUlid } from "./parse-ulid";
 import { toPagination } from "./to-pagination.server";
 
 const BASE_ULID = "01ARYZ6S41TSV4RRFFQ69G5F";
 
-const cursorId = (n: number): CursorId => {
-  const parsed = tryParseCursorId(`${BASE_ULID}${String(n).padStart(2, "0")}`);
+const cursorId = (n: number): Ulid => {
+  const parsed = tryParseUlid(`${BASE_ULID}${String(n).padStart(2, "0")}`);
   if (parsed === false) {
     throw new Error(`fixture cursor ${n} is not a ULID`);
   }

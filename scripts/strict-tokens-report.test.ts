@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  applyEscapeReport,
   applyReport,
   categoryNames,
   classify,
@@ -10,7 +11,11 @@ import {
   collectEscapes,
   CSS_KEYWORDS,
   displayLiteral,
+  ESCAPE_END,
+  ESCAPE_START,
+  PAGE_SKELETON,
   parseDiagnostics,
+  readPage,
   REPORT_END,
   REPORT_START,
   resolveProperty,
@@ -125,6 +130,16 @@ describe("applyReport", () => {
 
   it("refuses a page without markers", () => {
     expect(applyReport("no markers here", "new")).toBeNull();
+  });
+});
+
+describe("readPage", () => {
+  it("starts a missing page from a skeleton both reports fill", () => {
+    const page = readPage(join(tmpdir(), "strict-report-absent.md"));
+    expect(page).toBe(PAGE_SKELETON);
+    const filled = applyEscapeReport(applyReport(page, "types") ?? "", "esc");
+    expect(filled).toContain(`${REPORT_START}\n\ntypes\n${REPORT_END}`);
+    expect(filled).toContain(`${ESCAPE_START}\n\nesc\n${ESCAPE_END}`);
   });
 });
 

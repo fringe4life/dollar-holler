@@ -2,7 +2,7 @@
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
   import { page } from "$app/state";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
   import ClientForm from "#features/clients/components/ClientForm.svelte";
@@ -38,7 +38,7 @@
   import FormPanel from "#lib/components/patterns/form/FormPanel.svelte";
   import Spinner from "#lib/components/primitives/Spinner.svelte";
   import type { BitsButton } from "#lib/types.ts";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { InvoiceId } from "#lib/schemas/ids.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
   import { formatDollars } from "#lib/utils/moneyHelpers.ts";
 
@@ -46,7 +46,7 @@
 
   let { params }: PageProps = $props();
   const toast = getToast();
-  const clientId = $derived(params.id); // CursorId, no assert
+  const clientId = $derived(params.id);
 
   const listArg = $derived(readListQuery(page));
   const summaryArg = $derived(
@@ -56,7 +56,7 @@
 
   // Creating clients belongs to /clients; this route only edits the one client.
   const formPanel = new ItemPanel<ClientSelect>();
-  const invoicePanel = new ItemPanel<UpsertTarget<CursorId>>();
+  const invoicePanel = new ItemPanel<UpsertTarget<InvoiceId>>();
   const deleteModal = new ItemPanel<InvoiceListResponse>();
   const editTarget = $derived(formPanel.item);
   const invoiceTarget = $derived(invoicePanel.item);
@@ -96,7 +96,7 @@
 <svelte:head>
   <title>{pageTitle(client.name)}</title>
   <meta
-    content="Client profile and invoices for {client.name} in {BRAND_NAME}."
+    content="Client profile and invoices for {client.name} in {PRODUCT_NAME}."
     name="description"
   />
 </svelte:head>

@@ -2,7 +2,7 @@
   import { css } from "#styled-system/css/css.js";
   import { cx } from "#styled-system/css/cx.js";
   import { page } from "$app/state";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import { money } from "#lib/components/primitives/money/money.ts";
   import BoundaryError from "#lib/components/patterns/BoundaryError.svelte";
@@ -31,7 +31,7 @@
   } from "#lib/components/patterns/item-panel/ItemPanel.svelte.ts";
   import ConfirmDelete from "#lib/components/patterns/ConfirmDelete.svelte";
   import FormPanel from "#lib/components/patterns/form/FormPanel.svelte";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { InvoiceId } from "#lib/schemas/ids.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
   import { formatDollars } from "#lib/utils/moneyHelpers.ts";
 
@@ -39,7 +39,7 @@
   const listArg = $derived(readListQuery(page));
   const list = $derived(await listInvoices(listArg));
 
-  const formPanel = new ItemPanel<UpsertTarget<CursorId>>();
+  const formPanel = new ItemPanel<UpsertTarget<InvoiceId>>();
   const deleteModal = new ItemPanel<InvoiceListResponse>();
   const formTarget = $derived(formPanel.item);
   const isEdit = $derived(formTarget?.kind === "edit");
@@ -69,7 +69,7 @@
 <svelte:head>
   <title>{pageTitle("Invoices")}</title>
   <meta
-    content="Create, send, and track invoices for your clients in {BRAND_NAME}."
+    content="Create, send, and track invoices for your clients in {PRODUCT_NAME}."
     name="description"
   />
 </svelte:head>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { visuallyHidden } from "#styled-system/patterns/index.js";
   import BoundaryError from "#lib/components/patterns/BoundaryError.svelte";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { ClientId } from "#lib/schemas/ids.ts";
   import type { BitsButton } from "#lib/types.ts";
   import ClientInvoiceOverview from "#features/clients/components/ClientInvoiceOverview.svelte";
   import { clientInvoiceSummary } from "#features/clients/clients.remote.ts";
@@ -9,7 +9,7 @@
 
   interface Props {
     client: ClientSelect;
-    clientId: CursorId;
+    clientId: ClientId;
     onEdit: BitsButton;
     q?: string;
   }

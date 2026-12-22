@@ -14,7 +14,11 @@ import {
   pipe,
   string,
 } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import {
+  clientIdSchema,
+  invoiceIdSchema,
+  lineItemIdSchema,
+} from "#lib/schemas/ids.ts";
 import { optionalZipSchema } from "#lib/utils/zip.ts";
 import type { InvoiceFormLineItem } from "./types.ts";
 
@@ -22,7 +26,7 @@ import type { InvoiceFormLineItem } from "./types.ts";
 export const invoiceFormLineItemSchema = object({
   amount: number(),
   description: string(),
-  id: optional(cursorSchema),
+  id: optional(lineItemIdSchema),
   quantity: number(),
 });
 
@@ -42,11 +46,11 @@ const uniquePersistedLineItemIds = check((items: InvoiceFormLineItem[]) => {
 
 const invoiceFormObjectSchema = object({
   city: optional(string()),
-  clientId: optional(cursorSchema),
+  clientId: optional(clientIdSchema),
   discount: optional(pipe(number(), minValue(0), maxValue(100)), 0),
   dueDate: pipe(string(), isoDate()),
   email: optional(pipe(string(), email())),
-  id: optional(cursorSchema),
+  id: optional(invoiceIdSchema),
   invoiceNumber: pipe(string(), minLength(1, "Invoice number required")),
   isNewClient: optional(boolean(), false),
   issueDate: pipe(string(), isoDate()),

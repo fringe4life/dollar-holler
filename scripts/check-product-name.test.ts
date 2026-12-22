@@ -1,30 +1,30 @@
 import { describe, expect, it } from "bun:test";
 import { readFile } from "node:fs/promises";
-import { BRAND_NAME } from "../src/lib/brand.ts";
-import { collectBrandProblems } from "./check-brand.ts";
+import { PRODUCT_NAME } from "../src/lib/brand.ts";
+import { collectProductNameProblems } from "./check-product-name.ts";
 
 const PAGE = "src/error.html";
 
 const pageWith = ({
-  head = BRAND_NAME,
-  title = `%sveltekit.status% — ${BRAND_NAME}`,
+  head = PRODUCT_NAME,
+  title = `%sveltekit.status% — ${PRODUCT_NAME}`,
 }: {
   head?: string;
   title?: string;
 }): string =>
   `<html><head><title>${title}</title></head><body><div class="slip-head"><span>${head}</span></div></body></html>`;
 
-describe("collectBrandProblems", () => {
+describe("collectProductNameProblems", () => {
   it("accepts the shipped error.html", async () => {
     const page = await readFile(PAGE, "utf8");
     expect(
-      collectBrandProblems({ brand: BRAND_NAME, files: [], page })
+      collectProductNameProblems({ productName: PRODUCT_NAME, files: [], page })
     ).toEqual([]);
   });
 
   it("does not let the title cover for a drifted slip-head", () => {
-    const problems = collectBrandProblems({
-      brand: BRAND_NAME,
+    const problems = collectProductNameProblems({
+      productName: PRODUCT_NAME,
       files: [],
       page: pageWith({ head: "Dollar Holler" }),
     });
@@ -35,8 +35,8 @@ describe("collectBrandProblems", () => {
   });
 
   it("does not let the slip-head cover for a drifted title", () => {
-    const problems = collectBrandProblems({
-      brand: BRAND_NAME,
+    const problems = collectProductNameProblems({
+      productName: PRODUCT_NAME,
       files: [],
       page: pageWith({ title: `%sveltekit.status% — Dollar Holler` }),
     });
@@ -47,10 +47,10 @@ describe("collectBrandProblems", () => {
   });
 
   it("does not treat a comment that names the brand as the title", () => {
-    const problems = collectBrandProblems({
-      brand: BRAND_NAME,
+    const problems = collectProductNameProblems({
+      productName: PRODUCT_NAME,
       files: [],
-      page: `<!-- <title>%sveltekit.status% — ${BRAND_NAME}</title> --><div class="slip-head"><span>${BRAND_NAME}</span></div>`,
+      page: `<!-- <title>%sveltekit.status% — ${PRODUCT_NAME}</title> --><div class="slip-head"><span>${PRODUCT_NAME}</span></div>`,
     });
     expect(
       problems.some((problem) => problem.includes("missing <title>"))
@@ -58,8 +58,8 @@ describe("collectBrandProblems", () => {
   });
 
   it("rejects a second title so copies cannot split", () => {
-    const problems = collectBrandProblems({
-      brand: BRAND_NAME,
+    const problems = collectProductNameProblems({
+      productName: PRODUCT_NAME,
       files: [],
       page: `${pageWith({})}<title>other</title>`,
     });
@@ -69,15 +69,15 @@ describe("collectBrandProblems", () => {
   });
 
   it("flags a retired spelling in scanned files", () => {
-    const problems = collectBrandProblems({
-      brand: BRAND_NAME,
+    const problems = collectProductNameProblems({
+      productName: PRODUCT_NAME,
       files: [
         { path: "src/routes/+page.svelte", text: "Welcome to Dollar Holler\n" },
       ],
       page: pageWith({}),
     });
     expect(problems).toEqual([
-      'src/routes/+page.svelte:1 writes "Dollar Holler" — use BRAND_NAME from src/lib/brand.ts',
+      'src/routes/+page.svelte:1 writes "Dollar Holler" — use PRODUCT_NAME from src/lib/brand.ts',
     ]);
   });
 });

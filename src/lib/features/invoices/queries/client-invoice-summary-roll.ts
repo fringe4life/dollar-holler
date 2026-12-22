@@ -2,13 +2,13 @@ import type {
   ClientInvoiceSummaryFinal,
   ClientInvoiceSummaryInitial,
 } from "#features/invoices/utils/client-invoice-summary.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { InvoiceId } from "#lib/schemas/ids.ts";
 import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 
 /** Per-invoice money row from the client-scoped CTE (#122). */
 export type ClientInvoiceTotalRow = {
   dueDate: Date;
-  id: CursorId;
+  id: InvoiceId;
   invoiceStatus: string | null;
   subtotal: number;
   total: number;

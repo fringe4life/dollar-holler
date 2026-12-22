@@ -1,7 +1,7 @@
 import type { InferOutput } from "valibot";
 import type { HTMLInputAttributes } from "svelte/elements";
 import type { BitsButton, List } from "#lib/types.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, InvoiceId, LineItemId } from "#lib/schemas/ids.ts";
 import type {
   lineItemEditRowSchema,
   lineItemInsertSchema,
@@ -17,7 +17,7 @@ export type LineItemUpdate = Omit<
 
 export type UIKey = number;
 
-export type Key = UIKey | CursorId;
+export type Key = UIKey | LineItemId;
 
 /* A UI row is always fully populated — `newLineItem` supplies every field. The
    insert schema leaves `quantity` optional because the column carries a SQL
@@ -33,7 +33,7 @@ interface InvoiceFormPanel {
 }
 
 interface InvoiceFormEditProps extends InvoiceFormPanel {
-  invoiceId: CursorId;
+  invoiceId: InvoiceId;
   mode: "edit";
 }
 
@@ -41,7 +41,7 @@ type InvoiceFormCreateProps = InvoiceFormPanel & {
   mode: "create";
   invoiceId?: undefined;
   /** Preselects the client, e.g. "+ Invoice" on a client's own page. */
-  clientId?: CursorId;
+  clientId?: ClientId;
 };
 
 export type InvoiceFormProps = InvoiceFormEditProps | InvoiceFormCreateProps;

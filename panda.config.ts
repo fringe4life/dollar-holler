@@ -20,8 +20,8 @@ import { tokens } from "./theme/tokens";
  * `strictTokens` and `strictPropertyValues` are therefore on permanently.
  * They are TypeScript-only (raw values still compile to CSS at runtime), so
  * the gate is `svelte-check`: `bun run typecheck` and the CI typecheck job.
- * `bun run strict:report` renders the inventory in
- * `docs/pandacss-strict-tokens.md`. Without the preset there is no fallback
+ * `bun run strict:report` prints the inventory; `strict:report:write` saves it
+ * to the gitignored `docs/pandacss-strict-tokens.md`. Without the preset there is no fallback
  * vocabulary, so a raw value has nowhere to hide.
  */
 export default defineConfig({

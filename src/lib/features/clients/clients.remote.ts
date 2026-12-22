@@ -21,8 +21,8 @@ import {
   fetchClientInvoiceSummary,
   fetchPaginatedInvoicesForClient,
 } from "#features/invoices/queries/invoices-list.server.ts";
-import { idSchema, listQuerySchema } from "#features/pagination/schemas.ts";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { listQuerySchema } from "#features/pagination/schemas.ts";
+import { clientIdSchema } from "#lib/schemas/ids.ts";
 
 export const listClients = query(listQuerySchema, async (normalized) => {
   const user = requireUser();
@@ -35,7 +35,7 @@ export const clientPickerOptions = query(async () => {
   return { options };
 });
 
-export const getClient = query(cursorSchema, async (id) => {
+export const getClient = query(clientIdSchema, async (id) => {
   const user = requireUser();
   return fetchClientById(user.id, id);
 });
@@ -46,7 +46,7 @@ export const getClient = query(cursorSchema, async (id) => {
  */
 export const listClientInvoices = query(
   object({
-    clientId: cursorSchema,
+    clientId: clientIdSchema,
     listQuery: listQuerySchema,
   }),
   async ({ clientId, listQuery }) => {
@@ -57,7 +57,7 @@ export const listClientInvoices = query(
 
 export const clientInvoiceSummary = query(
   object({
-    clientId: cursorSchema,
+    clientId: clientIdSchema,
     q: optional(string()),
   }),
   async ({ clientId, q }) => {
@@ -96,7 +96,7 @@ export const saveClient = form(clientFormSchema, async (data) => {
 
 export const updateClientStatus = command(
   object({
-    id: cursorSchema,
+    id: clientIdSchema,
     ...clientStatusSchema.entries,
   }),
   async ({ id, clientStatus }) => {
@@ -107,10 +107,13 @@ export const updateClientStatus = command(
   }
 );
 
-export const deleteClient = command(idSchema, async ({ id }) => {
-  const user = await requireUserMutation();
-  const result = await deleteClientRow(user.id, id);
-  void clientPickerOptions().refresh();
-  await requested(listClients, 4).refreshAll();
-  return result;
-});
+export const deleteClient = command(
+  object({ id: clientIdSchema }),
+  async ({ id }) => {
+    const user = await requireUserMutation();
+    const result = await deleteClientRow(user.id, id);
+    void clientPickerOptions().refresh();
+    await requested(listClients, 4).refreshAll();
+    return result;
+  }
+);

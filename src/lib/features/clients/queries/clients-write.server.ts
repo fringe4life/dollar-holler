@@ -3,12 +3,12 @@ import { and, eq } from "drizzle-orm";
 import { db } from "#lib/server/db/index.ts";
 import { clients as clientsTable } from "#lib/server/db/schema.ts";
 import type { ClientStatus } from "#lib/server/db/types.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, UserId } from "#lib/schemas/ids.ts";
 import type { ClientInsert, ClientSelect, ClientUpdate } from "../types";
 
 export const fetchClientById = async (
-  userId: string,
-  id: CursorId
+  userId: UserId,
+  id: ClientId
 ): Promise<ClientSelect> => {
   const client = await db.query.clients.findFirst({
     where: { id: { eq: id }, userId: { eq: userId } },
@@ -21,9 +21,9 @@ export const fetchClientById = async (
 };
 
 export const insertClient = async (
-  userId: string,
+  userId: UserId,
   body: ClientInsert
-): Promise<{ id: CursorId }> => {
+): Promise<{ id: ClientId }> => {
   const { id: _omitId, ...values } = body;
   const [inserted] = await db
     .insert(clientsTable)
@@ -39,8 +39,8 @@ export const insertClient = async (
 };
 
 export const patchClient = async (
-  userId: string,
-  id: CursorId,
+  userId: UserId,
+  id: ClientId,
   body: ClientUpdate
 ): Promise<ClientSelect> => {
   const [updated] = await db
@@ -56,8 +56,8 @@ export const patchClient = async (
 };
 
 export const patchClientStatus = async (
-  userId: string,
-  id: CursorId,
+  userId: UserId,
+  id: ClientId,
   clientStatus: ClientStatus
 ) => {
   const [updated] = await db
@@ -75,7 +75,7 @@ export const patchClientStatus = async (
   return updated;
 };
 
-export const deleteClientRow = async (userId: string, id: CursorId) => {
+export const deleteClientRow = async (userId: UserId, id: ClientId) => {
   const [deleted] = await db
     .delete(clientsTable)
     .where(and(eq(clientsTable.id, id), eq(clientsTable.userId, userId)))

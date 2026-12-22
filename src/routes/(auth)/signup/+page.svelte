@@ -6,13 +6,13 @@
     wake: "load",
   };
   import { authHeading } from "#features/auth/styles.ts";
-  import { BRAND_NAME } from "#lib/brand.ts";
+  import { PRODUCT_NAME } from "#lib/brand.ts";
 </script>
 
 <svelte:head>
-  <title>Create your {BRAND_NAME} account</title>
+  <title>Create your {PRODUCT_NAME} account</title>
   <meta
-    content="Sign up for {BRAND_NAME} to send professional invoices and manage clients from one dashboard."
+    content="Sign up for {PRODUCT_NAME} to send professional invoices and manage clients from one dashboard."
     name="description"
   />
 </svelte:head>

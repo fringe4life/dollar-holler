@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "#lib/server/db/index.ts";
 import { settings as settingsTable } from "#lib/server/db/schema.ts";
 import type { SettingsInsert, SettingsSelect, SettingsUpdate } from "../types";
+import type { UserId } from "#lib/schemas/ids.ts";
 
 const omitMeta = (row: typeof settingsTable.$inferSelect): SettingsSelect => {
   const { createdAt: _c, updatedAt: _u, userId: _userId, ...rest } = row;
@@ -10,7 +11,7 @@ const omitMeta = (row: typeof settingsTable.$inferSelect): SettingsSelect => {
 };
 
 export const fetchSettings = async (
-  userId: string
+  userId: UserId
 ): Promise<SettingsSelect | null> => {
   const row = await db.query.settings.findFirst({
     where: { userId: { eq: userId } },
@@ -19,7 +20,7 @@ export const fetchSettings = async (
 };
 
 export const insertSettings = async (
-  userId: string,
+  userId: UserId,
   body: SettingsInsert
 ): Promise<SettingsSelect> => {
   const [created] = await db
@@ -36,7 +37,7 @@ export const insertSettings = async (
 };
 
 export const patchSettings = async (
-  userId: string,
+  userId: UserId,
   body: SettingsUpdate
 ): Promise<SettingsSelect> => {
   const [updated] = await db

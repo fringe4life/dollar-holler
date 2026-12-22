@@ -2,13 +2,13 @@
   import { css } from "#styled-system/css/css.js";
   import { center } from "#styled-system/patterns/index.js";
   import { asset } from "$app/paths";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
 </script>
 
 <svelte:head>
   <title>{pageTitle("Thank You!")}</title>
   <meta
-    content="Payment received. Thank you for using {BRAND_NAME} invoices."
+    content="Payment received. Thank you for using {PRODUCT_NAME} invoices."
     name="description"
   />
 </svelte:head>

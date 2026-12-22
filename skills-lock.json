@@ -1,0 +1,103 @@
+{
+  "skills": {
+    "custom-extensions": {
+      "computedHash": "b077ddbb1b0d5bc01badbf65a19aa222da892aeb88212fc45af32b34081d4363",
+      "skillPath": "skills/custom-extensions/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "docs-features": {
+      "computedHash": "428c2957794fccf41ebe2d6ed553cf1fb568f402ffa0bcccb4f16e2f3d57f6a6",
+      "skillPath": "skills/docs-features/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "drizzle": {
+      "computedHash": "c91331769b0cf9a9f5592d9ea5cf0998fdfcd81c4ed1fb0d8784ada819a797e9",
+      "skillPath": "skills/drizzle/SKILL.md",
+      "source": "drizzle-kit",
+      "sourceType": "node_modules",
+      "version": "1.0.0-rc.6"
+    },
+    "fallow-setup": {
+      "computedHash": "6c369b666fe87f820ed470ec7fd3fac0b42ea99c21e177dfbc23c3e43f61893c",
+      "skillPath": "skills/fallow-setup/SKILL.md",
+      "source": "fallow",
+      "sourceType": "node_modules",
+      "version": "3.58.0"
+    },
+    "octane-rendering": {
+      "computedHash": "45f244a2c27b337b1b91a039d10923fba1fffa8e475aea6996ac83e2d66ec961",
+      "skillPath": "skills/octane-rendering/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "panda-css": {
+      "computedHash": "051f93085c5593fe82da0c20cbb41b35e667d16008beb56698cf145eee49970e",
+      "skillPath": "skills/panda-css/SKILL.md",
+      "source": "@pandacss/dev",
+      "sourceType": "node_modules",
+      "version": "2.7.0"
+    },
+    "panda-css-migrate": {
+      "computedHash": "6aff29d9b56deb8f59e9aa6cf578b4a99790a0f464cd76532f802f157a895646",
+      "skillPath": "skills/panda-css-migrate/SKILL.md",
+      "source": "@pandacss/dev",
+      "sourceType": "node_modules",
+      "version": "2.7.0"
+    },
+    "panda-css-theming": {
+      "computedHash": "793675c6f46633bbe9d7affeba4966855ea1d0ee64978706895da01335c1f9f1",
+      "skillPath": "skills/panda-css-theming/SKILL.md",
+      "source": "@pandacss/dev",
+      "sourceType": "node_modules",
+      "version": "2.7.0"
+    },
+    "production-pipelines": {
+      "computedHash": "3b2fcd1d81136d96d543261e5c059cb6dc0db73e6ada3a54e0eb83c79e6c4356",
+      "skillPath": "skills/production-pipelines/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "react-rendering": {
+      "computedHash": "33094bbb800ee89caf5306726f14be8c62cfcc62b8232b099f245909a6c46747",
+      "skillPath": "skills/react-rendering/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "render-markdown": {
+      "computedHash": "54bb2295b9761c387067a81c05243335bf3bbd070eb3b53a85e2f22f9e37df06",
+      "skillPath": "skills/render-markdown/SKILL.md",
+      "source": "@tanstack/markdown",
+      "sourceType": "node_modules",
+      "version": "1.2.2"
+    },
+    "varlock": {
+      "computedHash": "4f3e6c5a0d14b423e905561020a9dcfa77cfe8b645fe448b6edcdb1681b42949",
+      "skillPath": "skills/varlock/SKILL.md",
+      "source": "varlock",
+      "sourceType": "node_modules",
+      "version": "1.26.0"
+    },
+    "vite-devtools-svelte-perf-audit": {
+      "computedHash": "bb71760dbd2d887cbe0462bcf9f1a620f9f790e230837b9ae542e1e4f225686d",
+      "skillPath": "skills/vite-devtools-svelte-perf-audit/SKILL.md",
+      "source": "vite-devtools-svelte",
+      "sourceType": "node_modules",
+      "version": "0.7.0"
+    },
+    "vite-devtools-svelte-perf-fix": {
+      "computedHash": "d29cc6061bd0f82c43e9c1fcb44f47995c73cc8279ee754185e753c106947b7a",
+      "skillPath": "skills/vite-devtools-svelte-perf-fix/SKILL.md",
+      "source": "vite-devtools-svelte",
+      "sourceType": "node_modules",
+      "version": "0.7.0"
+    }
+  },
+  "version": 2
+}

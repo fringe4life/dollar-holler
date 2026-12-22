@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { db } from "#lib/server/db/index.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import type { ClientSelect } from "#features/clients/types.ts";
 import type { LineItemEditRow } from "#features/line-items/types.ts";
 import type { InvoiceSelect } from "../types";
@@ -22,8 +22,8 @@ type InvoiceDetail = {
  * Ownership: `userId` on invoice WHERE; nested client/lineItems also scoped.
  */
 export const fetchInvoiceDetail = async (
-  userId: string,
-  id: CursorId
+  userId: UserId,
+  id: InvoiceId
 ): Promise<InvoiceDetail> => {
   const row = await db.query.invoices.findFirst({
     columns: { userId: false },

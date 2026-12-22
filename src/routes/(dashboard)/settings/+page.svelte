@@ -1,7 +1,7 @@
 <script lang="ts">
   import { css } from "#styled-system/css/css.js";
   import { grid, gridItem } from "#styled-system/patterns/index.js";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   // Not an ogygia island: PasswordForm calls getToast() (Svelte context from Toaster).
   import PasswordForm from "#features/auth/components/PasswordForm.svelte";
@@ -30,7 +30,7 @@
 <svelte:head>
   <title>{pageTitle("Invoice settings")}</title>
   <meta
-    content="Update your business details, invoice defaults, and password in {BRAND_NAME}."
+    content="Update your business details, invoice defaults, and password in {PRODUCT_NAME}."
     name="description"
   />
 </svelte:head>

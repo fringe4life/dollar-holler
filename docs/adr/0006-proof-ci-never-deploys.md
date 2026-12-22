@@ -8,4 +8,4 @@ Fork PRs get a read-only `GITHUB_TOKEN`; BundleWatch may 403 the commit status a
 
 Deploy-from-Actions is deferred ([#234](https://github.com/fringe4life/dollar-holler/issues/234)). When it exists it needs a separate GitHub Environment, a production rebuild, and no reuse of PR artifacts.
 
-Jobs and pre-commit: [`docs/ci.md`](../ci.md). Egress and Settings: [`.github/workflows/README.md`](../../.github/workflows/README.md).
+Egress and Settings: [`.github/workflows/README.md`](../../.github/workflows/README.md).

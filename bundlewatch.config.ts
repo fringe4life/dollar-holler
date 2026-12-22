@@ -7,6 +7,7 @@ import type { BundlewatchConfig } from "bundlewatch";
  *
  * maxSize fails the job; growth vs main baseline is reported on the
  * `bundlewatch` commit status / results page (no fail-on-percent default).
+ * The first green push to `main` seeds that baseline.
  */
 const config = {
   defaultCompression: "gzip",

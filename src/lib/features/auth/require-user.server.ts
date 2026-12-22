@@ -1,6 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { getRequestEvent } from "$app/server";
 import { getAuth } from "#lib/auth.server.ts";
+import { toSessionUser } from "./session-user.ts";
 
 /** Session from hooks (`locals.user`). Use for `query`. */
 export const requireUser = () => {
@@ -21,5 +22,9 @@ export const requireUserMutation = async () => {
   if (!session?.user) {
     error(401, "Unauthorized");
   }
-  return session.user;
+  const user = toSessionUser(session.user);
+  if (!user) {
+    error(401, "Unauthorized");
+  }
+  return user;
 };

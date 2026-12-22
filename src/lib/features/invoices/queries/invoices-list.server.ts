@@ -31,7 +31,7 @@ import {
   invoices as invoicesTable,
   lineItems as lineItemsTable,
 } from "#lib/server/db/schema.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import type { Maybe } from "#lib/types.ts";
 import { tryCatch } from "#lib/utils/try-catch.ts";
 
@@ -64,8 +64,8 @@ const searchWhere = (q: Maybe<string>) => {
 
 /** User + client + optional search (same `q` semantics as global invoice list). */
 const clientInvoiceListWhere = (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   q: Maybe<string>
 ) =>
   andFilters(
@@ -144,7 +144,7 @@ const fetchInvoicePageWithoutExtras = async ({
 
 // biome-ignore lint/suspicious/useAwait: await is not needed for fetchCursorPaginatedList
 export const fetchPaginatedInvoices = async (
-  userId: string,
+  userId: UserId,
   input: PaginationSearchParams
 ): Promise<CursorPaginatedList<InvoiceListResponse>> => {
   const ws = withUserAndSearch(userId, searchWhere(input.q));
@@ -268,7 +268,7 @@ const mapClientInvoiceTotalRows = (
   rows: ReadonlyArray<{
     discount: unknown;
     dueDate: Date;
-    id: CursorId;
+    id: InvoiceId;
     invoiceStatus: string | null;
     subtotal: unknown;
   }>
@@ -291,8 +291,8 @@ const mapClientInvoiceTotalRows = (
  * RQB list findMany paths are left unprepared (cursor + search shape explosion).
  */
 const fetchClientInvoiceTotalRows = async (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   q: Maybe<string>
 ): Promise<ClientInvoiceTotalRow[]> => {
   const prepared = getClientInvoiceTotalsPrepared(getDb());
@@ -318,8 +318,8 @@ type KitRequestEvent = ReturnType<typeof getRequestEvent>;
 const totalsByEvent = new WeakMap<KitRequestEvent, TotalsCache>();
 
 const totalsCacheKey = (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   q: Maybe<string>
 ): string => `${userId}\0${clientId}\0${q?.trim() ?? ""}`;
 
@@ -328,8 +328,8 @@ const totalsCacheKey = (
  * Outside a request (scripts/tests): uncached fetch.
  */
 const getClientInvoiceTotalRowsCached = (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   q: Maybe<string>
 ): Promise<ClientInvoiceTotalRow[]> => {
   const key = totalsCacheKey(userId, clientId, q);
@@ -355,8 +355,8 @@ const getClientInvoiceTotalRowsCached = (
 
 // biome-ignore lint/suspicious/useAwait: await is not needed for fetchCursorPaginatedList
 export const fetchPaginatedInvoicesForClient = async (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   input: PaginationSearchParams
 ): Promise<CursorPaginatedList<InvoiceListResponse>> => {
   const ws = clientInvoiceListWhere(userId, clientId, input.q);
@@ -392,8 +392,8 @@ export const fetchPaginatedInvoicesForClient = async (
  * Uses the same request-memoized CTE as `fetchPaginatedInvoicesForClient`.
  */
 export const fetchClientInvoiceSummary = async (
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   q: Maybe<string>
 ): Promise<ClientInvoiceSummaryFinal> => {
   const rows = await getClientInvoiceTotalRowsCached(userId, clientId, q);

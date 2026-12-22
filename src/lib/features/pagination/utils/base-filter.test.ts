@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { parse } from "valibot";
+import { userIdSchema } from "#lib/schemas/ids.ts";
 import { andFilters, withUserAndSearch } from "./base-filter";
+
+const userId = parse(userIdSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
 
 describe("andFilters", () => {
   it("returns {} when every part is omitted", () => {
@@ -27,15 +31,15 @@ describe("andFilters", () => {
 
 describe("withUserAndSearch", () => {
   it("omits search when undefined (no EmptyFilter / empty OR)", () => {
-    expect(withUserAndSearch("u1", undefined)).toEqual({
-      userId: { eq: "u1" },
+    expect(withUserAndSearch(userId, undefined)).toEqual({
+      userId: { eq: userId },
     });
   });
 
   it("ANDs a non-empty search clause", () => {
     const sw = { OR: [{ name: { like: "%ada%" } }] };
-    expect(withUserAndSearch("u1", sw)).toEqual({
-      AND: [{ userId: { eq: "u1" } }, sw],
+    expect(withUserAndSearch(userId, sw)).toEqual({
+      AND: [{ userId: { eq: userId } }, sw],
     });
   });
 });

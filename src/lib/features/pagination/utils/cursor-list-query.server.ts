@@ -1,4 +1,4 @@
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import { andFilters } from "./base-filter";
 import type { ListDirection } from "../types";
 
@@ -11,7 +11,7 @@ type CursorListQueryResolved = {
 
 const mergeBaseAndCursor = (
   baseWhere: Record<string, unknown> | undefined,
-  cursor: CursorId,
+  cursor: Ulid,
   direction: "forward" | "backward"
 ): Record<string, unknown> => {
   const cursorWhere =
@@ -38,7 +38,7 @@ const mergeBaseAndCursor = (
  */
 export const resolveCursorListQuery = <TBase extends Record<string, unknown>>(
   baseWhere: TBase | undefined,
-  cursor: CursorId | undefined,
+  cursor: Ulid | undefined,
   direction: ListDirection | undefined = "forward",
   _idColumn?: unknown
 ): CursorListQueryResolved => {

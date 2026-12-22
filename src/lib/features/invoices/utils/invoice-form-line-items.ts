@@ -4,10 +4,9 @@ import type {
   LineItemInsert,
   NewLineItemWithId,
 } from "#features/line-items/types.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
 import type { InvoiceFormData, InvoiceFormLineItem } from "../types.ts";
 import { parse } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { lineItemIdSchema, type LineItemId } from "#lib/schemas/ids.ts";
 
 /** Drop blank description rows; keep billed `amount` as submitted. */
 export const filterInvoiceFormLineItems = (
@@ -59,7 +58,7 @@ export const newClientFromInvoiceForm = (
 type LineItemFormFieldValues = {
   amount: number;
   description: string;
-  persistedId: CursorId | undefined;
+  persistedId: LineItemId | undefined;
   quantity: number;
 };
 
@@ -71,14 +70,15 @@ export const lineItemFormFieldValues = (
   return {
     amount: item?.amount ?? 0,
     description: item?.description ?? "",
-    persistedId: typeof id === "string" ? parse(cursorSchema, id) : undefined,
+    persistedId:
+      typeof id === "string" ? parse(lineItemIdSchema, id) : undefined,
     quantity: item?.quantity ?? 0,
   };
 };
 
 export const lineItemHiddenIdAttrs = <T>(
-  persistedId: CursorId | undefined,
-  asHidden: (id: CursorId) => T
+  persistedId: LineItemId | undefined,
+  asHidden: (id: LineItemId) => T
 ): { id: T } | Record<string, never> => {
   if (!persistedId) {
     return {};

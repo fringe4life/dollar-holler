@@ -14,7 +14,7 @@
   };
   import LandingNav from "#features/landing-page/components/LandingNav.svelte";
   import Reviews from "#features/landing-page/components/Reviews.svelte";
-  import { BRAND_NAME } from "#lib/brand.ts";
+  import { PRODUCT_NAME } from "#lib/brand.ts";
   import Button from "#lib/components/primitives/button/button.svelte";
   import ArrowUpRight from "#lib/components/primitives/icons/ArrowUpRight.svelte";
 
@@ -293,9 +293,9 @@
 </script>
 
 <svelte:head>
-  <title>{BRAND_NAME} — Invoicing with a little less admin</title>
+  <title>{PRODUCT_NAME} — Invoicing with a little less admin</title>
   <meta
-    content="Create invoices, keep client details close, and set invoice statuses when you're ready. {BRAND_NAME} records your status—it doesn't process payments."
+    content="Create invoices, keep client details close, and set invoice statuses when you're ready. {PRODUCT_NAME} records your status—it doesn't process payments."
     name="description"
   />
 </svelte:head>
@@ -369,7 +369,7 @@
   <footer class={footerClass}>
     <div class={footerInnerClass}>
       <a
-        aria-label="{BRAND_NAME} home"
+        aria-label="{PRODUCT_NAME} home"
         class={footerBrandClass}
         href={resolve("/")}
       >
@@ -380,7 +380,7 @@
           src={asset("images/logo.svg")}
           width="32"
         />
-        <span>{BRAND_NAME}</span>
+        <span>{PRODUCT_NAME}</span>
       </a>
       <p class={footerTagClass}>More making. Less muddle.</p>
       <LandingFooterSession>

@@ -6,6 +6,8 @@
  *   optional key present; prefer omit-key / early-return otherwise.
  */
 
+import type { UserId } from "#lib/schemas/ids.ts";
+
 type RqbWhere = Record<string, unknown>;
 
 /**
@@ -25,9 +27,9 @@ export function andFilters(...parts: Array<RqbWhere | undefined>): RqbWhere {
 }
 
 export function withUserAndSearch<T extends RqbWhere>(
-  userId: string,
+  userId: UserId,
   sw: T | undefined
-): { userId: { eq: string } } | { AND: [{ userId: { eq: string } }, T] } {
+): { userId: { eq: UserId } } | { AND: [{ userId: { eq: UserId } }, T] } {
   const base = { userId: { eq: userId } };
   // Omit search (no EmptyFilter): empty/missing `q` must not become `AND`/`OR: []`.
   if (sw === undefined) {

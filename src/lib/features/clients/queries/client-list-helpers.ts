@@ -29,7 +29,7 @@ import {
   invoices as invoicesTable,
   lineItems as lineItemsTable,
 } from "#lib/server/db/schema.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, UserId } from "#lib/schemas/ids.ts";
 import { roundDollars } from "#lib/utils/moneyHelpers.ts";
 import { tryCatch } from "#lib/utils/try-catch.ts";
 
@@ -116,10 +116,10 @@ const getClientReceivedBalancePrepared = (database: AppDatabase) => {
  * Tenant-scoped via `userId` (defense-in-depth; matches other invoice queries).
  */
 export const fetchClientReceivedBalanceForIds = async (
-  userId: string,
-  clientIds: readonly CursorId[]
-): Promise<Map<CursorId, ClientReceivedBalance>> => {
-  const result = new Map<CursorId, ClientReceivedBalance>();
+  userId: UserId,
+  clientIds: readonly ClientId[]
+): Promise<Map<ClientId, ClientReceivedBalance>> => {
+  const result = new Map<ClientId, ClientReceivedBalance>();
   for (const id of clientIds) {
     result.set(id, emptyMoney());
   }

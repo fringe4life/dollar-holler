@@ -10,7 +10,7 @@ import {
   insertLineItems,
   syncLineItems,
 } from "#features/line-items/queries/line-items.server.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import {
   emptyToNull,
   filterInvoiceFormLineItems,
@@ -18,9 +18,9 @@ import {
 } from "../utils/invoice-form-line-items";
 
 const persistClientId = async (
-  userId: string,
+  userId: UserId,
   data: InvoiceFormData
-): Promise<CursorId> => {
+): Promise<ClientId> => {
   if (data.isNewClient) {
     const body = newClientFromInvoiceForm(data);
     if (!body) {
@@ -39,7 +39,7 @@ const persistClientId = async (
   return data.clientId;
 };
 
-const invoiceFieldsFromForm = (data: InvoiceFormData, clientId: CursorId) => ({
+const invoiceFieldsFromForm = (data: InvoiceFormData, clientId: ClientId) => ({
   clientId,
   discount: data.discount,
   dueDate: new Date(data.dueDate),
@@ -51,9 +51,9 @@ const invoiceFieldsFromForm = (data: InvoiceFormData, clientId: CursorId) => ({
 });
 
 export const persistInvoice = async (
-  userId: string,
+  userId: UserId,
   data: InvoiceFormData
-): Promise<{ id: CursorId }> => {
+): Promise<{ id: InvoiceId }> => {
   const clientId = await persistClientId(userId, data);
   const lineItems = filterInvoiceFormLineItems(data.lineItems);
   const fields = invoiceFieldsFromForm(data, clientId);

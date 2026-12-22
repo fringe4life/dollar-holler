@@ -7,14 +7,14 @@ import {
   pipe,
   string,
 } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { clientIdSchema } from "#lib/schemas/ids.ts";
 import { zipSchema } from "#lib/utils/zip.ts";
 
 /** HTML `form()` payload for the client panel (strings only). */
 export const clientFormSchema = object({
   city: string(),
   email: pipe(string(), email()),
-  id: optional(cursorSchema),
+  id: optional(clientIdSchema),
   name: pipe(string(), minLength(1)),
   state: string(),
   street: string(),

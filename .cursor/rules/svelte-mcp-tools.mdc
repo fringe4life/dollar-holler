@@ -1,0 +1,6 @@
+---
+description: Override Svelte plugin list-sections
+alwaysApply: true
+---
+
+Svelte MCP: skip `list-sections` unless the Kit/Svelte API is unknown. For `defineParams`, `resolve`, `$derived`, `$state`, `$props`, remotes, and route-folder renames, call `get-documentation` with named sections or skip MCP. `svelte-autofixer` only for `.svelte` / `.svelte.ts` written this turn. This overrides the marketplace plugin rule `svelte-mcp-tools.mdc`.

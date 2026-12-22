@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { parse } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { lineItemIdSchema } from "#lib/schemas/ids.ts";
 import { planLineItemSync } from "./line-item-sync";
 
-const idA = parse(cursorSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
-const idB = parse(cursorSchema, "01ARYZ6S41TSV4RRFFQ69G5FAW");
-const idForeign = parse(cursorSchema, "01ARYZ6S41TSV4RRFFQ69G5FB0");
+const idA = parse(lineItemIdSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
+const idB = parse(lineItemIdSchema, "01ARYZ6S41TSV4RRFFQ69G5FAW");
+const idForeign = parse(lineItemIdSchema, "01ARYZ6S41TSV4RRFFQ69G5FB0");
 
 const row = (
   id: typeof idA,

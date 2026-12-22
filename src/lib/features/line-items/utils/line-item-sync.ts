@@ -1,8 +1,8 @@
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { LineItemId } from "#lib/schemas/ids.ts";
 import type { LineItemInsert } from "../types";
 
 export type LineItemSyncPlan = {
-  keepIds: CursorId[];
+  keepIds: LineItemId[];
   toInsert: Array<{
     amount: number;
     description: string;
@@ -11,7 +11,7 @@ export type LineItemSyncPlan = {
   toUpsert: Array<{
     amount: number;
     description: string;
-    id: CursorId;
+    id: LineItemId;
     quantity: number;
   }>;
 };
@@ -23,7 +23,7 @@ const resolvedQuantity = (quantity: LineItemInsert["quantity"]): number =>
   quantity ?? DEFAULT_LINE_QUANTITY;
 
 const toUpsertRow = (
-  id: CursorId,
+  id: LineItemId,
   item: LineItemInsert
 ): LineItemSyncPlan["toUpsert"][number] => ({
   amount: item.amount,
@@ -39,14 +39,17 @@ const toUpsertRow = (
  * Duplicate owned ids: last occurrence wins.
  */
 export const planLineItemSync = (
-  existingIds: Iterable<CursorId>,
+  existingIds: Iterable<LineItemId>,
   incoming: LineItemInsert[]
 ): LineItemSyncPlan => {
   const ownedIds = new Set(existingIds);
-  const keepIds: CursorId[] = [];
-  const seenKeep = new Set<CursorId>();
+  const keepIds: LineItemId[] = [];
+  const seenKeep = new Set<LineItemId>();
   const toInsert: LineItemSyncPlan["toInsert"] = [];
-  const upsertById = new Map<CursorId, LineItemSyncPlan["toUpsert"][number]>();
+  const upsertById = new Map<
+    LineItemId,
+    LineItemSyncPlan["toUpsert"][number]
+  >();
 
   for (const item of incoming) {
     const ownedId =

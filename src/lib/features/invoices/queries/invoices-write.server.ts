@@ -9,14 +9,14 @@ import {
   appendInvoiceNotesTermsHtmlForPatch,
 } from "#lib/server/utils/invoice-notes-terms-html.server.ts";
 import { assertAllowedInvoiceStatusTransition } from "#lib/server/utils/invoice-status-transitions.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import { stripNullishEntries } from "#lib/utils/strip-nullish-entries.ts";
 import type { InvoiceInsert, InvoiceSelect, InvoiceUpdate } from "../types";
 import { verifyInvoiceStatus } from "./verify-invoice";
 
 export const fetchInvoiceById = async (
-  userId: string,
-  id: CursorId
+  userId: UserId,
+  id: InvoiceId
 ): Promise<InvoiceSelect> => {
   const invoice = await db.query.invoices.findFirst({
     where: { id: { eq: id }, userId: { eq: userId } },
@@ -29,9 +29,9 @@ export const fetchInvoiceById = async (
 };
 
 export const insertInvoice = async (
-  userId: string,
+  userId: UserId,
   body: InvoiceInsert
-): Promise<{ id: CursorId }> => {
+): Promise<{ id: InvoiceId }> => {
   const html = appendInvoiceNotesTermsHtmlForInsert(body);
   const [inserted] = await db
     .insert(invoicesTable)
@@ -48,10 +48,10 @@ export const insertInvoice = async (
 };
 
 export const patchInvoice = async (
-  userId: string,
-  id: CursorId,
+  userId: UserId,
+  id: InvoiceId,
   body: InvoiceUpdate
-): Promise<{ id: CursorId }> => {
+): Promise<{ id: InvoiceId }> => {
   const current = await verifyInvoiceStatus(userId, id);
   if (!current?.id) {
     error(404, "Invoice not found");
@@ -87,12 +87,12 @@ export const patchInvoice = async (
 };
 
 export const patchInvoiceStatus = async (
-  userId: string,
-  id: CursorId,
+  userId: UserId,
+  id: InvoiceId,
   invoiceStatus: InvoiceStatus
-): Promise<{ id: CursorId }> => patchInvoice(userId, id, { invoiceStatus });
+): Promise<{ id: InvoiceId }> => patchInvoice(userId, id, { invoiceStatus });
 
-export const deleteInvoiceRow = async (userId: string, id: CursorId) => {
+export const deleteInvoiceRow = async (userId: UserId, id: InvoiceId) => {
   const [deleted] = await db
     .delete(invoicesTable)
     .where(and(eq(invoicesTable.id, id), eq(invoicesTable.userId, userId)))

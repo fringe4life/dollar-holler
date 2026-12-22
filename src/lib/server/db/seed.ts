@@ -4,7 +4,13 @@ import type { ClientInsert, ClientSelect } from "#features/clients/types.ts";
 import type { LineItemInsert } from "#features/line-items/types.ts";
 import type { SettingsInsert } from "#features/settings/types.ts";
 import { appendInvoiceNotesTermsHtmlForInsert } from "#lib/server/utils/invoice-notes-terms-html.server.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import {
+  clientIdSchema,
+  invoiceIdSchema,
+  lineItemIdSchema,
+  type InvoiceId,
+  type UserId,
+} from "#lib/schemas/ids.ts";
 import { createId } from "../utils/create-id";
 import { createDb } from "./create-db";
 import { clients, invoices, lineItems, settings } from "./schema";
@@ -95,7 +101,7 @@ async function main() {
   await db.delete(settings);
 
   // 3) Create settings for each user
-  const settingsData: Array<SettingsInsert & { userId: string }> = users.map(
+  const settingsData: Array<SettingsInsert & { userId: UserId }> = users.map(
     (u) => ({
       city: ["Coolville", "Tech City", "Dev Town", "Code Springs"][
         Math.floor(Math.random() * 4)
@@ -117,7 +123,7 @@ async function main() {
   console.log(`✅ Created settings for ${settingsData.length} users`);
 
   // 4) Each user gets one client per *other* user (contact = that user’s settings)
-  const clientsData: Array<ClientInsert & { userId: string }> = [];
+  const clientsData: Array<ClientInsert & { userId: UserId }> = [];
   for (let i = 0; i < users.length; i++) {
     const u = users[i];
     for (let j = 0; j < users.length; j++) {
@@ -131,7 +137,7 @@ async function main() {
           ? "active"
           : "archive") as ClientStatus,
         email: peer.email,
-        id: createId(),
+        id: createId(clientIdSchema),
         name: peer.myName,
         state: peer.state,
         street: peer.street,
@@ -171,7 +177,7 @@ async function main() {
 
   const invoicesData: (typeof invoices.$inferInsert)[] = [];
   const lineItemsData: Array<
-    LineItemInsert & { userId: string; invoiceId: CursorId }
+    LineItemInsert & { userId: UserId; invoiceId: InvoiceId }
   > = [];
 
   const clientsByUserId = new Map<string, ClientSelect[]>();
@@ -232,7 +238,7 @@ async function main() {
     for (let n = 0; n < invoicesPerUser; n++) {
       // Spread across this user’s clients (one per other user), round-robin
       const ownedClient = ownedClients[n % ownedClients.length];
-      const invoiceId = createId();
+      const invoiceId = createId(invoiceIdSchema);
       const issueDate = randomDateWithinLast6Months();
       const dueDate = randomDateWithinLast3Months();
       invoiceSeq += 1;
@@ -275,7 +281,7 @@ async function main() {
           amount: Math.floor(Math.random() * 5000) + 100,
           description:
             descriptions[Math.floor(Math.random() * descriptions.length)],
-          id: createId(),
+          id: createId(lineItemIdSchema),
           invoiceId,
           quantity: Math.floor(Math.random() * 5) + 1,
           userId: u.id,

@@ -5,7 +5,7 @@
   import { afterNavigate } from "$app/navigation";
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { BRAND_NAME } from "#lib/brand.ts";
+  import { PRODUCT_NAME } from "#lib/brand.ts";
   import PendingSwap from "#lib/components/primitives/PendingSwap.svelte";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import ThemeControl from "#lib/components/patterns/ThemeControl.svelte";
@@ -153,7 +153,7 @@
       <div class={css({ marginBlock: "10", marginBlockEnd: "[24]" })}>
         <a data-sveltekit-reload href={resolve("/")}>
           <img
-            alt={`${BRAND_NAME} logo`}
+            alt={`${PRODUCT_NAME} logo`}
             class={css({ marginInline: "auto", zIndex: 0 })}
             src={asset("images/logo.svg")}
           />

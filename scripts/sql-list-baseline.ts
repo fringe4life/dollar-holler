@@ -21,7 +21,7 @@ import {
   lineItemsSubtotalSqlForInvoiceId,
 } from "#lib/features/invoices/queries/invoice-list-helpers.ts";
 import { DEFAULT_LIMIT } from "#lib/features/pagination/constants.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import { createDb, type AppDatabase } from "#lib/server/db/create-db.ts";
 import {
   clients as clientsTable,
@@ -79,10 +79,9 @@ type SeedCounts = {
 };
 
 type Fixture = {
-  /** Better Auth `user.id` — plain text, not a CursorId brand. */
-  userId: string;
-  clientIds: CursorId[];
-  focusClientId: CursorId;
+  userId: UserId;
+  clientIds: ClientId[];
+  focusClientId: ClientId;
   nowMs: number;
 };
 
@@ -184,7 +183,7 @@ async function loadSeedCounts(d1: D1Database): Promise<SeedCounts> {
   return { users, clients, invoices, lineItems, settings };
 }
 
-function invoiceListPageSelect(db: AppDatabase, userId: string) {
+function invoiceListPageSelect(db: AppDatabase, userId: UserId) {
   return db
     .select({
       clientName: clientsTable.name,
@@ -202,7 +201,7 @@ function invoiceListPageSelect(db: AppDatabase, userId: string) {
 }
 
 /** BEFORE-shape: correlated SUM (keep for Δ vs #123 batch). */
-function invoiceListCorrelatedSelect(db: AppDatabase, userId: string) {
+function invoiceListCorrelatedSelect(db: AppDatabase, userId: UserId) {
   return db
     .select({
       clientName: clientsTable.name,
@@ -220,7 +219,10 @@ function invoiceListCorrelatedSelect(db: AppDatabase, userId: string) {
     .limit(TAKE);
 }
 
-function lineItemSubtotalsForIdsQuery(db: AppDatabase, invoiceIds: CursorId[]) {
+function lineItemSubtotalsForIdsQuery(
+  db: AppDatabase,
+  invoiceIds: InvoiceId[]
+) {
   return db
     .select({
       invoiceId: lineItemsTable.invoiceId,
@@ -235,8 +237,8 @@ function lineItemSubtotalsForIdsQuery(db: AppDatabase, invoiceIds: CursorId[]) {
 
 function invoiceListForClientPageSelect(
   db: AppDatabase,
-  userId: string,
-  clientId: CursorId
+  userId: UserId,
+  clientId: ClientId
 ) {
   return db
     .select({
@@ -259,7 +261,7 @@ function invoiceListForClientPageSelect(
     .limit(TAKE);
 }
 
-function clientsPageSelect(db: AppDatabase, userId: string) {
+function clientsPageSelect(db: AppDatabase, userId: UserId) {
   return db
     .select()
     .from(clientsTable)
@@ -270,8 +272,8 @@ function clientsPageSelect(db: AppDatabase, userId: string) {
 
 function clientReceivedBalanceQuery(
   db: AppDatabase,
-  userId: string,
-  clientIds: CursorId[]
+  userId: UserId,
+  clientIds: ClientId[]
 ) {
   const invoiceTotals = db.$with("invoice_totals").as(
     db
@@ -315,8 +317,8 @@ function clientReceivedBalanceQuery(
 /** #122 shared money CTE — per-invoice subtotal + SQL ROUND total (JS rolls summary). */
 function clientInvoiceTotalRowsQuery(
   db: AppDatabase,
-  userId: string,
-  clientId: CursorId
+  userId: UserId,
+  clientId: ClientId
 ) {
   const invoiceTotals = db.$with("invoice_totals").as(
     db
@@ -394,7 +396,7 @@ async function resolveFixture(db: AppDatabase): Promise<Fixture> {
 
 async function timeRqbInvoiceList(
   db: AppDatabase,
-  userId: string
+  userId: UserId
 ): Promise<Timing> {
   return timeFn(
     "fetchPaginatedInvoices (RQB findMany + extras + with.client)",
@@ -428,7 +430,7 @@ async function timeRqbInvoiceList(
 /** #123 candidate (discarded in prod) — kept in harness for AFTER journal. */
 async function timeRqbInvoiceListBatch(
   db: AppDatabase,
-  userId: string
+  userId: UserId
 ): Promise<Timing> {
   return timeFn(
     "DISCARD ref: RQB page + batch SUM IN ids (#123)",
@@ -466,7 +468,7 @@ async function timeRqbInvoiceListBatch(
 
 async function timeClientsCombined(
   db: AppDatabase,
-  userId: string
+  userId: UserId
 ): Promise<Timing> {
   return timeFn(
     "fetchPaginatedClients combined (page + money CTE)",

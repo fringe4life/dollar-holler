@@ -1,7 +1,7 @@
 <script lang="ts">
   import { css } from "#styled-system/css/css.js";
   import { page } from "$app/state";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import BoundaryError from "#lib/components/patterns/BoundaryError.svelte";
   import BlankState from "#features/clients/components/BlankState.svelte";
@@ -32,7 +32,7 @@
   } from "#lib/components/patterns/item-panel/ItemPanel.svelte.ts";
   import ConfirmDelete from "#lib/components/patterns/ConfirmDelete.svelte";
   import FormPanel from "#lib/components/patterns/form/FormPanel.svelte";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { ClientId } from "#lib/schemas/ids.ts";
   import { getErrorMessage } from "#lib/utils/error-message.ts";
 
   const toast = getToast();
@@ -45,7 +45,7 @@
   const isEdit = $derived(formTarget?.kind === "edit");
 
   const setClientStatus = async (
-    clientId: CursorId,
+    clientId: ClientId,
     clientStatus: ClientListResponse["clientStatus"]
   ) => {
     try {
@@ -66,17 +66,17 @@
     }
   };
 
-  const handleActivate = (clientId: CursorId) =>
+  const handleActivate = (clientId: ClientId) =>
     setClientStatus(clientId, "active");
 
-  const handleArchive = (clientId: CursorId) =>
+  const handleArchive = (clientId: ClientId) =>
     setClientStatus(clientId, "archive");
 </script>
 
 <svelte:head>
   <title>{pageTitle("Clients")}</title>
   <meta
-    content="Browse, search, and manage client records in {BRAND_NAME}."
+    content="Browse, search, and manage client records in {PRODUCT_NAME}."
     name="description"
   />
 </svelte:head>

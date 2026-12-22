@@ -49,8 +49,12 @@ jobs:
         run: bun run check:tokens
 
       # Also needs no styled-system: the scan reads src/ as text.
-      - name: Brand spelling
-        run: bun run check:brand
+      - name: Product name
+        run: bun run check:product-name
+
+      # Also needs no styled-system: TypeScript AST over src/ text.
+      - name: Id brand casts
+        run: bun run check:id-casts
 
       # Also needs no styled-system: CSS file inventory + app.css dump check.
       - name: CSS pipeline
@@ -61,6 +65,9 @@ jobs:
       # bracket escape, a duration name from a retired scale, a style-prop array.
       - name: Escape hatches
         run: bun run check:escapes
+
+      - name: Doc length (DESIGN, README, CONTRIBUTING)
+        run: bun run check:doc-length
 
   typecheck:
     if: github.event_name != 'schedule'
@@ -82,6 +89,29 @@ jobs:
       # raw value or an undeclared token fails here (see DESIGN.md).
       - name: Typecheck
         run: bun run typecheck
+
+  # Type-aware @typescript-eslint/no-deprecated (pushState, replaceState, …).
+  # Kept out of `bun run lint`: ~2 min and an 8 GB heap vs ~15 s.
+  deprecated:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04-firewall
+    timeout-minutes: 10
+    env:
+      VARLOCK_ENV: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup app
+        uses: $/.github/actions/setup-app
+
+      # styled-system/ types, so Panda deprecations resolve too.
+      - name: Panda build
+        run: bun run panda:build
+
+      - name: Deprecated APIs
+        run: bun run lint:deprecated
 
   test:
     if: github.event_name != 'schedule'

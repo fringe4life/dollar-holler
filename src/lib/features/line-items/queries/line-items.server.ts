@@ -4,18 +4,18 @@ import type { BatchItem } from "drizzle-orm/batch";
 import { verifyInvoice } from "#features/invoices/queries/verify-invoice.ts";
 import { db } from "#lib/server/db/index.ts";
 import { lineItems as lineItemsTable } from "#lib/server/db/schema.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { InvoiceId, UserId } from "#lib/schemas/ids.ts";
 import type { LineItemInsert } from "../types";
 import { planLineItemSync } from "../utils/line-item-sync";
 
 /** Mutations only — reads use invoice-scoped RQB (`fetchInvoiceDetail`, #121). */
-const assertInvoiceOwned = async (userId: string, invoiceId: CursorId) => {
+const assertInvoiceOwned = async (userId: UserId, invoiceId: InvoiceId) => {
   if (!(await verifyInvoice(userId, invoiceId))) {
     error(404, "Invoice not found");
   }
 };
 
-const lineItemsOwnedByInvoice = (userId: string, invoiceId: CursorId) =>
+const lineItemsOwnedByInvoice = (userId: UserId, invoiceId: InvoiceId) =>
   and(
     eq(lineItemsTable.invoiceId, invoiceId),
     eq(lineItemsTable.userId, userId)
@@ -36,8 +36,8 @@ const runLineItemStatements = async (statements: BatchItem<"sqlite">[]) => {
 };
 
 export const insertLineItems = async (
-  userId: string,
-  invoiceId: CursorId,
+  userId: UserId,
+  invoiceId: InvoiceId,
   lineItems: LineItemInsert[]
 ) => {
   await assertInvoiceOwned(userId, invoiceId);
@@ -51,8 +51,8 @@ export const insertLineItems = async (
 
 /** Keep owned rows, upsert payload, insert new, delete missing — one batch. */
 export const syncLineItems = async (
-  userId: string,
-  invoiceId: CursorId,
+  userId: UserId,
+  invoiceId: InvoiceId,
   lineItems: LineItemInsert[]
 ) => {
   await assertInvoiceOwned(userId, invoiceId);

@@ -1,7 +1,9 @@
 import { monotonicFactory } from "ulid";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import { parse, type GenericSchema, type InferOutput } from "valibot";
 
-const ulid = monotonicFactory();
+const nextUlid = monotonicFactory();
 
-/** Monotonic ULID for primary keys, cursors, and Better Auth `generateId`. */
-export const createId = (): CursorId => ulid() as CursorId;
+/** Monotonic ULID parsed through a brand schema — no cast into the brand. */
+export const createId = <TSchema extends GenericSchema<string>>(
+  schema: TSchema
+): InferOutput<TSchema> => parse(schema, nextUlid());

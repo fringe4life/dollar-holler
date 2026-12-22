@@ -9,7 +9,7 @@
   import Edit from "#lib/components/primitives/icons/Edit.svelte";
   import Shredder from "#lib/components/primitives/icons/Shredder.svelte";
   import View from "#lib/components/primitives/icons/View.svelte";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { ClientId } from "#lib/schemas/ids.ts";
   import {
     rowActionButton,
     rowActionDangerButton,
@@ -31,8 +31,8 @@
 
   interface Props {
     client: ClientListResponse;
-    onActivate: (clientId: CursorId) => void;
-    onArchive: (clientId: CursorId) => void;
+    onActivate: (clientId: ClientId) => void;
+    onArchive: (clientId: ClientId) => void;
     onDelete: (client: ClientListResponse) => void;
     onEdit: (client: ClientListResponse) => void;
   }
@@ -51,7 +51,7 @@
   const balanceDisplay = $derived(formatDollars(client.balance));
   const isActive = $derived(client.clientStatus === "active");
   const statusLabel = $derived(isActive ? "Active" : "Archived");
-  const clientDetailPath = "/(dashboard)/clients/[id=ulid]" as const;
+  const clientDetailPath = "/(dashboard)/clients/[id=clientId]" as const;
   const stateClass = $derived(
     clientStateSignal({ state: client.clientStatus })
   );

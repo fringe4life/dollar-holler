@@ -1,14 +1,14 @@
 /**
  * Keep the product name to one literal.
  *
- * `BRAND_NAME` in `src/lib/brand.ts` is the only place the display name may be
+ * `PRODUCT_NAME` in `src/lib/brand.ts` is the only place the display name may be
  * written. The app grew three spellings — the shipped domain `dolla-holla.org`,
  * "Dollar Holler" in most page titles and "Doller Holla" in six stragglers — and
  * nothing noticed, because a <title> is only visible in a browser tab.
  *
  * Two jobs:
  *  1. Scan `src/**` for a retired spelling, so a new page cannot reintroduce it.
- *  2. Assert `src/error.html` inlines the current `BRAND_NAME` in both `<title>`
+ *  2. Assert `src/error.html` inlines the current `PRODUCT_NAME` in both `<title>`
  *     and the slip-head. That file cannot import: `svelte-kit sync` compiles it
  *     into a string replacement before Vite exists, so the literals are
  *     unavoidable — and they can drift independently if only one is checked.
@@ -23,7 +23,7 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { BRAND_NAME } from "../src/lib/brand.ts";
+import { PRODUCT_NAME } from "../src/lib/brand.ts";
 
 const ROOT = "src";
 const SOURCE = "src/lib/brand.ts";
@@ -67,34 +67,34 @@ const captures = (pattern: RegExp, text: string): string[] => {
   return [...text.matchAll(copy)].map((match) => match[1] ?? "");
 };
 
-export type BrandSource = { path: string; text: string };
+export type ProductNameSource = { path: string; text: string };
 
-export type BrandCheckInput = {
-  brand: string;
-  files: BrandSource[];
+export type ProductNameCheckInput = {
+  files: ProductNameSource[];
   page: string;
   pagePath?: string;
+  productName: string;
 };
 
 /**
  * Retired spellings in scanned files, plus title/header literals on the fatal
  * page — each checked on its own so one cannot cover for the other.
  */
-export const collectBrandProblems = ({
-  brand,
+export const collectProductNameProblems = ({
   files,
   page,
   pagePath = PAGE,
-}: BrandCheckInput): string[] => {
+  productName,
+}: ProductNameCheckInput): string[] => {
   const problems: string[] = [];
-  const expectedTitle = `%sveltekit.status% — ${brand}`;
+  const expectedTitle = `%sveltekit.status% — ${productName}`;
 
   for (const file of files) {
     for (const [index, line] of file.text.split("\n").entries()) {
       const found = RETIRED.exec(line);
       if (found) {
         problems.push(
-          `${file.path}:${index + 1} writes "${found[0]}" — use BRAND_NAME from src/lib/brand.ts`
+          `${file.path}:${index + 1} writes "${found[0]}" — use PRODUCT_NAME from src/lib/brand.ts`
         );
       }
     }
@@ -104,7 +104,7 @@ export const collectBrandProblems = ({
   const titles = captures(TITLE, markup);
   if (titles.length === 0) {
     problems.push(
-      `${pagePath} is missing <title>${expectedTitle}</title> — the page cannot import BRAND_NAME`
+      `${pagePath} is missing <title>${expectedTitle}</title> — the page cannot import PRODUCT_NAME`
     );
   } else if (titles.length > 1) {
     problems.push(
@@ -119,15 +119,15 @@ export const collectBrandProblems = ({
   const heads = captures(SLIP_HEAD, markup);
   if (heads.length === 0) {
     problems.push(
-      `${pagePath} is missing a slip-head <span>${brand}</span> — title and header can drift independently`
+      `${pagePath} is missing a slip-head <span>${productName}</span> — title and header can drift independently`
     );
   } else if (heads.length > 1) {
     problems.push(
       `${pagePath} has ${heads.length} slip-head marks — keep a single header literal`
     );
-  } else if (heads[0] !== brand) {
+  } else if (heads[0] !== productName) {
     problems.push(
-      `${pagePath} slip-head must be "${brand}" — found "${heads[0]}"`
+      `${pagePath} slip-head must be "${productName}" — found "${heads[0]}"`
     );
   }
 
@@ -140,18 +140,18 @@ if (import.meta.main) {
     .filter((file) => file !== SOURCE)
     .toSorted((left, right) => left.localeCompare(right, "en"));
 
-  const scanned: BrandSource[] = await Promise.all(
+  const scanned: ProductNameSource[] = await Promise.all(
     files.map(async (path) => ({ path, text: await readFile(path, "utf8") }))
   );
   const page = await readFile(PAGE, "utf8");
-  const problems = collectBrandProblems({
-    brand: BRAND_NAME,
+  const problems = collectProductNameProblems({
     files: scanned,
     page,
+    productName: PRODUCT_NAME,
   });
 
   if (problems.length > 0) {
-    console.error(`${problems.length} brand problem(s)`);
+    console.error(`${problems.length} product-name problem(s)`);
     for (const problem of problems) {
       console.error(`  ${problem}`);
     }
@@ -160,6 +160,6 @@ if (import.meta.main) {
   }
 
   console.log(
-    `OK: ${BRAND_NAME} is the only display spelling across ${files.length} file(s), and ${PAGE} inlines it`
+    `OK: ${PRODUCT_NAME} is the only display spelling across ${files.length} file(s), and ${PAGE} inlines it`
   );
 }

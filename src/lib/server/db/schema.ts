@@ -6,8 +6,16 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
 import type { SanitizedHTML } from "#lib/schemas/sanitized-html.server.ts";
+import {
+  clientIdSchema,
+  invoiceIdSchema,
+  lineItemIdSchema,
+  type ClientId,
+  type InvoiceId,
+  type LineItemId,
+  type UserId,
+} from "#lib/schemas/ids.ts";
 import { ULID_LENGTH } from "#lib/schemas/ulid.ts";
 import { createId } from "../utils/create-id";
 
@@ -36,7 +44,7 @@ export const user = sqliteTable("user", {
   emailVerified: integer("email_verified", { mode: "boolean" })
     .default(false)
     .notNull(),
-  id: ulidText("id").primaryKey(),
+  id: ulidText("id").$type<UserId>().primaryKey(),
   image: text("image"),
   name: text("name").notNull(),
   updatedAt: timestampMsUpdated("updated_at"),
@@ -56,6 +64,7 @@ export const session = sqliteTable(
     userAgent: text("user_agent"),
     userId: ulidText("user_id")
       .notNull()
+      .$type<UserId>()
       .references(() => user.id, { onDelete: "cascade" }),
   },
   (table) => [index("session_userId_idx").on(table.userId)]
@@ -85,6 +94,7 @@ export const account = sqliteTable(
       .notNull(),
     userId: ulidText("user_id")
       .notNull()
+      .$type<UserId>()
       .references(() => user.id, { onDelete: "cascade" }),
   },
   (table) => [
@@ -120,8 +130,8 @@ export const clients = sqliteTable(
     createdAt: timestampMs("created_at"),
     email: text("email").notNull(),
     id: ulidText("id")
-      .$defaultFn(() => createId())
-      .$type<CursorId>()
+      .$defaultFn(() => createId(clientIdSchema))
+      .$type<ClientId>()
       .primaryKey(),
     name: text("name").notNull(),
     state: text("state").notNull(),
@@ -129,6 +139,7 @@ export const clients = sqliteTable(
     updatedAt: timestampMsUpdated("updated_at"),
     userId: ulidText("user_id")
       .notNull()
+      .$type<UserId>()
       .references(() => user.id, { onDelete: "cascade" }),
     zip: text("zip").notNull(),
   },
@@ -141,14 +152,14 @@ export const invoices = sqliteTable(
   {
     clientId: ulidText("client_id")
       .notNull()
-      .$type<CursorId>()
+      .$type<ClientId>()
       .references(() => clients.id, { onDelete: "cascade" }),
     createdAt: timestampMs("created_at"),
     discount: real("discount").notNull().default(0),
     dueDate: integer("due_date", { mode: "timestamp_ms" }).notNull(),
     id: ulidText("id")
-      .$defaultFn(() => createId())
-      .$type<CursorId>()
+      .$defaultFn(() => createId(invoiceIdSchema))
+      .$type<InvoiceId>()
       .primaryKey(),
     invoiceNumber: text("invoice_number").notNull(),
     invoiceStatus: text("invoice_status", { enum: invoiceStatuses }).default(
@@ -163,6 +174,7 @@ export const invoices = sqliteTable(
     updatedAt: timestampMsUpdated("updated_at"),
     userId: ulidText("user_id")
       .notNull()
+      .$type<UserId>()
       .references(() => user.id, { onDelete: "cascade" }),
   },
   (table) => [
@@ -183,17 +195,18 @@ export const lineItems = sqliteTable(
     createdAt: timestampMs("created_at"),
     description: text("description").notNull(),
     id: ulidText("id")
-      .$defaultFn(() => createId())
-      .$type<CursorId>()
+      .$defaultFn(() => createId(lineItemIdSchema))
+      .$type<LineItemId>()
       .primaryKey(),
     invoiceId: ulidText("invoice_id")
       .notNull()
-      .$type<CursorId>()
+      .$type<InvoiceId>()
       .references(() => invoices.id, { onDelete: "cascade" }),
     quantity: integer("quantity").notNull().default(1),
     updatedAt: timestampMsUpdated("updated_at"),
     userId: ulidText("user_id")
       .notNull()
+      .$type<UserId>()
       .references(() => user.id, { onDelete: "cascade" }),
   },
   (table) => [index("line_items_invoiceId_idx").on(table.invoiceId)]
@@ -209,6 +222,7 @@ export const settings = sqliteTable("settings", {
   street: text("street").notNull(),
   updatedAt: timestampMsUpdated("updated_at"),
   userId: ulidText("user_id")
+    .$type<UserId>()
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   zip: text("zip").notNull(),

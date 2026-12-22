@@ -4,21 +4,21 @@ import {
   createUpdateSchema,
 } from "drizzle-orm/valibot";
 import { omit, optional } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { invoiceIdSchema, lineItemIdSchema } from "#lib/schemas/ids.ts";
 import { lineItems } from "#lib/server/db/schema.ts";
 
 export const lineItemInsertSchema = omit(
   createInsertSchema(lineItems, {
-    id: () => optional(cursorSchema),
-    invoiceId: () => cursorSchema,
+    id: () => optional(lineItemIdSchema),
+    invoiceId: () => invoiceIdSchema,
   }),
   ["invoiceId", "userId", "createdAt", "updatedAt"]
 );
 
 const lineItemSelectSchema = omit(
   createSelectSchema(lineItems, {
-    id: () => cursorSchema,
-    invoiceId: () => cursorSchema,
+    id: () => lineItemIdSchema,
+    invoiceId: () => invoiceIdSchema,
   }),
   ["userId", "invoiceId"]
 );
@@ -31,8 +31,8 @@ export const lineItemEditRowSchema = omit(lineItemSelectSchema, [
 
 export const lineItemUpdateSchema = omit(
   createUpdateSchema(lineItems, {
-    id: () => optional(cursorSchema),
-    invoiceId: () => optional(cursorSchema),
+    id: () => optional(lineItemIdSchema),
+    invoiceId: () => optional(invoiceIdSchema),
   }),
   ["createdAt", "updatedAt", "userId", "invoiceId"]
 );

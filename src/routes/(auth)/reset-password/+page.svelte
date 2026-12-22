@@ -3,15 +3,15 @@
     wake: "load",
   };
   import { authHeading } from "#features/auth/styles.ts";
-  import { BRAND_NAME } from "#lib/brand.ts";
+  import { PRODUCT_NAME } from "#lib/brand.ts";
 
   let { data } = $props();
 </script>
 
 <svelte:head>
-  <title>Choose a new {BRAND_NAME} password</title>
+  <title>Choose a new {PRODUCT_NAME} password</title>
   <meta
-    content="Set a new password for your {BRAND_NAME} account using the reset link from your email."
+    content="Set a new password for your {PRODUCT_NAME} account using the reset link from your email."
     name="description"
   />
 </svelte:head>

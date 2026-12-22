@@ -1,5 +1,5 @@
 import type { InferOutput } from "valibot";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId } from "#lib/schemas/ids.ts";
 import type {
   invoiceFormLineItemSchema,
   invoiceFormSchema,
@@ -25,7 +25,7 @@ export type NewInvoice = Omit<
   InvoiceInsert,
   "clientId" | "issueDate" | "dueDate" | "discount"
 > & {
-  clientId: CursorId | undefined;
+  clientId: ClientId | undefined;
   issueDate: string;
   dueDate: string;
   discount: number;

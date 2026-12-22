@@ -4,21 +4,21 @@ import {
   createUpdateSchema,
 } from "drizzle-orm/valibot";
 import { array, number, object, omit, optional, string } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { clientIdSchema } from "#lib/schemas/ids.ts";
 import { clients } from "#lib/server/db/schema.ts";
 
 export const clientInsertSchema = omit(
-  createInsertSchema(clients, { id: () => optional(cursorSchema) }),
+  createInsertSchema(clients, { id: () => optional(clientIdSchema) }),
   ["createdAt", "updatedAt", "userId"]
 );
 
 export const clientSelectSchema = omit(
-  createSelectSchema(clients, { id: () => cursorSchema }),
+  createSelectSchema(clients, { id: () => clientIdSchema }),
   ["userId"]
 );
 
 export const clientUpdateSchema = omit(
-  createUpdateSchema(clients, { id: () => optional(cursorSchema) }),
+  createUpdateSchema(clients, { id: () => optional(clientIdSchema) }),
   ["createdAt", "updatedAt", "userId"]
 );
 
@@ -30,7 +30,7 @@ export const clientListRowSchema = object({
 });
 
 export const clientPickerOptionSchema = object({
-  id: cursorSchema,
+  id: clientIdSchema,
   name: string(),
 });
 

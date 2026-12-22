@@ -1,4 +1,4 @@
-import { BRAND_NAME } from "#lib/brand.ts";
+import { PRODUCT_NAME } from "#lib/brand.ts";
 
 export type RouteErrorCopy = {
   /** Bold line under the status numeral. */
@@ -68,7 +68,7 @@ export const routeErrorCopy = (status: number): RouteErrorCopy => {
 
 /** `<title>` for an error boundary: `Not found | Dolla Holla`. */
 export const routeErrorTitle = (status: number): string =>
-  `${routeErrorCopy(status).label} | ${BRAND_NAME}`;
+  `${routeErrorCopy(status).label} | ${PRODUCT_NAME}`;
 
 /**
  * Body text shown on the error page. Expected 4xx details (e.g. "Invoice not

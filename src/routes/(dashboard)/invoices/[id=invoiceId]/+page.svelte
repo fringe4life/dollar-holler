@@ -9,7 +9,7 @@
   import { goto } from "$app/navigation";
   import { asset, resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { BRAND_NAME, pageTitle } from "#lib/brand.ts";
+  import { PRODUCT_NAME, pageTitle } from "#lib/brand.ts";
   import { getToast } from "#lib/components/patterns/toast/toaster.svelte.ts";
   import {
     getInvoiceDetail,
@@ -31,7 +31,7 @@
 
   let { params }: PageProps = $props();
   const toast = getToast();
-  const invoiceId = $derived(params.id); // CursorId, no assert
+  const invoiceId = $derived(params.id);
   const [detail, settings] = $derived(
     await Promise.all([getInvoiceDetail(invoiceId), getSettings()])
   );
@@ -97,8 +97,8 @@
   <title>{pageTitle(`Invoice ${invoice.invoiceNumber}`)}</title>
   <meta
     content={client
-      ? `View invoice ${invoice.invoiceNumber} for ${client.name} and record payment in ${BRAND_NAME}.`
-      : `View invoice ${invoice.invoiceNumber} and record payment in ${BRAND_NAME}.`}
+      ? `View invoice ${invoice.invoiceNumber} for ${client.name} and record payment in ${PRODUCT_NAME}.`
+      : `View invoice ${invoice.invoiceNumber} and record payment in ${PRODUCT_NAME}.`}
     name="description"
   />
 </svelte:head>

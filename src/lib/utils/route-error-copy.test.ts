@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { BRAND_NAME } from "#lib/brand.ts";
+import { PRODUCT_NAME } from "#lib/brand.ts";
 import {
   routeErrorCopy,
   routeErrorMessage,
@@ -79,12 +79,12 @@ describe("routeErrorMessage", () => {
 });
 
 describe("routeErrorTitle", () => {
-  it("ends with the brand name", () => {
-    expect(routeErrorTitle(404)).toBe(`Not found | ${BRAND_NAME}`);
+  it("ends with the product name", () => {
+    expect(routeErrorTitle(404)).toBe(`Not found | ${PRODUCT_NAME}`);
   });
 
   it("follows the status", () => {
-    expect(routeErrorTitle(401)).toBe(`Signed out | ${BRAND_NAME}`);
-    expect(routeErrorTitle(500)).toBe(`Something went wrong | ${BRAND_NAME}`);
+    expect(routeErrorTitle(401)).toBe(`Signed out | ${PRODUCT_NAME}`);
+    expect(routeErrorTitle(500)).toBe(`Something went wrong | ${PRODUCT_NAME}`);
   });
 });

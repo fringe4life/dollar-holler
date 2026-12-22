@@ -1,5 +1,5 @@
 import type { InferOutput } from "valibot";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import type {
   listDirectionSchema,
   listQuerySchema,
@@ -19,5 +19,5 @@ export interface CursorPaginatedList<T extends CursorRow> {
 }
 
 export interface CursorRow {
-  id: CursorId;
+  id: Ulid;
 }

@@ -1,4 +1,4 @@
-import type { User } from "better-auth";
+import type { SessionUser } from "#features/auth/session-user.ts";
 import type { Maybe } from "#lib/types.ts";
 import type { StoredTheme } from "#lib/theme/schema.ts";
 
@@ -10,11 +10,11 @@ declare global {
       env: import("../alchemy.run.ts").WebsiteEnv;
     }
     interface Locals {
-      user: Maybe<User>;
+      user: Maybe<SessionUser>;
     }
     interface PageData {
       theme: StoredTheme | null;
-      user: Maybe<User>;
+      user: Maybe<SessionUser>;
     }
     // interface PageState {}
   }

@@ -2,12 +2,12 @@ import type {
   CursorPaginatedList,
   CursorRow,
 } from "#features/pagination/types.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import { DEFAULT_PAGINATION_METADATA } from "../constants";
 import type { ListDirection } from "../types";
 
 interface ToPaginationParams<R, T extends CursorRow> {
-  cursor: CursorId | undefined;
+  cursor: Ulid | undefined;
   direction: ListDirection;
   limit: number;
   map: (pageRows: R[]) => T[];

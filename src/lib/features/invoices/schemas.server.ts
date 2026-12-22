@@ -15,7 +15,7 @@ import {
   transform,
   union,
 } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { clientIdSchema, invoiceIdSchema } from "#lib/schemas/ids.ts";
 import { nullableSanitizedHtmlSchema } from "#lib/schemas/sanitized-html.server.ts";
 import { invoices } from "#lib/server/db/schema.ts";
 
@@ -33,15 +33,15 @@ const isoTimestampFromWire = pipe(
 );
 
 const invoiceInsertRefine = {
-  clientId: () => cursorSchema,
+  clientId: () => clientIdSchema,
   dueDate: () => isoTimestampFromWire,
-  id: () => optional(cursorSchema),
+  id: () => optional(invoiceIdSchema),
   issueDate: () => isoTimestampFromWire,
 };
 
 const invoiceSelectRefine = {
-  clientId: () => cursorSchema,
-  id: () => cursorSchema,
+  clientId: () => clientIdSchema,
+  id: () => invoiceIdSchema,
   notesHtml: () => nullableSanitizedHtmlSchema,
   termsHtml: () => nullableSanitizedHtmlSchema,
 };

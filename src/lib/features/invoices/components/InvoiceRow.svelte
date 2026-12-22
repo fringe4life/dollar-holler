@@ -55,7 +55,7 @@
     getLabel(invoice.invoiceStatus, dueDate.toISOString())
   );
   const isDraft = $derived(label === "draft");
-  const invoiceDetailPath = "/(dashboard)/invoices/[id=ulid]" as const;
+  const invoiceDetailPath = "/(dashboard)/invoices/[id=invoiceId]" as const;
   const invoiceStateClass = $derived(invoiceStateSignal({ state: label }));
 </script>
 

@@ -6,6 +6,7 @@ import {
 } from "@sveltejs/kit/hooks";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/env";
+import { toSessionUser } from "#features/auth/session-user.ts";
 import { getAuth } from "#lib/auth.server.ts";
 import { tryGetD1 } from "#lib/server/db/index.ts";
 import { shouldPreloadAsset } from "#lib/fonts/preload.ts";
@@ -25,7 +26,7 @@ const localsHandler: Handle = async ({ event, resolve }) => {
   });
 
   if (result?.user) {
-    event.locals.user = result.user;
+    event.locals.user = toSessionUser(result.user);
   }
 
   // svelteKitHandler's isAuthPath compares request origin to string baseURL.

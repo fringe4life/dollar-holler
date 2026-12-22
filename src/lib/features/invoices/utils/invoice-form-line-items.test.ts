@@ -8,7 +8,7 @@ import {
   newClientFromInvoiceForm,
 } from "./invoice-form-line-items";
 import { parse } from "valibot";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { lineItemIdSchema } from "#lib/schemas/ids.ts";
 
 const form = (patch: Partial<InvoiceFormData>): InvoiceFormData => ({
   discount: 0,
@@ -76,7 +76,7 @@ describe("newClientFromInvoiceForm", () => {
   });
 });
 
-const PERSISTED_ID = parse(cursorSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
+const PERSISTED_ID = parse(lineItemIdSchema, "01ARYZ6S41TSV4RRFFQ69G5FAV");
 
 describe("lineItemFormFieldValues", () => {
   it("defaults missing row", () => {

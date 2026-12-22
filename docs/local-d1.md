@@ -2,6 +2,12 @@
 
 `bun run dev` runs `alchemy dev --stage local`, and the database is a simulator under `.alchemy/local/d1`. Alchemy owns it: the `dev:` id in `Opening Alchemy local D1 dev:<uuid>` is minted by the plan.
 
+## Migrations and seed
+
+`bun run db:generate` writes Drizzle Kit SQL under `src/lib/server/db/migrations/`, then flattens it into the numbered files in `src/lib/server/db/d1/` that Alchemy applies. `bun run db:migrate` applies them to the simulator, `db:migrate:remote` to `dolla-holla`.
+
+`bun run db:seed` replaces clients, invoices and settings, spread across at least three existing users, so sign up through the app first. Seed locally; `db:seed:remote` wipes the live database the same way.
+
 ## Why a local database disappears
 
 Changing the Worker's env bindings changes the `Website` resource spec, and the dev simulator is re-derived with it. The plan then reads:

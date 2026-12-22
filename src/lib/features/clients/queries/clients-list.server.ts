@@ -9,6 +9,7 @@ import { fetchCursorPaginatedList } from "#features/pagination/utils/cursor-pagi
 import { db } from "#lib/server/db/index.ts";
 import { clients as clientsTable } from "#lib/server/db/schema.ts";
 import type { Maybe } from "#lib/types.ts";
+import type { UserId } from "#lib/schemas/ids.ts";
 
 /**
  * Substring search. Use RQB `like` (not `ilike`): SQLite/D1 have no `ILIKE`,
@@ -40,7 +41,7 @@ const searchWhere = (q: Maybe<string>) => {
  * Money columns come from a batch CTE after the page of clients is known (A+B).
  */
 export const fetchPaginatedClients = async (
-  userId: string,
+  userId: UserId,
   input: PaginationSearchParams
 ): Promise<CursorPaginatedList<ClientListResponse>> => {
   const ws = withUserAndSearch(userId, searchWhere(input.q));

@@ -22,10 +22,18 @@ const config: Configuration = {
     "bun run check:tokens",
   ],
   // Any src file can reintroduce a retired spelling, so the scan is project-wide.
-  "src/**/*.{ts,svelte,html,css}": () => ["bun run check:brand"],
+  "src/**/*.{ts,svelte,html,css}": () => [
+    "bun run check:product-name",
+    "bun run check:id-casts",
+  ],
   // CSS allowlist + empty dump in app.css. Function form: no staged filenames.
   "{src/app.css,src/**/*.css,src/**/*.svelte,theme/**/*.ts,panda.config.ts}":
     () => ["bun run check:css-pipeline"],
+  "{DESIGN,README,CONTRIBUTING}.md": () => ["bun run check:doc-length"],
+  // `[value]` hides from svelte-check, so escapes need their own text scan.
+  "{src/**/*.{ts,svelte},theme/**/*.ts,panda.config.ts}": () => [
+    "bun run check:escapes",
+  ],
 };
 
 export default config;

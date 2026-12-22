@@ -3,9 +3,22 @@ import {
   rollClientInvoiceSummary,
   type ClientInvoiceTotalRow,
 } from "./client-invoice-summary-roll.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import { parse } from "valibot";
+import { invoiceIdSchema } from "#lib/schemas/ids.ts";
 
-const id = (n: string) => n as CursorId;
+const IDS = {
+  a: "01ARYZ6S41TSV4RRFFQ69G5FA0",
+  b: "01ARYZ6S41TSV4RRFFQ69G5FA1",
+  c: "01ARYZ6S41TSV4RRFFQ69G5FA2",
+  d: "01ARYZ6S41TSV4RRFFQ69G5FA3",
+  e: "01ARYZ6S41TSV4RRFFQ69G5FA4",
+  f: "01ARYZ6S41TSV4RRFFQ69G5FA5",
+  f2: "01ARYZ6S41TSV4RRFFQ69G5FA6",
+  g: "01ARYZ6S41TSV4RRFFQ69G5FA7",
+  h: "01ARYZ6S41TSV4RRFFQ69G5FA8",
+} as const;
+
+const id = (key: keyof typeof IDS) => parse(invoiceIdSchema, IDS[key]);
 
 const row = (
   partial: Omit<ClientInvoiceTotalRow, "subtotal"> & { subtotal?: number }

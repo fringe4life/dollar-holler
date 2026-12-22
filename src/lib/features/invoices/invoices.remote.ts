@@ -18,20 +18,20 @@ import {
 } from "#features/invoices/queries/invoices-write.server.ts";
 import { persistInvoice } from "#features/invoices/queries/persist-invoice.server.ts";
 import { invoiceFormSchema } from "#features/invoices/schemas.ts";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
-import { idSchema, listQuerySchema } from "#features/pagination/schemas.ts";
+import { invoiceIdSchema } from "#lib/schemas/ids.ts";
+import { listQuerySchema } from "#features/pagination/schemas.ts";
 
 export const listInvoices = query(listQuerySchema, async (normalized) => {
   const user = requireUser();
   return fetchPaginatedInvoices(user.id, normalized);
 });
 
-export const getInvoice = query(cursorSchema, async (id) => {
+export const getInvoice = query(invoiceIdSchema, async (id) => {
   const user = requireUser();
   return fetchInvoiceById(user.id, id);
 });
 
-export const getInvoiceDetail = query(cursorSchema, async (id) => {
+export const getInvoiceDetail = query(invoiceIdSchema, async (id) => {
   const user = requireUser();
   return fetchInvoiceDetail(user.id, id);
 });
@@ -56,7 +56,7 @@ export const saveInvoice = form(invoiceFormSchema, async (data) => {
 
 export const updateInvoiceStatus = command(
   object({
-    id: cursorSchema,
+    id: invoiceIdSchema,
     invoiceStatus: picklist(["draft", "sent", "paid"]),
   }),
   async ({ id, invoiceStatus }) => {
@@ -69,9 +69,12 @@ export const updateInvoiceStatus = command(
   }
 );
 
-export const deleteInvoice = command(idSchema, async ({ id }) => {
-  const user = await requireUserMutation();
-  const result = await deleteInvoiceRow(user.id, id);
-  await refreshInvoiceLists();
-  return result;
-});
+export const deleteInvoice = command(
+  object({ id: invoiceIdSchema }),
+  async ({ id }) => {
+    const user = await requireUserMutation();
+    const result = await deleteInvoiceRow(user.id, id);
+    await refreshInvoiceLists();
+    return result;
+  }
+);

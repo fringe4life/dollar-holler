@@ -1,7 +1,7 @@
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import { DEFAULT_LIMIT, LIMITS, type ListLimit } from "../constants";
 import type { ListDirection, PaginationSearchParams } from "../types";
-import { tryParseCursorId } from "./parse-cursor-id";
+import { tryParseUlid } from "./parse-ulid";
 import {
   buildListSearchString,
   LIST_QUERY_KEYS,
@@ -55,7 +55,7 @@ const parseDirection = (raw: string | undefined): ListDirection =>
 /** Backward without a usable cursor is the first page. */
 const effectiveDirection = (
   direction: ListDirection,
-  cursor: CursorId | undefined
+  cursor: Ulid | undefined
 ): ListDirection =>
   direction === "backward" && cursor === undefined ? "forward" : direction;
 
@@ -64,11 +64,11 @@ const parseQuery = (raw: string | undefined): string | undefined => {
   return trimmed ? trimmed : undefined;
 };
 
-const parseCursor = (raw: string | undefined): CursorId | undefined => {
+const parseCursor = (raw: string | undefined): Ulid | undefined => {
   if (raw === undefined) {
     return undefined;
   }
-  const parsed = tryParseCursorId(raw);
+  const parsed = tryParseUlid(raw);
   return parsed === false ? undefined : parsed;
 };
 
@@ -103,8 +103,8 @@ export const readListQuery = (page: ListPage): PaginationSearchParams => {
 };
 
 export type ListNav =
-  | { cursor: CursorId; type: "next" }
-  | { cursor: CursorId; type: "previous" }
+  | { cursor: Ulid; type: "next" }
+  | { cursor: Ulid; type: "previous" }
   | { limit: ListLimit; type: "limit" }
   | { q: string; type: "search" };
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { Ulid } from "#lib/schemas/ids.ts";
 import { resolveCursorListQuery } from "./cursor-list-query.server";
-import { tryParseCursorId } from "./parse-cursor-id";
+import { tryParseUlid } from "./parse-ulid";
 
-const parsedCursor = tryParseCursorId("01ARYZ6S41TSV4RRFFQ69G5FAV");
+const parsedCursor = tryParseUlid("01ARYZ6S41TSV4RRFFQ69G5FAV");
 if (parsedCursor === false) {
   throw new Error("fixture cursor is not a ULID");
 }
-const CURSOR: CursorId = parsedCursor;
+const CURSOR: Ulid = parsedCursor;
 const BASE = { userId: { eq: "user_1" } };
 
 describe("resolveCursorListQuery", () => {

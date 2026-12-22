@@ -10,10 +10,10 @@
   import PaginatedList from "#features/pagination/components/PaginatedList.svelte";
   import PaginatedListSkeleton from "#features/pagination/components/PaginatedListSkeleton.svelte";
   import type { PaginationSearchParams } from "#features/pagination/types.ts";
-  import type { CursorId } from "#lib/schemas/cursor-id.ts";
+  import type { ClientId } from "#lib/schemas/ids.ts";
 
   interface Props {
-    clientId: CursorId;
+    clientId: ClientId;
     listQuery: PaginationSearchParams;
     onDelete: (invoice: InvoiceListResponse) => void;
     onEdit: (invoice: InvoiceListResponse) => void;

@@ -1,4 +1,7 @@
 import { defineParams } from "@sveltejs/kit/params";
-import { cursorSchema } from "#lib/schemas/cursor-id.ts";
+import { clientIdSchema, invoiceIdSchema } from "#lib/schemas/ids.ts";
 
-export const params = defineParams({ ulid: cursorSchema });
+export const params = defineParams({
+  clientId: clientIdSchema,
+  invoiceId: invoiceIdSchema,
+});

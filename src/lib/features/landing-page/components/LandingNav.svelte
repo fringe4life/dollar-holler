@@ -4,7 +4,7 @@
   import { keyframes } from "#styled-system/css/keyframes.js";
   import { between, hstack, square } from "#styled-system/patterns/index.js";
   import { asset, resolve } from "$app/paths";
-  import { BRAND_NAME } from "#lib/brand.ts";
+  import { PRODUCT_NAME } from "#lib/brand.ts";
   import Button from "#lib/components/primitives/button/button.svelte";
   import LogIn from "#lib/components/primitives/icons/LogIn.svelte";
   import UserPlus from "#lib/components/primitives/icons/UserPlus.svelte";
@@ -113,13 +113,13 @@
 
 <nav aria-label="Main navigation" class={landingNav}>
   <div class={navInner}>
-    <a aria-label="{BRAND_NAME} home" class={brandClass} href={resolve("/")}>
+    <a aria-label="{PRODUCT_NAME} home" class={brandClass} href={resolve("/")}>
       <img
         alt=""
         class={square({ size: "8" })}
         src={asset("images/logo.svg")}
       />
-      <span class={brandNameClass}>{BRAND_NAME}</span>
+      <span class={brandNameClass}>{PRODUCT_NAME}</span>
     </a>
 
     <div class={navLinksClass}>

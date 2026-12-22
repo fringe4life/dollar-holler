@@ -25,7 +25,7 @@ import {
   lineItemsSubtotalSqlForInvoiceId,
 } from "#lib/features/invoices/queries/invoice-list-helpers.ts";
 import { DEFAULT_LIMIT } from "#lib/features/pagination/constants.ts";
-import type { CursorId } from "#lib/schemas/cursor-id.ts";
+import type { ClientId, UserId } from "#lib/schemas/ids.ts";
 import { createDb, type AppDatabase } from "#lib/server/db/create-db.ts";
 import {
   clients as clientsTable,
@@ -56,9 +56,9 @@ type OracleSeedCounts = {
 };
 
 type OracleFixture = {
-  userId: string;
-  clientIds: CursorId[];
-  focusClientId: CursorId;
+  userId: UserId;
+  clientIds: ClientId[];
+  focusClientId: ClientId;
   /** Frozen clock for outstanding vs overdue CASE buckets. */
   nowMs: number;
   listLimit: number;
@@ -129,7 +129,7 @@ export const stableStringify = (value: unknown): string => {
 export const hashOracleResults = (results: OracleResults): string =>
   createHash("sha256").update(stableStringify(results)).digest("hex");
 
-function invoiceListSelect(db: AppDatabase, userId: string) {
+function invoiceListSelect(db: AppDatabase, userId: UserId) {
   // leftJoin clients so drizzle qualifies invoices.id in the correlated SUM
   // (bare `id` inside FROM line_items binds to line_items.id → always 0).
   return db
@@ -151,8 +151,8 @@ function invoiceListSelect(db: AppDatabase, userId: string) {
 
 function invoiceListForClientSelect(
   db: AppDatabase,
-  userId: string,
-  clientId: CursorId
+  userId: UserId,
+  clientId: ClientId
 ) {
   return db
     .select({
@@ -176,7 +176,7 @@ function invoiceListForClientSelect(
     .limit(ORACLE_TAKE);
 }
 
-function clientsPageSelect(db: AppDatabase, userId: string) {
+function clientsPageSelect(db: AppDatabase, userId: UserId) {
   return db
     .select({ id: clientsTable.id })
     .from(clientsTable)
@@ -187,8 +187,8 @@ function clientsPageSelect(db: AppDatabase, userId: string) {
 
 function clientReceivedBalanceQuery(
   db: AppDatabase,
-  userId: string,
-  clientIds: CursorId[]
+  userId: UserId,
+  clientIds: ClientId[]
 ) {
   // Intentionally mirrors production/harness invoice_totals CTE algebra.
   // fallow-ignore-next-line code-duplication
@@ -233,8 +233,8 @@ function clientReceivedBalanceQuery(
 
 function clientInvoiceSummaryQuery(
   db: AppDatabase,
-  userId: string,
-  clientId: CursorId,
+  userId: UserId,
+  clientId: ClientId,
   nowMs: number
 ) {
   const invoiceTotals = db.$with("invoice_totals").as(

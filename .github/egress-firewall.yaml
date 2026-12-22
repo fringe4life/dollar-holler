@@ -1,39 +1,14 @@
 # Native Actions egress firewall (technical preview).
 # Docs: https://github.com/github-early-access/actions-native-egress-firewall
 #
-# Phase 1 (this file): mode: log — record outbound DNS/HTTP(S); do not deny.
-# Install/build jobs remain network-open until a follow-up sets mode: enforce
-# with an allowlist built from CI summaries/artifacts.
+# Phase 2: mode: enforce. Allowlist built from firewall-decisions-* artifacts
+# (ci, bundlewatch, fallow, zizmor runs, 2026-12-22). Defaults already cover
+# github.com, codeload.github.com, *actions.githubusercontent.com,
+# *blob.core.windows.net. A blocked host: add it to allow with a comment naming
+# the job and tool.
 #
-# Phase 2 candidate hosts (this repo's workflows — Bun, Varlock, Fallow,
-# BundleWatch, zizmor; no live alchemy:deploy). Do not enable until
-# firewall-decisions-* artifacts confirm. Defaults already cover github.com,
-# codeload.github.com, *actions.githubusercontent.com, *blob.core.windows.net.
-#
-#   # Package registries / language tooling (bun install, bun audit, Fallow)
-#   - registry.npmjs.org
-#
-#   # GitHub APIs / assets beyond defaults (setup-bun, zizmor, GH APIs)
-#   - api.github.com
-#   - release-assets.githubusercontent.com
-#   - pkg.github.com
-#   - uploads.github.com
-#
-#   # BundleWatch results service (bundlewatch.yml)
-#   - service.bundlewatch.io
-#
-#   # Varlock GitHub Action (setup-app; VARLOCK_ENV=test + .env.test).
-#   # Do not add Bitwarden hosts unless artifacts show a test-env call —
-#   # CI must not use a Bitwarden machine account.
-#   - ph.varlock.dev
-#
-#   # Cloudflare (only if artifacts show a non-deploy job hitting them).
-#   # Proof gates do not run alchemy:deploy.
-#   - sparrow.cloudflare.com
-#   - workers.cloudflare.com
-#
-#   # Sentry (only if bun run build / Vite plugin phones home without secrets)
-#   - "*.ingest.us.sentry.io"
+# Not allowed (no artifact shows a call): Cloudflare, Sentry, Bitwarden. Proof
+# gates do not run alchemy:deploy. CI must not use a Bitwarden machine account.
 #
 # This file is repo-editable. .github/CODEOWNERS requires @fringe4life review
 # on changes. Technical preview has no org/enterprise egress ceiling yet —
@@ -42,5 +17,18 @@
 #
 # Jobs need permissions.contents: read so the runner can load this file.
 # Path is fixed: .github/egress-firewall.yaml (not under workflows/).
-mode: log
-allow: []
+mode: enforce
+allow:
+  # Package registry (audit job: bun install, bun audit)
+  - registry.npmjs.org
+  # GitHub API (bundlewatch: bun; lint: runner; zizmor: zizmor)
+  - api.github.com
+  # GitHub packages (lint: runner)
+  - pkg.github.com
+  # BundleWatch results service (bundlewatch: bun)
+  - service.bundlewatch.io
+  # Varlock telemetry (setup-app: varlock in boundaries, bundlewatch, deprecated, lint, test, typecheck)
+  - ph.varlock.dev
+  # zizmor install (zizmor: python3.12 via uvx)
+  - pypi.org
+  - files.pythonhosted.org

@@ -92,7 +92,9 @@ const MACHINE_LINE =
 const FIRST_MISMATCH =
   /Type '((?:[^'\\]|\\.)*)' is not assignable to type '((?:[^'\\]|\\.)*)'/;
 
-const TOKEN_ALIAS = /export type (\w+?)Value =[^\n]*?TokenValue<"(\w+)">/;
+const TYPE_ALIAS = /^export type (\w+) = /;
+
+const TOKEN_VALUE = /TokenValue<"(\w+)">/;
 
 const PROPERTY_KEY = /([A-Za-z_$][\w$]*)\s*:/g;
 
@@ -163,14 +165,14 @@ export const mismatches = (message: string): Mismatch[] => {
  */
 export const tokenCategories = (systemTypes: string): Map<string, string> => {
   const categories = new Map<string, string>();
-  for (const match of systemTypes.matchAll(
-    new RegExp(TOKEN_ALIAS.source, "g")
-  )) {
-    const alias = match[1];
-    const category = match[2];
-    if (alias && category) {
-      // Reported as `ConditionalValue<SpacingValue>`; the alias text drops it.
-      categories.set(`${alias}Value`, category);
+  for (const line of systemTypes.split("\n")) {
+    const alias = TYPE_ALIAS.exec(line)?.[1];
+    if (!alias?.endsWith("Value")) {
+      continue;
+    }
+    const category = TOKEN_VALUE.exec(line)?.[1];
+    if (category) {
+      categories.set(alias, category);
     }
   }
   return categories;

@@ -84,6 +84,13 @@ describe("classify", () => {
     });
   });
 
+  it("skips a long alias line with no token category", () => {
+    const long = `export type WideValue = ${"CssAny | ".repeat(50_000)}CssVars`;
+    const found = tokenCategories(`${long}\n${SYSTEM_TYPES}`);
+    expect(found.has("WideValue")).toBe(false);
+    expect(found.get("DurationsValue")).toBe("durations");
+  });
+
   it("ignores messages that are not a value mismatch", () => {
     expect(classify("Property 'foo' does not exist", aliases)).toBeNull();
   });

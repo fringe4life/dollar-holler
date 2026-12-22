@@ -5,7 +5,7 @@ description: Strict-token gate for this repo's Panda styles. Use when writing a 
 
 # Panda strict tokens
 
-`strictTokens` and `strictPropertyValues` are on permanently in `panda.config.ts`, with no `presetPanda`: the vocabulary is `theme/` and nothing else. Both switches are **type-only**. `panda build` emits whatever you write; the gate is `svelte-check` (`bun run typecheck`). Panda's API is the `panda-css` skill. Where a new value belongs (escape it, name it, or add a role) is `DESIGN.md` → Rules.
+`strictTokens` and `strictPropertyValues` are on permanently in `panda.config.ts`, with no `presetPanda`: the vocabulary is `theme/` and nothing else. Both switches are **type-only**. `panda build` emits whatever you write; the gate is `svelte-check` (`bun run typecheck`). Panda's API is the `panda-css` skill. Where a new value belongs (escape it, name it, or add a role) is `DESIGN.md` → Values.
 
 ## A legal value
 
@@ -38,4 +38,4 @@ The hints live in `ESCAPE_HINTS` in `scripts/strict-tokens-report.ts`; `check:es
 ## When the gate fails
 
 - `bun run strict:report` lists violations by category and file. A violation inside a shared style object is reported at the spread site, and the `number` category means a bare numeric shorthand.
-- After the fix, `bun run strict:report:write` regenerates `docs/pandacss-strict-tokens.md`. Done when it reports **0** violations and **0** escapes and `bun run typecheck` passes.
+- After the fix, `bun run strict:report:write` regenerates `docs/pandacss-strict-tokens.md`, creating it when absent (the page is gitignored). Done when `bun run strict:report` and `bun run check:escapes` report **0** and `bun run typecheck` passes.

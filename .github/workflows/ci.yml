@@ -103,14 +103,34 @@ jobs:
         with:
           persist-credentials: false
 
+      # Required check: a path-filtered workflow would never report, so skip steps instead.
+      # shortcut: PRs only; push and dispatch always run. Widen the pattern when a new input type affects lint:deprecated.
+      - name: Detect relevant changes
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '\.(ts|svelte|js|mjs|cjs)$|^(package\.json|bun\.lock|tsconfig[^/]*\.json|panda\.config\.[^/]+)$|^\.github/workflows/ci\.yml$'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No TS/Svelte/lockfile changes; skipping deprecated-API lint." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Setup app
+        if: steps.changes.outputs.run == 'true'
         uses: $/.github/actions/setup-app
 
       # styled-system/ types, so Panda deprecations resolve too.
       - name: Panda build
+        if: steps.changes.outputs.run == 'true'
         run: bun run panda:build
 
       - name: Deprecated APIs
+        if: steps.changes.outputs.run == 'true'
         run: bun run lint:deprecated
 
   test:

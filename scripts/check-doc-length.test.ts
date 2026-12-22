@@ -29,4 +29,9 @@ describe("check-doc-length", () => {
     ].join("\n");
     expect(brokenLinks(text)).toEqual(["./nope.md"]);
   });
+
+  it("resolves from the doc's folder and skips code fences", () => {
+    const text = "[up](../package.json)\n```\n[x](./nope.md)\n```";
+    expect(brokenLinks(text, "docs")).toEqual([]);
+  });
 });

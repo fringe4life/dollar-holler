@@ -7,7 +7,7 @@ import { PRODUCT_NAME } from "#lib/brand.ts";
 import { db } from "#lib/server/db/index.ts";
 import { schemaTables } from "#lib/server/db/schema.ts";
 import { Env } from "#lib/server/effect/env.ts";
-import { userIdSchema } from "#lib/schemas/ids.ts";
+import { ulidSchema } from "#lib/schemas/ids.ts";
 import { createId } from "./server/utils/create-id";
 
 /**
@@ -44,7 +44,7 @@ const createAuth = (env: {
   return betterAuth({
     advanced: {
       database: {
-        generateId: () => createId(userIdSchema),
+        generateId: () => createId(ulidSchema),
         joins: true,
       },
     },

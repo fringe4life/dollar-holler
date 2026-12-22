@@ -9,6 +9,7 @@
  */
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
 export const CAPS: Record<string, number> = {
   "DESIGN.md": 35,
@@ -23,12 +24,15 @@ const REMEDY =
 export const countLines = (text: string): number =>
   text.replace(/\n$/, "").split("\n").length;
 
-/** Relative link targets, from the repo root, that name no file. */
-export const brokenLinks = (text: string): string[] =>
-  [...text.matchAll(/\]\(<?([^)\s>]+)>?\)/g)]
+/** Relative link targets, outside code fences, that name no file under `base`. */
+export const brokenLinks = (text: string, base = "."): string[] =>
+  [...text.replace(/```[\s\S]*?```/g, "").matchAll(/\]\(<?([^)\s>]+)>?\)/g)]
     .map(([, target]) => target)
     .filter((target) => !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target))
-    .filter((target) => !existsSync(decodeURIComponent(target.split("#")[0])));
+    .filter(
+      (target) =>
+        !existsSync(join(base, decodeURIComponent(target.split("#")[0])))
+    );
 
 export const checkDoc = (file: string, text: string): string[] => {
   const failures: string[] = [];
@@ -39,7 +43,7 @@ export const checkDoc = (file: string, text: string): string[] => {
       `${file}: ${lines} lines, over the ${cap} line cap. ${REMEDY}`
     );
   }
-  for (const target of brokenLinks(text)) {
+  for (const target of brokenLinks(text, dirname(file))) {
     failures.push(`${file}: link ${target} does not resolve.`);
   }
   return failures;

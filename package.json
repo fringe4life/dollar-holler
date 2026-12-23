@@ -60,7 +60,7 @@
     "stylelint-config-standard": "41.1.0",
     "stylelint-prettier": "5.1.0",
     "subset-font": "2.10.0",
-    "svelte": "5.62.0",
+    "svelte": "5.63.0",
     "svelte-check": "4.8.1",
     "svelte-eslint-parser": "1.13.0",
     "svelte-sitemap": "4.1.3",

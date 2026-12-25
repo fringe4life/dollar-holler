@@ -33,7 +33,7 @@
     "@pandacss/mcp": "2.8.0",
     "@pandacss/preset-base": "2.8.0",
     "@pandacss/vite": "2.8.0",
-    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/kit": "3.6.0",
     "@sveltejs/mcp": "0.1.31",
     "@sveltejs/ts-content-mapper": "0.2.1",
     "@sveltejs/vite-plugin-svelte": "7.3.3",

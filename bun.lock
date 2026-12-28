@@ -29,7 +29,7 @@
         "@eslint/js": "10.0.1",
         "@eslint/mcp": "0.3.17",
         "@fontsource-variable/source-sans-3": "6.0.0",
-        "@fontsource/kalam": "5.3.1",
+        "@fontsource/kalam": "6.0.0",
         "@fontsource/space-mono": "5.3.1",
         "@ogygia/datashake": "0.19.4",
         "@ogygia/devtools": "0.19.4",
@@ -309,7 +309,7 @@
 
     "@fontsource-variable/source-sans-3": ["@fontsource-variable/source-sans-3@6.0.0", "", {}, "sha512-yosOYKXRU1O37PiODtJIF1hOcuLR5xPsU9V8ZUhxTWM34D99Z2FT9jI9ntpnJGiJtCOCIsnsJxOu3+n8e/OOrg=="],
 
-    "@fontsource/kalam": ["@fontsource/kalam@5.3.1", "", {}, "sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw=="],
+    "@fontsource/kalam": ["@fontsource/kalam@6.0.0", "", {}, "sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q=="],
 
     "@fontsource/space-mono": ["@fontsource/space-mono@5.3.1", "", {}, "sha512-9GvOsaKXmry6gyltiNRn9fziPrYSHnAL6icqdl5KSujwjFFLaaaBjjSpZHg93LLYeoO9CQTTGpq+BH/bTmifDw=="],
 

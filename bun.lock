@@ -28,7 +28,7 @@
         "@effect/platform-bun": "4.2.2",
         "@eslint/js": "10.0.1",
         "@eslint/mcp": "0.3.17",
-        "@fontsource-variable/source-sans-3": "6.0.0",
+        "@fontsource-variable/source-sans-3": "6.0.1",
         "@fontsource/kalam": "6.0.0",
         "@fontsource/space-mono": "6.0.0",
         "@ogygia/datashake": "0.19.4",
@@ -307,7 +307,7 @@
 
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@4.0.1", "", { "os": "win32", "cpu": "x64" }, "sha512-IfKm1Ws0POie1ncv4pdSe3127/oBSJsB2Hjmnxa3M8verfTYgNNiTXfOZUSp1QqYsZE0dT6FJTkjb912xgEYCw=="],
 
-    "@fontsource-variable/source-sans-3": ["@fontsource-variable/source-sans-3@6.0.0", "", {}, "sha512-yosOYKXRU1O37PiODtJIF1hOcuLR5xPsU9V8ZUhxTWM34D99Z2FT9jI9ntpnJGiJtCOCIsnsJxOu3+n8e/OOrg=="],
+    "@fontsource-variable/source-sans-3": ["@fontsource-variable/source-sans-3@6.0.1", "", {}, "sha512-5bfe9YT3MvsDi9LvHMcdn3PtMjNrGPrV89g8k0+H39kuEr8n6hRVCd+LI21mY0FiVUKiSyBIOOWQolWzGbA22Q=="],
 
     "@fontsource/kalam": ["@fontsource/kalam@6.0.0", "", {}, "sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q=="],
 

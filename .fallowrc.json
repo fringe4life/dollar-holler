@@ -11,11 +11,13 @@
   ],
   "rules": {
     "boundary-violation": "warn",
-    "dev-dependencies-in-production": "off",
-    "unused-dependency-overrides": "off",
-    "private-type-leaks": "off"
+    "boundary-coverage": "warn",
+    "boundary-call-violation": "warn",
+    "dev-dependency-in-production": "off",
+    "unused-dependency-override": "off",
+    "private-type-leak": "off"
   },
-  "duplicates": {
+  "duplication": {
     "ignore": [
       "src/lib/server/db/schema.ts"
     ],

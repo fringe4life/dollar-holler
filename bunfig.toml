@@ -1,38 +1,7 @@
 [install]
 linker = "isolated"
-minimumReleaseAge=259200
-# and their fresh transitive. Drop excludes once pins are ≥3 days old (2026-12-04+).
-#
-# Workaround: allow installing `vite@8.4.1` (wasm-simd lexer fallback) before the
-# 3-day minimumReleaseAge window. Wrong long-term: fresh packages should wait.
-#
-# Still required on vite@8.4.1 under minimumReleaseAge=259200.
-# Drop "vite" from this list after 2026-12-04+; re-verify `bun run build` first.
-#
-# @see https://github.com/vitejs/vite/issues/24265 — closed (fixed in 8.4.1)
-# @see https://github.com/vitejs/vite/pull/24234 — merged
-# @see https://github.com/fringe4life/dollar-holler/issues/422 — tracking
-#
-# `typescript` (and its native platform binaries): `@typescript/native` pins
-# `typescript@7.1.2` (published 2026-12-17) for `svelte-check --tsgo`.
-# Drop these after 2026-12-21.
-minimumReleaseAgeExcludes = [
-  "typescript",
-  "@typescript/typescript-linux-x64",
-  "@typescript/typescript-linux-arm64",
-  "@typescript/typescript-darwin-arm64",
-  "@typescript/typescript-darwin-x64",
-  "@typescript/typescript-win32-x64",
-  "ogygia",
-  "@ogygia/compiler",
-  "@ogygia/core",
-  "@ogygia/devtools",
-  "@ogygia/insights",
-  "@ogygia/machine",
-  "@ogygia/router",
-  "vite",
-  "alchemy"
-]
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["alchemy"]
 
 # Varlock: disable Bun's automatic `.env` loading so resolution order matches the schema (see https://varlock.dev/integrations/bun/).
 env = false

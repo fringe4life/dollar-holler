@@ -695,14 +695,7 @@ const runCheck = (): string => {
 
   const result = spawnSync(
     process.execPath,
-    [
-      "x",
-      "svelte-check",
-      "--tsconfig",
-      "./tsconfig.json",
-      "--output",
-      "machine",
-    ],
+    ["run", "check:types", "--output", "machine"],
     { encoding: "utf8", env, maxBuffer: 128 * 1024 * 1024 }
   );
   if (result.error) {

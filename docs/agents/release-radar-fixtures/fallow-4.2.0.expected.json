@@ -1,0 +1,26 @@
+{
+  "stack": ["drizzle", "svelte", "effect", "fallow"],
+  "mustFind": [
+    {
+      "contains": "dropped-mapped-column",
+      "stackTag": "drizzle",
+      "class": "lint-rule"
+    },
+    {
+      "contains": "write-outside-transaction",
+      "stackTag": "drizzle",
+      "class": "lint-rule"
+    },
+    {
+      "contains": "missing-unique-constraint",
+      "stackTag": "drizzle",
+      "class": "lint-rule"
+    },
+    {
+      "contains": "unique-constraint-removed",
+      "stackTag": "drizzle",
+      "class": "lint-rule"
+    }
+  ],
+  "mustNot": ["Vue", "React"]
+}

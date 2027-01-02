@@ -1,0 +1,11 @@
+{
+  "stack": ["vite"],
+  "mustFind": [
+    { "contains": "GA", "stackTag": "vite", "class": "promoted" },
+    { "contains": "experimental", "stackTag": "vite", "class": "promoted" },
+    { "contains": "--fast", "stackTag": "vite", "class": "config" },
+    { "contains": "settings", "stackTag": "vite", "class": "config" },
+    { "contains": "opt_in", "stackTag": "vite", "class": "flag" }
+  ],
+  "mustNot": ["Vue only"]
+}

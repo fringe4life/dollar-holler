@@ -1,0 +1,21 @@
+{
+  "stack": ["drizzle", "svelte", "effect", "fallow"],
+  "mustFind": [
+    {
+      "contains": "unused-argument-key",
+      "stackTag": null,
+      "class": "lint-rule"
+    },
+    {
+      "contains": "unused-frozen-object-member",
+      "stackTag": null,
+      "class": "lint-rule"
+    }
+  ],
+  "mustNot": [
+    "absent-component-slot",
+    "absent-component-listener",
+    "Svelte",
+    "flag ?"
+  ]
+}

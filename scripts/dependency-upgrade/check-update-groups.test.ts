@@ -6,7 +6,6 @@ const font = ["@fontsource/kalam", "@fontsource-variable/sans"];
 const plugin = ["varlock", "@varlock/bitwarden-plugin"];
 const peer = {
   peerDependencies: { varlock: "^1" },
-  optionalPeers: ["varlock"],
 };
 const config = (groups: string) => `updates:
   - package-ecosystem: github-actions
@@ -68,10 +67,10 @@ test("scope prefix, first match and exclusions", () => {
   expect(result.code).toBe(1);
   expect(result.error).toContain("fonts: @fontsource/kalam");
   expect(run(font, yaml, {}, font).code).toBe(0);
-  expect(run([...font, "@fontsource/mono"], empty, {}, font).code).toBe(1);
+  expect(run([...font, "@fontsource/mono"], yaml, {}, font).code).toBe(1);
 });
 
-test("optional peers override name allowances", () => {
+test("required peers override name allowances", () => {
   expect(run(plugin, config('{both: {patterns: ["*"]}}'), peer).code).toBe(0);
   const result = run(plugin, empty, peer, plugin);
   expect(result.code).toBe(2);
@@ -91,7 +90,8 @@ test("workspace stem and independent updater entries", () => {
     undefined,
     files
   );
-  expect(result.code).toBe(1);
+  expect(result.code).toBe(0);
+  expect(result.error).toContain("warning: ungrouped family");
   expect(result.error).toContain("npm updates[2]");
   expect(result.error).toContain(
     'Create ogygia: ["@ogygia/devtools","ogygia"]'
@@ -120,7 +120,77 @@ test("peer-only links connect stems but substrings do not", () => {
     peerDependencies: { vite: "*" },
   });
   expect(result.code).toBe(1);
-  expect(result.error).toContain("tools: vite, vite-plugin");
+  expect(result.error).toContain("tools: vite");
+  expect(result.error).not.toContain("vite-plugin");
   expect(result.error).not.toContain("vitest");
   expect(result.error).toContain('Add to tools: ["@varlock/bitwarden-plugin"]');
+});
+
+function withPeers(entries: Record<string, object>) {
+  const packages = Object.fromEntries(
+    Object.entries(entries).map(([name, meta]) => [name, [name, "", meta]])
+  );
+  return { "bun.lock": JSON.stringify({ lockfileVersion: 3, packages }) };
+}
+
+test("three distinct other dependents suppress incoming peers only", () => {
+  const yaml = config('{core: {patterns: ["varlock"]}}');
+  const files = withPeers({
+    a: peer,
+    b: peer,
+    c: { ...peer, optionalPeers: ["varlock"] },
+    varlock: { peerDependencies: { varlock: "*", client: "*" } },
+  });
+  const check = (names: string[], split?: string[]) =>
+    run(["varlock", ...names], yaml, {}, split, files);
+  expect(check(["a", "b"]).code).toBe(1);
+  expect(check(["a", "c"]).code).toBe(1);
+  const three = ["a", "b", "c"];
+  expect(check(three).error).toBe("");
+  expect(check(three, ["a", "varlock"]).code).toBe(0);
+  expect(check([...three, "client"]).code).toBe(1);
+  expect(check([...three, plugin[1]]).code).toBe(1);
+});
+
+test("optional peers permit splits and preserve independent name links", () => {
+  for (const flags of [
+    { optionalPeers: ["varlock"] },
+    { peerDependenciesMeta: { varlock: { optional: true } } },
+  ]) {
+    const meta = { ...peer, ...flags };
+    const yaml = config('{core: {patterns: ["varlock"]}}');
+    expect(run(plugin, yaml, meta, plugin).code).toBe(0);
+    expect(run(plugin, yaml, meta).code).toBe(1);
+    const files = withPeers({ client: meta });
+    expect(run(["varlock", "client"], yaml, {}, undefined, files).code).toBe(0);
+  }
+});
+
+test("hyphen siblings link only without a direct stem", () => {
+  const drizzle = ["drizzle-kit", "drizzle-orm"];
+  const result = run(drizzle, config('{kit: {patterns: ["drizzle-kit"]}}'));
+  expect(result.code).toBe(1);
+  expect(result.error).toContain("Links: drizzle-kit ↔ drizzle-orm");
+  const names = [
+    "eslint",
+    "@eslint/js",
+    "eslint-plugin-svelte",
+    "eslint-config-prettier",
+  ];
+  expect(
+    run(names, config('{core: {patterns: ["eslint", "@eslint/js"]}}')).error
+  ).toBe("");
+});
+
+test("types link to their package, not other types", () => {
+  const types = ["@types/foo", "@types/bar"];
+  const yaml = config('{foo: {patterns: ["@types/foo"]}}');
+  expect(run(types, yaml).error).toBe("");
+  expect(run([...types, "foo"], yaml).code).toBe(1);
+});
+
+test("dotted and exact hyphenated scopes keep their package links", () => {
+  const yaml = config('{scoped: {patterns: ["@*"]}}');
+  expect(run(["alchemy", "@alchemy.run/sql"], yaml).code).toBe(1);
+  expect(run(["my-lib", "@my-lib/core"], yaml).code).toBe(1);
 });

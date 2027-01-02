@@ -4,6 +4,9 @@ import { join } from "node:path";
 type Dict = Record<string, unknown>;
 type Group = (name: string) => string | undefined;
 
+const HUB_THRESHOLD = 3;
+const compare = (a: string, b: string) => a.localeCompare(b);
+
 function requireInput(ok: unknown, field: string): asserts ok {
   if (!ok) throw new Error(`Invalid ${field}`);
 }
@@ -63,7 +66,7 @@ function workspaceManifests(work: unknown) {
       else paths.add(path);
     }
   }
-  return [...paths].sort().map((path) => read(path));
+  return [...paths].sort(compare).map((path) => read(path));
 }
 
 function directNames() {
@@ -74,26 +77,44 @@ function directNames() {
     ...new Set(
       manifests.flatMap((m) => fields.flatMap((f) => dependencies(m, f)))
     ),
-  ].sort();
+  ].sort(compare);
 }
 
 function peerMap(names: string[]) {
   const lock = read("bun.lock", Bun.JSONC.parse);
   requireInput(lock.lockfileVersion === 3, "bun.lock version");
   const packages = object(lock.packages, "bun.lock packages");
-  return new Map(
-    names.map((name) => {
-      const entry = packages[name];
-      if (entry === undefined) return [name, new Set<string>()] as const;
-      const row = array(entry, `bun.lock ${name}`);
-      label(row[0], `bun.lock ${name}`);
-      const meta = object(row[2], `bun.lock ${name}`);
-      const peers = dependencies(meta, "peerDependencies");
-      if ("optionalPeers" in meta)
-        peers.push(...strings(meta.optionalPeers, "optionalPeers"));
-      return [name, new Set(peers)] as const;
-    })
+  const counts = new Map<string, number>();
+  const required = new Map<string, Set<string>>();
+  for (const name of names) {
+    const entry = packages[name];
+    if (entry === undefined) continue;
+    const row = array(entry, `bun.lock ${name}`);
+    label(row[0], `bun.lock ${name}`);
+    const meta = object(row[2], `bun.lock ${name}`);
+    const peers = new Set(dependencies(meta, "peerDependencies"));
+    const optional = optionalPeers(meta);
+    // Optional declarations count toward popularity, but never add edges.
+    for (const target of new Set([...peers, ...optional])) {
+      if (target !== name) counts.set(target, (counts.get(target) ?? 0) + 1);
+    }
+    required.set(name, peers.difference(optional));
+  }
+  return (from: string, to: string) =>
+    (counts.get(to) ?? 0) < HUB_THRESHOLD && required.get(from)?.has(to);
+}
+
+function optionalPeers(meta: Dict) {
+  const optional = new Set(
+    "optionalPeers" in meta ? strings(meta.optionalPeers, "optionalPeers") : []
   );
+  if ("peerDependenciesMeta" in meta) {
+    const flags = object(meta.peerDependenciesMeta, "peerDependenciesMeta");
+    for (const [name, value] of Object.entries(flags)) {
+      if (object(value, name).optional === true) optional.add(name);
+    }
+  }
+  return optional;
 }
 
 function allowances() {
@@ -114,35 +135,58 @@ function stem(name: string) {
   return name.replace(/^@/, "").split("/")[0].split(/[-.]/)[0];
 }
 
-function families() {
-  const names = directNames();
-  const peers = peerMap(names);
-  const allowed = allowances();
-  function linked(a: string, b: string) {
-    const peer = peers.get(a)?.has(b) || peers.get(b)?.has(a);
-    const split = allowed.some((set) => set.has(a) && set.has(b));
-    if (peer && split)
-      throw new Error(`${a}, ${b}: peer-linked pairs cannot be split`);
-    return peer || (!split && stem(a) === stem(b));
+function nameLink(a: string, b: string, direct: Set<string>) {
+  if (a.startsWith("@types/")) return a.slice(7) === b;
+  if (b.startsWith("@types/")) return b.slice(7) === a;
+  const root = stem(a);
+  if (root !== stem(b)) return false;
+  const scopedA = a.startsWith("@");
+  const scopedB = b.startsWith("@");
+  if (scopedA && scopedB) return true;
+  if (scopedA || scopedB) {
+    const [scope, name] = scopedA ? [a, b] : [b, a];
+    return name === root || scope.startsWith(`@${name}/`);
   }
+  return !direct.has(root);
+}
 
-  // Every member points to the same set after a merge.
-  const components = new Map(names.map((n) => [n, new Set([n])]));
+function familyLinks(names: string[]) {
+  const direct = new Set(names);
+  const peer = peerMap(names);
+  const allowed = allowances();
+  const links: [string, string][] = [];
   for (const [index, a] of names.entries()) {
     for (const b of names.slice(index + 1)) {
-      if (!linked(a, b)) continue;
-      const left = components.get(a)!;
-      const right = components.get(b)!;
-      if (left === right) continue;
-      for (const member of right) {
-        left.add(member);
-        components.set(member, left);
-      }
+      const required = peer(a, b) || peer(b, a);
+      const split = allowed.some((set) => set.has(a) && set.has(b));
+      if (required && split)
+        throw new Error(`${a}, ${b}: peer-linked pairs cannot be split`);
+      if (required || (!split && nameLink(a, b, direct))) links.push([a, b]);
+    }
+  }
+  return links;
+}
+
+function families() {
+  const names = directNames();
+  const links = familyLinks(names);
+  // Every member points to the same set after a merge.
+  const components = new Map(names.map((n) => [n, new Set([n])]));
+  for (const [a, b] of links) {
+    const left = components.get(a)!;
+    const right = components.get(b)!;
+    if (left === right) continue;
+    for (const member of right) {
+      left.add(member);
+      components.set(member, left);
     }
   }
   return [...new Set(components.values())]
     .filter((set) => set.size > 1)
-    .map((set) => [...set].sort());
+    .map((set) => ({
+      names: [...set].sort(compare),
+      links: links.filter(([a]) => set.has(a)).map((pair) => pair.join(" ↔ ")),
+    }));
 }
 
 function glob(pattern: string) {
@@ -237,7 +281,7 @@ function updaters(): [string, Group][] {
   return result;
 }
 
-function failure(names: string[], group: Group) {
+function groupingReport(names: string[], group: Group) {
   const byGroup = new Map<string | undefined, string[]>();
   for (const name of names) {
     const key = group(name);
@@ -249,7 +293,7 @@ function failure(names: string[], group: Group) {
   const lines = [...byGroup].map(
     ([key, members]) => `  ${key ?? "ungrouped"}: ${members.join(", ")}`
   );
-  lines.sort();
+  lines.sort(compare);
   lines.push(
     `  ${target ? "Add to" : "Create"} ${target ?? stem(names[0])}: ${JSON.stringify(missing)}`
   );
@@ -257,7 +301,7 @@ function failure(names: string[], group: Group) {
     lines.push(
       "  Give this group precedence and remove conflicting exclusions."
     );
-  return lines.join("\n");
+  return { warning: target === undefined, text: lines.join("\n") };
 }
 
 if (import.meta.main) {
@@ -272,11 +316,16 @@ if (import.meta.main) {
     }
     const sets = families();
     for (const [entry, group] of updaters()) {
-      for (const names of sets) {
-        const report = failure(names, group);
+      for (const { names, links } of sets) {
+        const report = groupingReport(names, group);
         if (report) {
-          console.error(`${entry}: split family\n${report}`);
-          process.exitCode = 1;
+          const title = report.warning
+            ? "warning: ungrouped family"
+            : "split family";
+          console.error(
+            `${entry}: ${title}\n${report.text}\n  Links: ${links.join(", ")}`
+          );
+          if (!report.warning) process.exitCode = 1;
         }
       }
     }

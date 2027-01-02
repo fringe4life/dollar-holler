@@ -131,6 +131,7 @@
     "fallow:boundary-violations": "bun run fallow:prepare && fallow architecture --only-rules boundaries",
     "fallow:audit": "bun run fallow:prepare && fallow audit --gate new-only",
     "fallow:dupes": "bun run fallow:prepare && fallow duplication",
+    "check:update-groups": "bun ./scripts/dependency-upgrade/check-update-groups.ts",
     "check:tokens": "bun ./scripts/check-error-page-tokens.ts",
     "check:product-name": "bun ./scripts/check-product-name.ts",
     "check:id-casts": "bun ./scripts/check-id-casts.ts",

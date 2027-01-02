@@ -35,6 +35,25 @@ jobs:
         with:
           svelte-kit-sync: "true"
 
+      - name: Dependency update groups
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git fetch --no-tags --depth=1 origin "$BASE_SHA"; then
+            echo "::error::Could not fetch PR base"
+            exit 1
+          fi
+          if git diff --quiet "$BASE_SHA" HEAD -- package.json '**/package.json' bun.lock \
+            .github/dependabot.yml docs/agents/dependency-groups.json; then
+            echo "No dependency changes"
+          elif [ "$?" = 1 ]; then
+            bun run check:update-groups
+          else
+            echo "::error::Could not compare dependency files"
+            exit 1
+          fi
+
       - name: ESLint
         run: bun run lint
 

@@ -1,0 +1,11 @@
+{
+  "stack": ["pandacss"],
+  "mustFind": [
+    {
+      "contains": "sort-properties",
+      "stackTag": "pandacss",
+      "class": "lint-rule"
+    }
+  ],
+  "mustNot": ["Updated dependencies"]
+}

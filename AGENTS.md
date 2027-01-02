@@ -21,3 +21,5 @@ New id column, matcher, remote input, session user, mint, cursor query param: [`
 ## Design
 
 Panda, tokens, leftover CSS, `app.css`, fonts: [`DESIGN.md`](./DESIGN.md). `bun run check:product-name` is display spelling (`Dolla Holla`).
+
+Release notes and adoption issues: [release-radar](docs/agents/release-radar.md).

@@ -1,0 +1,29 @@
+name: Release radar
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    if: github.event.pull_request.merged == true && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04-firewall
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - run: bun run radar:scan --from-ref HEAD^ --to-ref HEAD --json radar.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: bun scripts/release-radar/file-issues.ts radar.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

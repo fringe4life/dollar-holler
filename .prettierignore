@@ -7,3 +7,4 @@ tsconfig.json
 styled-system/**
 src/env-varlock.d.ts
 src/lib/server/env.effect.ts
+docs/agents/release-radar-fixtures/*.md

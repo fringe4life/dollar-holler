@@ -81,6 +81,7 @@
   },
   "name": "dollar-holler",
   "scripts": {
+    "radar:scan": "bun scripts/release-radar/scan.ts",
     "dev": "bun run panda:build && bun x varlock run -- bun ./scripts/alchemy-dev.ts",
     "build": "bun run panda:build && bun ./scripts/alchemy-build.ts",
     "analyze": "ANALYZE=true bun run build",

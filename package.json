@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.32",
-    "@sentry/sveltekit": "11.29.0",
+    "@sentry/sveltekit": "11.30.0",
     "@tanstack/markdown": "1.2.4",
     "@varlock/bitwarden-plugin": "2.0.4",
     "better-auth": "1.7.32",

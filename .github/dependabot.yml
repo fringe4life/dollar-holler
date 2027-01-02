@@ -23,6 +23,7 @@ updates:
         patterns:
           - "alchemy"
           - "@alchemy.run/*"
+          - "@cloudflare/workers-types"
       pandacss:
         patterns:
           - "@pandacss/*"
